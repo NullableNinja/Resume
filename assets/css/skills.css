@@ -1,0 +1,395 @@
+/* ============================================================
+   SKILLS.CSS — Paper-Fu Dark Crystal Edition (v6)
+   ------------------------------------------------------------
+   • Polished nebula-divider & depth cues
+   • Balanced left/right vertical weight
+   • Animated dot-grid pulse + scroll cue
+   • Enhanced Arsenal hierarchy + glow accent
+   • Fully commented, drop-in safe, no placeholders
+   ============================================================ */
+
+
+/* ============================================================
+   [1] SECTION CONTAINER
+   ============================================================ */
+#skills {
+  position: relative;
+  margin: 4rem auto 2rem;
+  padding: 2rem;
+  max-width: 1100px;
+  color: var(--ink);
+  font-family: var(--body);
+  z-index: 10;
+}
+
+/* --- Heading + glow divider --- */
+#skills h2 {
+  text-align: center;
+  font-family: var(--headline);
+  font-size: 2rem;
+  font-weight: 700;
+  color: #d7c6ff;
+  text-shadow:
+    0 0 8px rgba(158,112,255,0.7),
+    0 0 18px rgba(199,125,255,0.6);
+  margin-bottom: 2.75rem;
+  letter-spacing: 0.5px;
+  position: relative;
+}
+
+/* Decorative nebula line beneath header */
+#skills h2::after {
+  content: "";
+  display: block;
+  width: 220px;
+  height: 2px;
+  margin: 0.75rem auto 0;
+  background: linear-gradient(90deg, transparent, #b58dff, transparent);
+  box-shadow: 0 0 12px rgba(158,112,255,0.6);
+  opacity: 0.8;
+  border-radius: 2px;
+}
+
+
+/* ============================================================
+   [2] GRID LAYOUT
+   ============================================================ */
+.skills-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 2rem;
+  align-items: stretch; /* keeps equal column height */
+}
+
+
+/* ============================================================
+   [3] LEFT STACK — MINI CARDS (Core / Power-Ups)
+   ------------------------------------------------------------
+   • Slight top rim glow for balance
+   • Smooth hover lift
+   ============================================================ */
+.mini-card {
+  background: linear-gradient(180deg, rgba(14,16,25,0.96) 0%, rgba(6,8,15,0.94) 100%);
+  border: 1px solid rgba(190,150,255,0.18);
+  border-radius: 14px;
+  box-shadow:
+    0 4px 14px rgba(0,0,0,0.7),
+    0 -1px 0px rgba(158,112,255,0.3) inset,
+    inset 0 0 10px rgba(255,255,255,0.05);
+  padding: 1.5rem 1.5rem;
+  margin-bottom: 1.5rem;
+  backdrop-filter: blur(14px) saturate(160%);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.mini-card.lower { transform: translateY(6px); }
+
+.mini-card:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 6px 18px rgba(0,0,0,0.75),
+    0 0 12px rgba(158,112,255,0.4);
+}
+
+.mini-card h3 {
+  font-family: var(--headline);
+  font-size: 1.15rem;
+  color: var(--accent);
+  text-shadow: 0 0 8px rgba(158,112,255,0.6);
+  margin-bottom: 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.mini-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.mini-card li {
+  position: relative;
+  padding-left: 1.2rem;
+  margin-bottom: 0.45rem;
+  color: var(--ink);
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.mini-card li::before {
+  content: "◆";
+  position: absolute;
+  left: 0;
+  top: 0.1rem;
+  font-size: 0.65rem;
+  color: #a06eff;
+  text-shadow:
+    0 0 6px rgba(158,112,255,0.7),
+    0 0 12px rgba(180,140,255,0.5),
+    0 0 18px rgba(158,112,255,0.25);
+}
+
+
+/* ============================================================
+   [4] RIGHT SIDE — Professional Skills Grid (v6)
+   ------------------------------------------------------------
+   • Scrollable, equal height to left stack
+   • Dot pulse + scroll cue
+   ============================================================ */
+
+.skills-card.scrollable {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  height: 460px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #0f1018 0%, #070812 100%);
+  border: 1px solid rgba(190,150,255,0.22);
+  border-radius: 16px;
+  box-shadow:
+    0 6px 18px rgba(0,0,0,0.85),
+    inset 0 0 16px rgba(158,112,255,0.08),
+    inset 0 0 28px rgba(255,255,255,0.05);
+  padding: 0;
+  backdrop-filter: none;
+  isolation: isolate;
+  z-index: 5;
+}
+
+/* --- Scroll area --- */
+.skills-scroll {
+  flex: 1;
+  height: 100%;
+  overflow-y: auto;
+  padding: 1.5rem 1.5rem 1rem 1.5rem;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(158,112,255,0.5) rgba(30,30,40,0.5);
+}
+
+/* --- Scrollbar styling --- */
+.skills-scroll::-webkit-scrollbar { width: 6px; }
+.skills-scroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg,#9e70ff,#c28fff);
+  border-radius: 8px;
+}
+.skills-scroll::-webkit-scrollbar-track { background: rgba(30,30,40,0.4); }
+
+/* --- Subtle scroll cue (bottom gradient) --- */
+.skills-scroll::after {
+  content:"";
+  position: sticky;
+  bottom:0;
+  display:block;
+  height:20px;
+  background:linear-gradient(to top,rgba(10,10,16,0.9),transparent);
+  pointer-events:none;
+}
+
+/* --- Skill block --- */
+.skill {
+  margin-bottom: 1rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+
+.skill span {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #e5dcff;
+  margin-bottom: 0.4rem;
+}
+
+/* --- Dot grid --- */
+.bar {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-start;
+  align-items: center;
+  margin-bottom: 0.25rem;
+}
+
+.bar-dot {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: rgba(100,80,150,0.15);
+  border: 1px solid rgba(190,150,255,0.25);
+  box-shadow: inset 0 0 3px rgba(255,255,255,0.05);
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* --- Active dots --- */
+.bar-dot.filled {
+  background: radial-gradient(circle at 30% 30%, #caa9ff 0%, #9e70ff 100%);
+  box-shadow:
+    0 0 8px rgba(158,112,255,0.75),
+    0 0 14px rgba(180,150,255,0.5);
+}
+
+/* --- Hover pulse --- */
+@keyframes pulseDot {
+  0%,100% { box-shadow: 0 0 6px rgba(158,112,255,0.4); }
+  50% { box-shadow: 0 0 12px rgba(158,112,255,0.9); }
+}
+.bar-dot.filled:hover {
+  animation: pulseDot 1.8s ease-in-out infinite;
+}
+
+/* --- Description text --- */
+.skill .rpg-text {
+  font-family: var(--code);
+  font-size: 0.8rem;
+  color: var(--accent);
+  opacity: 0.85;
+  font-style: italic;
+  margin-top: 0.2rem;
+}
+
+
+/* ============================================================
+   [5] TAG REPOSITORY — Hero-Pill Arsenal
+   ------------------------------------------------------------
+   • Added cog icon glow + cluster spacing
+   ============================================================ */
+.tag-repo {
+  margin-top: 3rem;
+  grid-column: 1 / -1;
+  width: 100%;
+  background: linear-gradient(180deg, rgba(14,16,25,.95), rgba(5,7,12,.94));
+  border: 1px solid rgba(190,150,255,.18);
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0,0,0,.7), inset 0 0 12px rgba(255,255,255,.05);
+  padding: 1.75rem;
+  backdrop-filter: blur(18px) saturate(160%);
+  position: relative;
+  overflow: hidden;
+}
+
+.tag-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-bottom: 1.1rem;
+}
+
+.tag-repo h3 {
+  margin: 0;
+  font-family: var(--headline);
+  font-size: 1.3rem;
+  color: #e9e1ff;
+  text-shadow: 0 0 8px rgba(158,112,255,.6);
+}
+
+.tag-repo h3::before {
+  content: "⚙️ ";
+  opacity: .7;
+  margin-right: .3rem;
+}
+
+/* --- Filter Buttons --- */
+.tag-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+}
+
+.tag-filter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: .35rem .9rem;
+  border-radius: 8px;
+  cursor: pointer;
+  user-select: none;
+  font-family: var(--headline);
+  font-weight: 700;
+  font-size: .78rem;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.12);
+  color: var(--ink);
+  text-shadow: 0 1px 1px rgba(0,0,0,.35);
+  box-shadow: inset 0 1px 2px rgba(255,255,255,.04);
+  transition: opacity .2s ease, filter .2s ease, background .2s ease, color .2s ease;
+  opacity: .9;
+}
+.tag-filter:hover { opacity: 1; filter: brightness(1.06); }
+.tag-filter.active {
+  background: rgba(160,110,255,.25);
+  color: #fff;
+  border-color: rgba(180,150,255,.28);
+}
+
+/* --- Tag Pills --- */
+.tag-scroll {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem .45rem;
+  align-content: flex-start;
+  padding-top: .25rem;
+}
+
+.tag {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: .35rem .9rem;
+  border-radius: 8px;
+  font-family: var(--headline);
+  font-weight: 700;
+  font-size: .85rem;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  user-select: none;
+  text-shadow: 0 1px 1px rgba(0,0,0,.35);
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.12);
+  box-shadow: inset 0 1px 2px rgba(255,255,255,.04);
+  color: #fff;
+  opacity: 0;
+  transform: scale(.9);
+  transition: opacity .22s ease, transform .22s ease, filter .2s ease;
+}
+
+.tag.show {
+  display: inline-flex;
+  opacity: 1;
+  transform: scale(1);
+}
+
+.tag.show:hover { filter: brightness(1.06); }
+
+/* --- Color Variants --- */
+.tag.red   { background: rgba(226,90,90,.25);   color: #ffbcbc;  border-color: rgba(255,160,160,.2); }
+.tag.blue  { background: rgba(90,130,255,.25);  color: #b8caff;  border-color: rgba(150,180,255,.2); }
+.tag.purple{ background: rgba(160,110,255,.25); color: #dcc8ff;  border-color: rgba(180,150,255,.25); }
+.tag.cyan  { background: rgba(78,200,255,.25);  color: #d9f5ff;  border-color: rgba(120,220,255,.25); }
+
+/* --- Light mode vivid pass --- */
+html[data-theme="light"] .tag {
+  color:#1a1c26;
+  background:rgba(255,255,255,.9);
+  border:1px solid rgba(0,0,0,.12);
+  text-shadow:none;
+}
+html[data-theme="light"] .tag.red    { color:#621717; background:linear-gradient(180deg, rgba(255,140,140,.7), rgba(255,80,80,.45)); }
+html[data-theme="light"] .tag.blue   { color:#102066; background:linear-gradient(180deg, rgba(150,180,255,.65), rgba(90,120,255,.45)); }
+html[data-theme="light"] .tag.purple { color:#2e0f6b; background:linear-gradient(180deg, rgba(200,170,255,.65), rgba(140,110,255,.45)); }
+html[data-theme="light"] .tag.cyan   { color:#004b5e; background:linear-gradient(180deg, rgba(180,240,255,.75), rgba(120,220,255,.55)); }
+
+
+/* ============================================================
+   [6] RESPONSIVE DESIGN
+   ============================================================ */
+@media (max-width: 900px) {
+  .skills-wrapper { grid-template-columns: 1fr; }
+  .tag-repo { grid-column: 1; }
+  .tag-scroll { justify-content: center; }
+}

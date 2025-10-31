@@ -1,0 +1,442 @@
+/* ============================================================
+   PROJECTS.CSS — Paper-Fu Dark Crystal Showcase Edition (v1)
+   ------------------------------------------------------------
+   • Unified multi-discipline project gallery
+   • Category-based modular layout
+   • Deep-glass crystal tone + gentle glow animation
+   • Fully responsive, no placeholders or shortcuts
+   ============================================================ */
+
+
+/* ============================================================
+   [1] SECTION CONTAINER
+   ============================================================ */
+#projects {
+  position: relative;
+  margin: 4rem auto 3rem;
+  padding: 2rem;
+  max-width: 1100px;
+  color: var(--ink);
+  font-family: var(--body);
+  z-index: 10;
+}
+
+/* --- Section Heading --- */
+#projects h2 {
+  text-align: center;
+  font-family: var(--headline);
+  font-size: 2rem;
+  font-weight: 700;
+  color: #d7c6ff;
+  text-shadow:
+    0 0 8px rgba(158,112,255,0.7),
+    0 0 18px rgba(199,125,255,0.6);
+  margin-bottom: 2.75rem;
+  letter-spacing: 0.5px;
+  position: relative;
+}
+
+/* Decorative divider glow */
+#projects h2::after {
+  content: "";
+  display: block;
+  width: 240px;
+  height: 2px;
+  margin: 0.75rem auto 0;
+  background: linear-gradient(90deg, transparent, #b58dff, transparent);
+  box-shadow: 0 0 12px rgba(158,112,255,0.6);
+  border-radius: 2px;
+}
+
+
+/* ============================================================
+   [2] GRID LAYOUT
+   ------------------------------------------------------------
+   • Each .project-category = glass card
+   • Internal .category-body = project grid
+   ============================================================ */
+.projects-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+
+/* ============================================================
+   [3] CATEGORY PANEL — Crystal Container
+   ============================================================ */
+.project-category {
+  background: linear-gradient(180deg, rgba(14,16,25,0.96) 0%, rgba(6,8,15,0.94) 100%);
+  border: 1px solid rgba(190,150,255,0.18);
+  border-radius: 18px;
+  box-shadow:
+    0 6px 18px rgba(0,0,0,0.85),
+    inset 0 0 12px rgba(158,112,255,0.05);
+  padding: 1.75rem 2rem;
+  backdrop-filter: blur(14px) saturate(160%);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+}
+
+.project-category:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 8px 20px rgba(0,0,0,0.75),
+    0 0 16px rgba(158,112,255,0.25);
+}
+
+
+/* ============================================================
+   [4] CATEGORY HEADER — Title & Tagline
+   ============================================================ */
+.category-header {
+  margin-bottom: 1.25rem;
+}
+
+.category-header h3 {
+  font-family: var(--headline);
+  font-size: 1.4rem;
+  color: #e0d5ff;
+  text-shadow: 0 0 8px rgba(158,112,255,0.5);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.3rem 0;
+}
+
+.category-header h3 i {
+  color: #b58dff;
+  font-size: 1.2rem;
+}
+
+.category-tagline {
+  font-family: var(--body);
+  font-size: 0.95rem;
+  color: var(--ink-muted);
+  opacity: 0.85;
+  line-height: 1.4;
+}
+
+
+/* ============================================================
+   [5] CATEGORY BODY — Project Card Grid
+   ============================================================ */
+.category-body {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.25rem;
+}
+
+
+/* ============================================================
+   [6] PROJECT CARD — Individual Entry
+   ------------------------------------------------------------
+   • Paper-Fu "mini glass" tone
+   • Glow rim on hover
+   ============================================================ */
+.project-card {
+  background: linear-gradient(180deg, rgba(10,12,18,0.96) 0%, rgba(5,7,12,0.94) 100%);
+  border: 1px solid rgba(190,150,255,0.15);
+  border-radius: 14px;
+  padding: 1.25rem 1.4rem;
+  box-shadow:
+    0 4px 12px rgba(0,0,0,0.6),
+    inset 0 0 10px rgba(255,255,255,0.04);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  backdrop-filter: blur(10px) saturate(150%);
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(190,150,255,0.35);
+  box-shadow:
+    0 6px 16px rgba(0,0,0,0.7),
+    0 0 14px rgba(158,112,255,0.35);
+}
+
+/* --- Title --- */
+.project-card h4 {
+  font-family: var(--headline);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #e9e1ff;
+  text-shadow: 0 0 6px rgba(158,112,255,0.4);
+  margin-bottom: 0.5rem;
+}
+
+/* --- Description --- */
+.project-card p {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--ink);
+  opacity: 0.9;
+  margin-bottom: 0.75rem;
+  min-height: 60px; /* keeps balance between cards */
+}
+
+/* --- Tag Cluster --- */
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem .3rem;
+}
+
+.project-tags .tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: .3rem .8rem;
+  border-radius: 6px;
+  font-family: var(--headline);
+  font-weight: 700;
+  font-size: .75rem;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+  border: 1px solid rgba(255,255,255,.1);
+  box-shadow: inset 0 1px 2px rgba(255,255,255,.05);
+  text-shadow: 0 1px 1px rgba(0,0,0,.3);
+  user-select: none;
+  opacity: 0.95;
+}
+
+/* Color Variants (matching Skills palette) */
+.tag.red   { background: rgba(226,90,90,.25);   color: #ffbcbc;  border-color: rgba(255,160,160,.2); }
+.tag.blue  { background: rgba(90,130,255,.25);  color: #b8caff;  border-color: rgba(150,180,255,.2); }
+.tag.purple{ background: rgba(160,110,255,.25); color: #dcc8ff;  border-color: rgba(180,150,255,.25); }
+.tag.cyan  { background: rgba(78,200,255,.25);  color: #d9f5ff;  border-color: rgba(120,220,255,.25); }
+
+.project-tags .tag:hover {
+  filter: brightness(1.15);
+}
+
+
+/* ============================================================
+   [7] CALL-TO-ACTION FOOTER
+   ============================================================ */
+.projects-cta {
+  text-align: center;
+  margin-top: 2.5rem;
+}
+
+.projects-cta .cta-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: linear-gradient(90deg, #9e70ff, #c28fff);
+  border: none;
+  color: #fff;
+  font-family: var(--headline);
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 14px rgba(158,112,255,0.4);
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+  text-decoration: none;
+}
+
+.projects-cta .cta-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(158,112,255,0.6);
+}
+
+
+/* ============================================================
+   [8] RESPONSIVE DESIGN
+   ============================================================ */
+@media (max-width: 900px) {
+  #projects { padding: 1.5rem; }
+  .category-body { grid-template-columns: 1fr; }
+  .project-card { padding: 1.25rem; }
+  .projects-cta .cta-primary { font-size: 0.9rem; }
+}
+
+@media (max-width: 600px) {
+  #projects h2 { font-size: 1.6rem; }
+  .category-header h3 { font-size: 1.2rem; }
+  .category-tagline { font-size: 0.9rem; }
+}
+
+
+/* ============================================================
+   [9] ACCORDION CARDS — Paper-Fu Refined Depth (v2)
+   ------------------------------------------------------------
+   • Thumbnails anchored + proportionate
+   • Category-accent border-left for visual thread
+   • Refined glass gradient + hover lift
+   • Readability and line height improved
+   ============================================================ */
+
+.accordion-card {
+  position: relative;
+  background: linear-gradient(180deg, rgba(14,16,25,0.96) 0%, rgba(6,8,15,0.94) 100%);
+  border-radius: 14px;
+  border: 1px solid rgba(190,150,255,0.15);
+  box-shadow:
+    0 4px 14px rgba(0,0,0,0.7),
+    inset 0 0 12px rgba(255,255,255,0.03);
+  overflow: hidden;
+  backdrop-filter: blur(12px) saturate(150%);
+  transition: all 0.3s ease;
+  margin-bottom: 1.25rem;
+}
+
+/* Category-colored accent line */
+#tab-web    .accordion-card { border-left: 3px solid #9e70ff; }   /* Purple */
+#tab-csharp .accordion-card { border-left: 3px solid #ff6262; }   /* Red */
+#tab-discord .accordion-card { border-left: 3px solid #4ec8ff; }  /* Blue */
+#tab-soar   .accordion-card { border-left: 3px solid #48e187; }   /* Green */
+#tab-scripts .accordion-card { border-left: 3px solid #a0a0a8; }  /* Gray */
+#tab-other  .accordion-card { border-left: 3px solid #ffcc66; }   /* Amber */
+
+/* Hover animation — subtle lift + glow */
+.accordion-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(190,150,255,0.25);
+  box-shadow:
+    0 6px 18px rgba(0,0,0,0.75),
+    0 0 14px rgba(158,112,255,0.25);
+}
+
+/* ---------- CARD HEADER LAYOUT ---------- */
+.card-summary {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+}
+
+.card-thumb {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.12);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.55);
+  background: rgba(255,255,255,0.02);
+  flex-shrink: 0;
+}
+
+.card-info {
+  flex: 1;
+  padding-left: 0.25rem;
+}
+
+.card-title {
+  font-family: var(--headline);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #e9e1ff;
+  text-shadow: 0 0 6px rgba(158,112,255,0.35);
+  margin: 0 0 0.4rem 0;
+  letter-spacing: 0.02em;
+}
+
+.card-blurb {
+  font-size: 0.93rem;
+  line-height: 1.55;
+  color: rgba(230,230,255,0.88);
+  margin: 0 0 0.6rem 0;
+}
+
+/* ---------- TAGS ---------- */
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+/* ---------- DETAILS SECTION ---------- */
+.card-details {
+  padding: 0 1.5rem 1.25rem 1.5rem;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  background: rgba(255,255,255,0.015);
+  transition: all 0.35s ease;
+}
+
+.card-details ul.feature-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 0.75rem 0;
+}
+
+.card-details ul.feature-list li {
+  font-size: 0.9rem;
+  color: rgba(220,220,255,0.85);
+  margin-bottom: 0.3rem;
+  position: relative;
+  padding-left: 1.1rem;
+}
+
+.card-details ul.feature-list li::before {
+  content: "▹";
+  position: absolute;
+  left: 0;
+  color: #9e70ff;
+  font-size: 0.75rem;
+  opacity: 0.8;
+}
+
+/* ---------- DETAILS BUTTON ---------- */
+.card-toggle {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  background: none;
+  border: none;
+  color: rgba(220,220,255,0.75);
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.card-toggle:hover {
+  color: #fff;
+  transform: rotate(90deg);
+}
+
+/* ---------- LINK BUTTONS ---------- */
+.card-details .links {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem 1rem;
+  border-radius: 8px;
+  border: 1px solid rgba(158,112,255,0.3);
+  color: #dcd2ff;
+  text-decoration: none;
+  font-family: var(--headline);
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+  transition: all 0.3s ease;
+  background: rgba(158,112,255,0.08);
+  backdrop-filter: blur(8px);
+}
+
+.btn-ghost:hover {
+  background: rgba(158,112,255,0.15);
+  box-shadow: 0 0 8px rgba(158,112,255,0.4);
+  color: #fff;
+  border-color: rgba(158,112,255,0.45);
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 750px) {
+  .card-summary {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .card-thumb {
+    width: 90px;
+    height: 90px;
+    margin-bottom: 0.75rem;
+  }
+  .card-info { padding-left: 0; }
+}

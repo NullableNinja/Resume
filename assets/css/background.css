@@ -1,0 +1,316 @@
+/* ============================================================
+   PAPER-FU NEBULA ENGINE v5
+   ------------------------------------------------------------
+   PURPOSE:
+   - Creates the animated cosmic nebula background
+   - Handles color drift, parallax, haze, and starfield integration
+   - Shared between Light and Dark themes (theme files handle tone)
+   ============================================================ */
+
+
+/* ============================================================
+   [1] FIXED NEBULA BACKGROUND — Non-Scrolling Edition
+   ============================================================ */
+#nebula-bg,
+.nebula-clouds,
+.nebula-layer,
+.nebula-haze,
+.nebula-noise,
+#impressCanvas,
+.nebula-vignette,
+.nebula-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  will-change: opacity, filter;
+  transition: opacity 1s ease, filter 1.5s ease;
+}
+
+/* Correct z-order for parallax illusion (but static view) */
+#nebula-bg       { z-index: 0; }
+.nebula-layer    { z-index: 1; }
+.nebula-clouds   { z-index: 2; }
+.nebula-haze     { z-index: 3; }
+.nebula-noise    { z-index: 4; }
+#impressCanvas   { z-index: 5; }
+.nebula-vignette { z-index: 6; }
+.nebula-mask     { z-index: 7; }
+
+/* Main content above nebula, but body scrolls normally */
+body {
+  position: relative;
+  z-index: 10;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: transparent;
+}
+
+
+/* Prevent nebula layers from creating extra scrollbars */
+html, body {
+  height: auto;
+  min-height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* Make sure nebula background stays fixed but not interactive */
+#nebula-bg,
+.nebula-clouds,
+.nebula-layer,
+.nebula-haze,
+.nebula-noise,
+.nebula-vignette,
+.nebula-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+
+
+/* ============================================================
+   [2] CORE ANIMATIONS (GLOBAL)
+   ------------------------------------------------------------
+   - Pulse: shifts gradient positions subtly
+   - CloudDrift: causes nebula clouds to float and swirl
+   ============================================================ */
+@keyframes nebulaPulse {
+  0%, 100% { background-position: 25% 50%, 75% 50%, 50% 50%; }
+  50%      { background-position: 35% 52%, 65% 48%, 52% 50%; }
+}
+
+@keyframes cloudDrift {
+  0%   { background-position: 40% 40%, 60% 60%, 50% 70%; }
+  50%  { background-position: 55% 45%, 45% 55%, 60% 65%; }
+  100% { background-position: 40% 40%, 60% 60%, 50% 70%; }
+}
+
+
+/* ============================================================
+   [3] NEBULA CLOUDS
+   ------------------------------------------------------------
+   - Creates soft diffused color clouds
+   - Controlled by theme variables (--cloud1, --cloud2, etc.)
+   ============================================================ */
+.nebula-clouds {
+  background:
+    radial-gradient(circle at 40% 40%, var(--cloud1) 0%, transparent 70%),
+    radial-gradient(circle at 60% 60%, var(--cloud2) 0%, transparent 70%),
+    radial-gradient(circle at 50% 70%, var(--cloud3) 0%, transparent 70%);
+  background-size: 130% 130%;
+  filter: blur(160px);
+  opacity: var(--cloud-opacity);
+  animation: cloudDrift 160s linear infinite;
+}
+
+
+/* ============================================================
+   [4] STARFIELD (DRAWN VIA CANVAS)
+   ------------------------------------------------------------
+   - JS-controlled twinkling star layer
+   - Uses mix-blend-mode: lighten for luminosity realism
+   ============================================================ */
+#impressCanvas {
+  mix-blend-mode: lighten;
+  opacity: var(--stars-opacity);
+  filter: blur(0.5px);
+  transition: opacity 1s ease;
+}
+
+
+/* ============================================================
+   [5] GRADIENT MASK (OPTIONAL)
+   ------------------------------------------------------------
+   - Adds vertical falloff / glow taper
+   ============================================================ */
+.nebula-mask {
+  background: var(--mask-gradient);
+  opacity: var(--mask-opacity);
+  transition: opacity 1s ease;
+}
+
+
+/* ============================================================
+   [6] TEXT SAFETY LAYER + LAYOUT FIX
+   ------------------------------------------------------------
+   - Forces h1/p to render above nebula
+   - Centers content vertically & horizontally (split-screen fix)
+   ============================================================ */
+
+/* Full viewport centering fix */
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: transparent;
+  color: inherit;
+  overflow-x: hidden;
+  overflow-y: auto;
+  position: relative;
+  z-index: 10;
+  isolation: isolate;
+}
+
+
+h1, p {
+  position: relative;
+  z-index: 50;
+  mix-blend-mode: normal !important;
+  transition: color 0.6s ease, text-shadow 0.6s ease;
+}
+
+h1 {
+  font-weight: 700;
+  font-size: 2rem;
+  letter-spacing: 1px;
+  margin: 0.5rem 0;
+}
+
+p {
+  max-width: 600px;
+  margin: 0.5rem auto;
+  line-height: 1.6;
+}
+
+/* Theme toggle stays on top */
+#themeButton {
+  position: fixed;
+  top: 22px;
+  right: 26px;
+  z-index: 999;
+}
+
+
+/* ============================================================
+   [7] PARALLAX DEPTH LAYERS
+   ------------------------------------------------------------
+   - Adds multi-layered drifting gradients for realism
+   ============================================================ */
+.nebula-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.7;
+  background-blend-mode: color-dodge;
+  filter: blur(140px) saturate(1.8);
+  animation: layerFloat 240s linear infinite;
+}
+
+.nebula-layer.red {
+  background: radial-gradient(circle at 20% 40%, rgba(255, 60, 100, 0.8), transparent 70%);
+  animation-delay: 0s;
+  animation-duration: 260s;
+}
+
+.nebula-layer.purple {
+  background: radial-gradient(circle at 50% 50%, rgba(180, 80, 255, 0.6), transparent 70%);
+  animation-delay: 120s;
+  animation-duration: 280s;
+}
+
+.nebula-layer.blue {
+  background: radial-gradient(circle at 80% 60%, rgba(80, 120, 255, 0.8), transparent 70%);
+  animation-delay: 60s;
+  animation-duration: 300s;
+}
+
+@keyframes layerFloat {
+  0%   { transform: translate(0%, 0%) scale(1); }
+  50%  { transform: translate(-3%, 2%) scale(1.1); }
+  100% { transform: translate(0%, 0%) scale(1); }
+}
+
+
+/* ============================================================
+   [8] HAZE & BLOOM
+   ------------------------------------------------------------
+   - Adds atmosphere, glow, and subtle “depth breathing”
+   ============================================================ */
+.nebula-haze {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(255,255,255,0.08) 0%,
+    rgba(0,0,0,0.6) 100%
+  );
+  mix-blend-mode: soft-light;
+  filter: blur(200px);
+  z-index: 1;
+  opacity: 0.4;
+  animation: hazePulse 180s ease-in-out infinite alternate;
+}
+
+@keyframes hazePulse {
+  0%   { opacity: 0.35; filter: blur(180px) brightness(1.0); }
+  50%  { opacity: 0.55; filter: blur(220px) brightness(1.2); }
+  100% { opacity: 0.35; filter: blur(180px) brightness(1.0); }
+}
+
+
+/* ============================================================
+   [9] DEPTH NOISE + COLOR BREATHING
+   ------------------------------------------------------------
+   - Adds fine fractal turbulence for texture
+   - Slowly shifts nebula hue to simulate cosmic radiation
+   ============================================================ */
+.nebula-noise {
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+  background-size: 300px 300px;
+  opacity: 0.08;
+  mix-blend-mode: overlay;
+  z-index: 1;
+  animation: noiseDrift 80s linear infinite;
+}
+
+@keyframes noiseDrift {
+  0%   { transform: translate(0%, 0%) scale(1); }
+  50%  { transform: translate(-3%, 2%) scale(1.05); }
+  100% { transform: translate(0%, 0%) scale(1); }
+}
+
+#nebula-bg {
+  animation: nebulaHueShift 240s ease-in-out infinite alternate;
+}
+
+@keyframes nebulaHueShift {
+  0%   { filter: hue-rotate(0deg) brightness(1.0) contrast(1.15); }
+  50%  { filter: hue-rotate(15deg) brightness(1.2) contrast(1.25); }
+  100% { filter: hue-rotate(0deg) brightness(1.0) contrast(1.15); }
+}
+
+
+/* ============================================================
+   [10] EDGE VIGNETTE / COSMIC FALL-OFF
+   ------------------------------------------------------------
+   - Adds dark border to pull focus toward the nebula center
+   ============================================================ */
+.nebula-vignette {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(
+    circle at center,
+    transparent 60%,
+    rgba(0, 0, 20, 0.9) 100%
+  );
+  z-index: 5;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  opacity: 0.7;
+}

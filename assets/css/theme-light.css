@@ -1,0 +1,141 @@
+/* ============================================================
+   THEME-LIGHT.CSS — Red Team + Blue Team -> Purple Team
+   Light mode ≠ white mode. Crystal depth, balanced colors.
+   ============================================================ */
+
+/* ============================================================
+   [1] CORE TOKENS (Light Theme)
+   ------------------------------------------------------------
+   - Warmer RED (not pink), deeper BLUE, true PURPLE core
+   - Non-white backdrop + vignette for depth
+   ============================================================ */
+html[data-theme="light"]{
+  /* Nebula tones */
+  --nebula-red:   rgba(255, 46, 58, 0.62);   /* 🔴 crimson (no magenta) */
+  --nebula-blue:  rgba(56, 102, 255, 0.62);  /* 🔵 deeper blue */
+  --nebula-core:  rgba(156, 96, 255, 0.78);  /* 🟣 true purple */
+
+  /* Scene base + vignette */
+  --nebula-bg:    #e6e9f4;                   /* cool gray-blue, not white */
+  --nebula-vign:  rgba(26, 22, 48, 0.62);
+
+  /* “Crystal” hero panel tints */
+  --glass-top:    rgba(255,255,255,0.72);
+  --glass-bot:    rgba(234,238,250,0.68);
+  --inner-fog:    rgba(255,255,255,0.08);
+
+  /* Text + accents (no pink cast) */
+  --ink-dark:     #1a1c26;
+  --ink-soft:     #2e3242;
+  --accent-purple:#9b6fff;
+  --accent-red:   #e24040;
+  --accent-blue:  #3f76ff;
+
+  /* Atmosphere */
+  --cloud-opacity: .22;
+  --stars-opacity: .78;
+  --mask-opacity:  .55;
+
+  background: var(--nebula-bg);
+  color: var(--ink-dark);
+}
+
+/* ============================================================
+   [2] NEBULA BASE (balanced R/B -> Purple)
+   ============================================================ */
+html[data-theme="light"] #nebula-bg{
+  background:
+    radial-gradient(32rem 28rem at 18% 42%, var(--nebula-red) 0%,  transparent 74%),
+    radial-gradient(32rem 28rem at 82% 60%, var(--nebula-blue) 0%, transparent 74%),
+    radial-gradient(38rem 34rem at 50% 54%, var(--nebula-core) 0%, transparent 62%),
+    radial-gradient(circle at 50% 50%, rgba(90,80,120,.65) 0%, rgba(30,30,45,.8) 100%),
+    var(--nebula-bg);
+  background-blend-mode: screen, screen, color-dodge, multiply;
+  filter: blur(70px) brightness(1.06) contrast(1.18) saturate(1.12);
+  animation: nebulaPulse 160s ease-in-out infinite alternate;
+}
+
+/* ============================================================
+   [3] DRIFTING DEPTH LAYERS (override the defaults in light)
+   ------------------------------------------------------------
+   Forces the left to read RED, right BLUE, center PURPLE.
+   ============================================================ */
+html[data-theme="light"] .nebula-layer.red{
+  background: radial-gradient(circle at 20% 42%, rgba(255, 38, 38, .85), transparent 72%);
+}
+html[data-theme="light"] .nebula-layer.purple{
+  background: radial-gradient(circle at 50% 50%, rgba(160, 90, 255, .6), transparent 72%);
+}
+html[data-theme="light"] .nebula-layer.blue{
+  background: radial-gradient(circle at 80% 60%, rgba(64, 104, 255, .85), transparent 72%);
+}
+
+/* ============================================================
+   [4] CLOUDS / STARS / MASK
+   ============================================================ */
+html[data-theme="light"] .nebula-clouds{
+  background:
+    radial-gradient(circle at 35% 44%, rgba(255,255,255,.12), transparent 70%),
+    radial-gradient(circle at 63% 56%, rgba(255,255,255,.12), transparent 75%);
+  opacity: var(--cloud-opacity);
+  filter: blur(160px) brightness(1.03);
+  animation: cloudDrift 200s linear infinite;
+}
+
+html[data-theme="light"] #impressCanvas{
+  opacity: var(--stars-opacity);
+  mix-blend-mode: screen;
+  filter: brightness(1.08);
+}
+
+html[data-theme="light"] .nebula-mask{
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255,255,255,0) 55%,
+    rgba(220,220,242,.08) 70%,
+    rgba(114,118,152,.24) 85%,
+    var(--nebula-vign) 100%
+  );
+  opacity: var(--mask-opacity);
+}
+
+/* ============================================================
+   [5] TYPOGRAPHY IN LIGHT — deeper royal-purple emphasis
+   ============================================================ */
+html[data-theme="light"]{
+  /* replace + add these tokens */
+  --accent-purple:        #7a4dff;        /* base purple */
+  --accent-purple-strong: #5b2eff;        /* royal punch */
+  --accent-purple-glow:   rgba(90,46,255,.28);
+  --ink-dark:             #1a1c26;        /* unchanged */
+}
+
+/* Body copy + headings */
+html[data-theme="light"] h1,
+html[data-theme="light"] p{
+  color: var(--ink-dark);
+  text-shadow: 0 0 6px rgba(255,255,255,.22);
+}
+
+/* Emphasis: <strong>, links in hero text */
+html[data-theme="light"] strong,
+
+
+
+/* ============================================================
+   [7] ANIMATIONS
+   ============================================================ */
+@keyframes nebulaPulse{
+  0%   { filter: blur(70px) brightness(1.06) contrast(1.18); }
+  50%  { filter: blur(82px) brightness(1.12) contrast(1.24); }
+  100% { filter: blur(70px) brightness(1.06) contrast(1.18); }
+}
+@keyframes cloudDrift{
+  0%   { transform: translate(0,0) scale(1); }
+  100% { transform: translate(-6%,5%) scale(1.04); }
+}
+@keyframes rimPulse{
+  0%,100% { box-shadow: inset 0 0 0 1.4px rgba(160,120,255,.55); }
+  50%     { box-shadow: inset 0 0 0 1.4px rgba(205,170,255,.78),
+                       0 0 22px rgba(150,100,255,.25); }
+}

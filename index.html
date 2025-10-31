@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <!-- ============================================================
+       [1] META + PAGE SETUP
+       ============================================================ -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Thomas E. Bryant III — Security Automation Engineer</title>
+
+  <!-- ============================================================
+       [2] STYLESHEETS — ORDER MATTERS
+       ============================================================ -->
+  <link rel="stylesheet" href="assets/css/background.css" />
+  <link rel="stylesheet" href="assets/css/theme-dark.css" />
+  <link rel="stylesheet" href="assets/css/theme-light.css" />
+  <link rel="stylesheet" href="assets/css/toggle.css" />
+  <link rel="stylesheet" href="assets/css/nav-dock.css" />
+  <link rel="stylesheet" href="assets/css/hero.css" />
+  <link rel="stylesheet" href="assets/css/about.css" />
+  <link rel="stylesheet" href="assets/css/hero-flip.css" />
+  <link rel="stylesheet" href="assets/css/skills.css" />
+  <link rel="stylesheet" href="assets/css/contact.css" />
+  <link rel="stylesheet" href="assets/css/scrollbar.css" />
+  <link rel="stylesheet" href="assets/css/projects.css" />
+  <link rel="stylesheet" href="assets/css/projects-tabs.css" />
+  <link rel="stylesheet" href="assets/css/experience.css" />
+
+  <style>
+    /* ============================================================
+       GLOBAL PATCH — FINAL FIX v5
+       ------------------------------------------------------------
+       • Fast scroll, one scrollbar
+       • Nebula fixed to viewport
+       • Navbar pinned above all
+       ============================================================ */
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow-x: hidden;        /* prevent horizontal scroll */
+      overflow-y: auto;          /* allow vertical scrolling on document */
+      scroll-behavior: smooth;   /* smooth anchor and script scrolling */
+      background: transparent;
+    }
+    
+    body {
+      position: relative;
+      min-height: 100vh;
+      z-index: 0;
+    }
+
+    main {
+      position: relative;
+      display: block;
+      z-index: 10;
+      width: 100%;
+      padding-top: 115px;
+      padding-bottom: 4rem;
+    }
+
+    /* --- FIXED NEBULA BACKGROUND STACK --- */
+    #nebula-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    #nebula-container > * {
+      position: absolute !important;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    /* --- FLOATING NAVBAR CONTAINER --- */
+    #pf-header {
+      position: relative;       /* ✅ allow navbar to animate itself */
+      width: 100%;
+      z-index: 9999;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+    }
+    
+    #pf-navbar {
+      pointer-events: all;
+    }
+
+  </style>
+</head>
+
+<body>
+  <!-- ============================================================
+       [0] FIXED BACKGROUND WRAPPER
+       ============================================================ -->
+  <div id="nebula-container">
+    <div id="nebula-bg"></div>
+    <div class="nebula-clouds"></div>
+    <div class="nebula-layer red"></div>
+    <div class="nebula-layer purple"></div>
+    <div class="nebula-layer blue"></div>
+    <div class="nebula-haze"></div>
+    <div class="nebula-noise"></div>
+    <canvas id="impressCanvas"></canvas>
+    <div class="nebula-vignette"></div>
+    <div class="nebula-mask"></div>
+  </div>
+
+  <!-- ============================================================
+       [1] FIXED NAV HEADER ABOVE EVERYTHING
+       ============================================================ -->
+  <header id="pf-header">
+    <nav id="pf-navbar" class="nav-dock">
+      <div class="nav-brand">
+        <span class="brand-name">THOMAS E. BRYANT III</span>
+        <small class="brand-title">Security Automation Engineer</small>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#home" class="active"><svg class="icon"><use href="#icon-home"/></svg><span>Home</span></a></li>
+        <li><a href="#about"><svg class="icon"><use href="#icon-user"/></svg><span>About</span></a></li>
+        <li><a href="#skills"><svg class="icon"><use href="#icon-cpu"/></svg><span>Skills</span></a></li>
+        <li><a href="#projects"><svg class="icon"><use href="#icon-box"/></svg><span>Projects</span></a></li>
+        <li><a href="#certs"><svg class="icon"><use href="#icon-award"/></svg><span>Certs</span></a></li>
+        <li><a href="#contact"><svg class="icon"><use href="#icon-mail"/></svg><span>Contact</span></a></li>
+      </ul>
+      <div class="dock-glow" aria-hidden="true"></div>
+    </nav>
+  </header>
+
+  <!-- ============================================================
+       [2] THEME TOGGLE BUTTON
+       ============================================================ -->
+  <button id="themeButton" aria-label="Toggle theme">
+    <svg id="iconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+    </svg>
+    <svg id="iconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+      <circle cx="12" cy="12" r="5"/>
+      <g stroke-width="1.6" stroke-linecap="round">
+        <line x1="12" y1="1" x2="12" y2="4"/>
+        <line x1="12" y1="20" x2="12" y2="23"/>
+        <line x1="4.22" y1="4.22" x2="6.34" y2="6.34"/>
+        <line x1="17.66" y1="17.66" x2="19.78" y2="19.78"/>
+        <line x1="1" y1="12" x2="4" y2="12"/>
+        <line x1="20" y1="12" x2="23" y2="12"/>
+        <line x1="4.22" y1="19.78" x2="6.34" y2="17.66"/>
+        <line x1="17.66" y1="6.34" x2="19.78" y2="4.22"/>
+      </g>
+    </svg>
+  </button>
+
+  <!-- ============================================================
+       [3] SVG SPRITE — ICONS
+       ============================================================ -->
+  <svg style="display:none;">
+    <symbol id="icon-home" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+      <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V12H9v8a2 2 0 0 1-2 2H3z"/>
+    </symbol>
+
+    <symbol id="icon-user" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+      <path d="M20 21v-2a4 4 0 0 0-3-3.87M4 21v-2a4 4 0 0 1 3-3.87M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/>
+    </symbol>
+
+    <symbol id="icon-cpu" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+      <rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect>
+      <rect x="9" y="9" width="6" height="6"></rect>
+      <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"/>
+    </symbol>
+
+    <symbol id="icon-box" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+      <path d="M21 16V8a2 2 0 0 0-1-1.73L13 2.27a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+      <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+      <line x1="12" y1="22.08" x2="12" y2="12"/>
+    </symbol>
+
+    <symbol id="icon-award" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+      <circle cx="12" cy="8" r="6"></circle>
+      <path d="M8.21 13.89L7 23l5-3 5 3-1.21-9.11"/>
+    </symbol>
+
+    <symbol id="icon-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+      <path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/>
+      <polyline points="22,6 12,13 2,6"/>
+    </symbol>
+  </svg>
+
+  <!-- ============================================================
+       [4] MAIN CONTENT START
+       ============================================================ -->
+  <main id="main-content">
+
+
+    <!-- ---------- HERO ---------- -->
+    <section id="hero" class="resume-hero flip-container" aria-label="Introduction">
+      <div class="flipper">
+        <div class="front">
+          <div class="hero-bg-layer" aria-hidden="true"></div>
+          <div class="hero-inner">
+            <div class="hero-text">
+              <div class="hero-eyebrow-label"><span>Automation • Security • Creativity</span></div>
+              <p class="hero-intro">Hi, I’m <strong>Thomas Bryant</strong> — blending automation, security, and creativity.</p>
+              <h1 class="hero-title"><span>Security</span> Automation Engineer</h1>
+
+              <p class="hero-sub">
+                Imagining the future of cybersecurity — where <strong>automation</strong> meets <strong>defense</strong>.<br>
+                Designing and engineering intelligent systems that <strong>adapt</strong> and <strong>respond</strong> to protect enterprise infrastructure at scale.
+              </p>
+
+              <p class="hero-core-text">
+                With an emphasis in <strong>C#</strong>, <strong>Python</strong>, and the <strong>language of APIs</strong>,
+                I’m actively seeking opportunities to help reshape the cybersecurity world through
+                <strong>defensive engineering</strong>, <strong>orchestration</strong>, and <strong>UI/UX design</strong>.
+              </p>
+
+              <div class="hero-pills">
+                <button class="hero-pill red"><span>Security Automation</span></button>
+                <button class="hero-pill blue"><span>API Architecture</span></button>
+                <button class="hero-pill purple"><span>Defensive Engineering</span></button>
+              </div>
+
+              <br><br>
+              <a class="cta-primary" href="assets/Thomas_Bryant_Resume.pdf" download>Download Résumé</a>
+            </div>
+
+            <figure class="hero-portrait">
+              <img src="images/Thomas Bryant.png" alt="Animated character portrait of Thomas Bryant">
+            </figure>
+          </div>
+          <div class="flip-hint">Click to Flip</div>
+        </div>
+
+        <!-- ---------- BACK (About Side) ---------- -->
+        <div class="back">
+          <div class="hero-back">
+            <div class="about-inner">
+              <a class="about-portrait" href="assets/Thomas_Bryant_Resume.pdf" download aria-label="Download Résumé">
+                <img src="images/Thomas Bryant Back.png" alt="Animated portrait of Thomas Bryant">
+              </a>
+
+              <div class="about-text">
+                <div class="hero-eyebrow-label"><span>Automation • Security • Creativity</span></div>
+                <h2>About Me</h2>
+                <p>I’m an <strong>Automation Specialist</strong> who thrives where cybersecurity meets innovation. I design and build secure systems, integrate APIs, and engineer automation that scales intelligently.</p>
+                <ul class="about-points">
+                  <li>Bridge operations and security through practical automation.</li>
+                  <li>Engineer clarity and efficiency using <strong>C#</strong>, <strong>Python</strong>, and modern SOAR frameworks.</li>
+                  <li>Transform manual security processes into automated, auditable, repeatable workflows.</li>
+                </ul>
+                <p>
+                  Outside of professional work, I channel that same creativity into projects like
+                  <a href="#" class="pill red">My Artisan Apothecary</a> — candle &amp; spice crafting — 
+                  and <a href="#" class="pill blue">Dojo Deckbuilder</a>, a martial-arts-themed card game blending humor, design, and strategy.
+                </p>
+                <div class="about-subcard">
+                  <h3>Driven to Collaborate, Build, and Break (Responsibly)</h3>
+                  <p>
+                    I’m actively seeking opportunities that push my boundaries in <strong>Purple Teaming</strong>,
+                    <strong>Adversary Emulation</strong>, and <strong>Defensive Automation</strong> — where creativity and engineering meet to make security smarter.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="flip-hint">Click to Flip</div>
+        </div>
+      </div>
+    </section>
+
+<!-- ============================================================
+     [SKILLS & PROFICIENCIES]
+     ------------------------------------------------------------
+     • Paper-Fu Dark Crystal layout with refined glass panels
+     • Balanced left/right visual weight
+     • Scrollable right card + hover dot animation
+     • Glow divider & technical arsenal enhancements
+     ============================================================ -->
+<section id="skills" class="paper-card layered aos skills-section">
+
+  <!-- ---------- Section Heading ---------- -->
+  <h2>
+    <i class="fa fa-dice-d20 rpg-icon"></i>
+    Skills &amp; Proficiencies
+  </h2>
+
+  <!-- ---------- Core Grid ---------- -->
+  <div class="skills-wrapper">
+    
+    <!-- ---------- LEFT STACKED MINI-CARDS ---------- -->
+    <div class="skills-card left-stack">
+      <div class="mini-card">
+        <h3><i class="fa fa-terminal"></i> Core Disciplines</h3>
+        <ul>
+          <li><i class="fa fa-shield-alt"></i> Security Engineering &amp; Defensive Automation</li>
+          <li><i class="fa fa-cogs"></i> SOAR &amp; Workflow Orchestration (Tines, Rapid7 IDR)</li>
+          <li><i class="fa fa-code"></i> Secure Development (C# / Python / .NET)</li>
+          <li><i class="fa fa-database"></i> SQL, API, and Systems Integration</li>
+          <li><i class="fa fa-network-wired"></i> SIEM / EDR Integration (CrowdStrike • Rapid7)</li>
+        </ul>
+      </div>
+
+      <div class="mini-card lower">
+        <h3><i class="fa fa-bolt"></i> Power-Ups</h3>
+        <ul>
+          <li><i class="fa fa-user-shield"></i> RBAC &amp; Permission Model Design</li>
+          <li><i class="fa fa-brain"></i> Threat Modeling &amp; Purple Team Strategy</li>
+          <li><i class="fa fa-wrench"></i> Automation Maintenance &amp; Hardening</li>
+          <li><i class="fa fa-comments"></i> Documentation &amp; Mentorship</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ---------- RIGHT SCROLLABLE SKILL GRID ---------- -->
+    <div class="skills-card scrollable">
+      <div class="skills-scroll">
+
+        <div class="skill">
+          <span>C# <span class="rpg-text">(Code Warrior)</span></span>
+          <div class="bar">
+            <span class="bar-dot filled"></span><span class="bar-dot filled"></span><span class="bar-dot filled"></span>
+            <span class="bar-dot filled"></span><span class="bar-dot filled"></span><span class="bar-dot filled"></span>
+            <span class="bar-dot filled"></span><span class="bar-dot"></span><span class="bar-dot"></span><span class="bar-dot"></span>
+          </div>
+          <p class="rpg-text">Critical hits vs legacy enterprise code.</p>
+        </div>
+
+        <div class="skill">
+          <span>Python <span class="rpg-text">(Script Ninja)</span></span>
+          <div class="bar">
+            <span class="bar-dot filled"></span><span class="bar-dot filled"></span><span class="bar-dot filled"></span>
+            <span class="bar-dot filled"></span><span class="bar-dot filled"></span><span class="bar-dot filled"></span>
+            <span class="bar-dot"></span><span class="bar-dot"></span><span class="bar-dot"></span><span class="bar-dot"></span>
+          </div>
+          <p class="rpg-text">Sneaks automation into impossible places.</p>
+        </div>
+
+        <div class="skill">
+          <span>Secure Coding &amp; RBAC <span class="rpg-text">(Security Sentinel)</span></span>
+          <div class="bar">
+            <span class="bar-dot filled"></span><span class="bar-dot filled"></span><span class="bar-dot filled"></span>
+            <span class="bar-dot filled"></span><span class="bar-dot filled"></span><span class="bar-dot"></span>
+            <span class="bar-dot"></span><span class="bar-dot"></span><span class="bar-dot"></span><span class="bar-dot"></span>
+          </div>
+          <p class="rpg-text">Shields the realm from injection dragons.</p>
+        </div>
+
+        <div class="skill">
+          <span>Automation &amp; APIs <span class="rpg-text">(Automation Overlord)</span></span>
+          <div class="bar">
+            <span class="bar-dot filled"></span><span class="bar-dot filled"></span><span class="bar-dot filled"></span>
+            <span class="bar-dot filled"></span><span class="bar-dot filled"></span><span class="bar-dot filled"></span>
+            <span class="bar-dot filled"></span><span class="bar-dot"></span><span class="bar-dot"></span><span class="bar-dot"></span>
+          </div>
+          <p class="rpg-text">Commands armies of scripts to defend the kingdom.</p>
+        </div>
+
+        <div class="skill">
+          <span>Web Design &amp; UX <span class="rpg-text">(Interface Architect)</span></span>
+          <div class="bar">
+            <span class="bar-dot filled"></span><span class="bar-dot filled"></span><span class="bar-dot filled"></span>
+            <span class="bar-dot filled"></span><span class="bar-dot filled"></span>
+            <span class="bar-dot"></span><span class="bar-dot"></span><span class="bar-dot"></span><span class="bar-dot"></span><span class="bar-dot"></span>
+          </div>
+          <p class="rpg-text">Crafts user journeys that feel like flow-charts in motion.</p>
+        </div>
+
+        <div class="skill">
+          <span>SOAR &amp; Orchestration <span class="rpg-text">(Workflow Tactician)</span></span>
+          <div class="bar">
+            <span class="bar-dot filled"></span><span class="bar-dot filled"></span><span class="bar-dot filled"></span>
+            <span class="bar-dot filled"></span><span class="bar-dot filled"></span><span class="bar-dot"></span>
+            <span class="bar-dot"></span><span class="bar-dot"></span><span class="bar-dot"></span><span class="bar-dot"></span>
+          </div>
+          <p class="rpg-text">Directs automated legions with pinpoint precision.</p>
+        </div>
+
+        <div class="skill">
+          <span>Cloud &amp; Infrastructure <span class="rpg-text">(Ops Alchemist)</span></span>
+          <div class="bar">
+            <span class="bar-dot filled"></span><span class="bar-dot filled"></span><span class="bar-dot filled"></span>
+            <span class="bar-dot filled"></span><span class="bar-dot"></span>
+            <span class="bar-dot"></span><span class="bar-dot"></span><span class="bar-dot"></span><span class="bar-dot"></span><span class="bar-dot"></span>
+          </div>
+          <p class="rpg-text">Transmutes bare metal into scalable fortresses.</p>
+        </div>
+
+        <div class="skill">
+          <span>Threat Modeling <span class="rpg-text">(Adversary Scholar)</span></span>
+          <div class="bar">
+            <span class="bar-dot filled"></span><span class="bar-dot filled"></span><span class="bar-dot filled"></span>
+            <span class="bar-dot filled"></span><span class="bar-dot"></span>
+            <span class="bar-dot"></span><span class="bar-dot"></span><span class="bar-dot"></span><span class="bar-dot"></span><span class="bar-dot"></span>
+          </div>
+          <p class="rpg-text">Reads the enemy’s playbook before the game begins.</p>
+        </div>
+
+        <div class="skill">
+          <span>Documentation &amp; Mentorship <span class="rpg-text">(Knowledge Sage)</span></span>
+          <div class="bar">
+            <span class="bar-dot filled"></span><span class="bar-dot filled"></span><span class="bar-dot filled"></span>
+            <span class="bar-dot filled"></span><span class="bar-dot filled"></span>
+            <span class="bar-dot"></span><span class="bar-dot"></span><span class="bar-dot"></span><span class="bar-dot"></span><span class="bar-dot"></span>
+          </div>
+          <p class="rpg-text">Writes scrolls and guides to train future heroes.</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ---------- TECHNICAL ARSENAL ---------- -->
+  <div class="tag-repo">
+    <div class="tag-header">
+      <h3><i class="fa fa-tags"></i> Technical Arsenal</h3>
+
+      <div class="tag-filters">
+        <button class="tag-filter active" data-filter="all">All</button>
+        <button class="tag-filter" data-filter="languages">Languages</button>
+        <button class="tag-filter" data-filter="frameworks">Frameworks</button>
+        <button class="tag-filter" data-filter="security">Security</button>
+        <button class="tag-filter" data-filter="systems">Systems</button>
+      </div>
+    </div>
+
+    <div class="tag-scroll">
+      <span class="tag red" data-category="languages">C#</span>
+      <span class="tag purple" data-category="languages">Python</span>
+      <span class="tag blue" data-category="languages">JavaScript</span>
+      <span class="tag cyan" data-category="languages">HTML5</span>
+      <span class="tag cyan" data-category="languages">CSS3</span>
+      <span class="tag blue" data-category="languages">PowerShell</span>
+
+      <span class="tag purple" data-category="frameworks">.NET</span>
+	  <span class="tag purple" data-category="frameworks">MITRE ATT&CK!</span>
+
+      <span class="tag red" data-category="security">Tines</span>
+      <span class="tag purple" data-category="security">Rapid7</span>
+      <span class="tag blue" data-category="security">CrowdStrike</span>
+      <span class="tag cyan" data-category="security">PagerDuty</span>
+      <span class="tag purple" data-category="security">Okta</span>
+      <span class="tag red" data-category="security">Active Directory</span>
+	  <span class="tag purple" data-category="security">ZScaler</span>
+	  <span class="tag blue" data-category="security">AirLock/ThreatLocker</span>
+	  <span class="tag cyan" data-category="security">Carbon Black</span>
+
+      <span class="tag cyan" data-category="systems">Azure</span>
+      <span class="tag red" data-category="systems">Linux ( Arch )</span>
+      <span class="tag purple" data-category="systems">Raspberry Pi</span>
+      <span class="tag blue" data-category="systems">GitHub</span>
+      <span class="tag cyan" data-category="systems">Docker</span>
+      <span class="tag purple" data-category="systems">VirtualBox</span>
+      <span class="tag blue" data-category="systems">ProtonVPN</span>
+	  <span class="tag blue" data-category="systems">Discord</span>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     EXPERIENCE & EDUCATION v4.2 — Paper-Fu Crystal Timeline
+     ------------------------------------------------------------
+     • Inline SVG controls (Eye / Next / Reset)
+     • Unified violet palette (#9e70ff → #b58dff)
+     • Clean stacking, no pink bleed
+     • Triple-dot shimmer cue for layered cards
+     ============================================================ -->
+<section id="experience" class="experience-section paper-card layered aos" aria-labelledby="experienceHeading">
+
+  <!-- ---------- Section Heading ---------- -->
+  <h2 id="experienceHeading">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg>
+    Experience &amp; Education
+  </h2>
+
+  <!-- ---------- Filter Bar ---------- -->
+  <div class="exp-filters" role="toolbar" aria-label="Filter timeline categories">
+    <button class="exp-filter-btn active" data-filter="all" aria-pressed="true">All</button>
+    <button class="exp-filter-btn" data-filter="experience">Experience</button>
+    <button class="exp-filter-btn" data-filter="education">Education</button>
+    <button class="exp-filter-btn" data-filter="certification">Certifications</button>
+    <button class="exp-filter-btn" data-filter="conference">Conferences</button>
+    <button class="exp-filter-btn" data-filter="training">Paid Training</button>
+    <button class="exp-filter-btn" data-filter="webinar">Webinars</button>
+    <button class="exp-filter-btn" data-filter="roadmap">Roadmap</button>
+  </div>
+
+  <!-- ---------- Timeline ---------- -->
+  <div class="timeline-wrap">
+    <div class="timeline-column" role="list" aria-label="Timeline entries">
+      <div class="timeline-rail" aria-hidden="true"></div>
+
+      <!-- =======================================================
+           CERTIFICATION — BTL1
+           ======================================================= -->
+      <article class="timeline-item has-stack" data-category="certification" role="listitem">
+        <header class="timeline-header">
+          <div class="timeline-meta">
+            <h3 class="timeline-title">BTL1 — Blue Team Level 1</h3>
+            <div class="timeline-sub">Certification (Date: TBD)</div>
+          </div>
+          <div class="timeline-controls">
+            <!-- Eye -->
+            <button class="icon-btn exp-eye" title="Hide this item">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+            <!-- Next -->
+            <button class="icon-btn exp-next" title="Next layer (Details)">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"/>
+              </svg>
+            </button>
+            <!-- Reset -->
+            <button class="icon-btn exp-reset" title="Reset stack">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="1 4 1 10 7 10"/>
+                <path d="M3.5 15a9 9 0 1 0 .5-9.36"/>
+              </svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="exp-stack">
+          <!-- Layer 1 -->
+          <section class="stack-layer is-active" data-layer="1">
+            <p>Blue-team certification emphasizing detection engineering, log analysis, incident response, and defensive operations.</p>
+            <div class="tag-row">
+              <span class="tag purple">Blue Team</span>
+              <span class="tag cyan">Detection</span>
+              <span class="tag blue">SIEM</span>
+            </div>
+          </section>
+          <!-- Layer 2 -->
+          <section class="stack-layer" data-layer="2">
+            <ul class="feature-list">
+              <li>Core skills: threat hunting, enrichment, correlation, and alert triage.</li>
+              <li>Hands-on labs mapped to MITRE ATT&amp;CK.</li>
+              <li>Deliverables: detection notes and refinement checklist.</li>
+            </ul>
+          </section>
+          <!-- Layer 3 -->
+          <section class="stack-layer" data-layer="3">
+            <ul class="feature-list">
+              <li>Outcome: reusable blue-team playbook patterns for SOC use.</li>
+              <li>Next: publish detection runbooks and tuning PRs.</li>
+            </ul>
+          </section>
+        </div>
+      </article>
+
+      <!-- =======================================================
+           TRAINING — 100 Days of Code
+           ======================================================= -->
+      <article class="timeline-item has-stack" data-category="training" role="listitem">
+        <header class="timeline-header">
+          <div class="timeline-meta">
+            <h3 class="timeline-title">100 Days of Code — Python (Udemy)</h3>
+            <div class="timeline-sub">Self-directed (Date: TBD)</div>
+          </div>
+          <div class="timeline-controls">
+            <button class="icon-btn exp-eye" title="Hide item">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+            <button class="icon-btn exp-next" title="Next layer">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"/>
+              </svg>
+            </button>
+            <button class="icon-btn exp-reset" title="Reset stack">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="1 4 1 10 7 10"/><path d="M3.5 15a9 9 0 1 0 .5-9.36"/>
+              </svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="exp-stack">
+          <section class="stack-layer is-active" data-layer="1">
+            <p>Daily Python practice — automation patterns, data parsing, quick utilities, and API scripting.</p>
+            <div class="tag-row"><span class="tag purple">Udemy</span><span class="tag cyan">Python</span></div>
+          </section>
+          <section class="stack-layer" data-layer="2">
+            <ul class="feature-list">
+              <li>Built a small toolkit: CSV wrangler, log tokenizer, and API fetcher.</li>
+              <li>Logged progress; candidates for SOAR helper functions.</li>
+            </ul>
+          </section>
+        </div>
+      </article>
+
+      <!-- =======================================================
+           CONFERENCE — Wild West Hackin’ Fest
+           ======================================================= -->
+      <article class="timeline-item has-stack" data-category="conference training" role="listitem">
+        <header class="timeline-header">
+          <div class="timeline-meta">
+            <h3 class="timeline-title">Wild West Hackin’ Fest — Conf + Paid Training</h3>
+            <div class="timeline-sub">Purple Teaming: Attack Emulation, Reporting, Detection Identification</div>
+          </div>
+          <div class="timeline-controls">
+            <button class="icon-btn exp-eye" title="Hide item">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+            <button class="icon-btn exp-next" title="Next layer">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+            <button class="icon-btn exp-reset" title="Reset">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.5 15a9 9 0 1 0 .5-9.36"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="exp-stack">
+          <section class="stack-layer is-active" data-layer="1">
+            <p>Attended past two years. Focused on AI + Atomic Red Team and Purple operations. Last year: Intro to Python track.</p>
+            <div class="tag-row"><span class="tag red">Conference</span><span class="tag purple">Purple Team</span><span class="tag blue">AI / Atomic RT</span></div>
+          </section>
+          <section class="stack-layer" data-layer="2">
+            <ul class="feature-list">
+              <li>Produced emulation notes; mapped detections to ATT&amp;CK.</li>
+              <li>Action item: convert labs into SOC runbooks &amp; Tines stories.</li>
+            </ul>
+          </section>
+        </div>
+      </article>
+
+      <!-- =======================================================
+           CONFERENCE — CypherCon
+           ======================================================= -->
+      <article class="timeline-item has-stack" data-category="conference" role="listitem">
+        <header class="timeline-header">
+          <div class="timeline-meta">
+            <h3 class="timeline-title">CypherCon</h3>
+            <div class="timeline-sub">Attended last year; planning again for 2026</div>
+          </div>
+          <div class="timeline-controls">
+            <button class="icon-btn exp-eye" title="Hide item">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+            <button class="icon-btn exp-next" title="Next layer">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+            <button class="icon-btn exp-reset" title="Reset">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.5 15a9 9 0 1 0 .5-9.36"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="exp-stack">
+          <section class="stack-layer is-active" data-layer="1">
+            <p>Talks and workshops across blue-team ops, detections, and adversary emulation.</p>
+            <div class="tag-row"><span class="tag blue">Security Conf</span></div>
+          </section>
+          <section class="stack-layer" data-layer="2">
+            <ul class="feature-list">
+              <li>Networking outcomes and session notes queued for knowledge base.</li>
+              <li>Target for 2026: speaker or lightning talk slot.</li>
+            </ul>
+          </section>
+        </div>
+      </article>
+
+      <!-- =======================================================
+           WEBINARS — BHIS AntiCasts
+           ======================================================= -->
+      <article class="timeline-item recurring" data-category="webinar" role="listitem">
+        <header class="timeline-header">
+          <div class="timeline-meta">
+            <h3 class="timeline-title">BHIS AntiCasts — Weekly (Black Hills InfoSec)</h3>
+            <div class="timeline-sub">Ongoing education</div>
+          </div>
+          <div class="timeline-controls">
+            <span class="badge" title="Recurring">∞</span>
+            <button class="icon-btn exp-eye" title="Hide item">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </header>
+        <div class="timeline-summary">
+          <p>Weekly webinars covering pentesting, SOC skills, IR, and practical defense.</p>
+          <div class="tag-row"><span class="tag purple">BHIS</span><span class="tag cyan">AntiCast</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <p class="muted" style="margin-top:.8rem;font-size:.9rem;">
+    Tip: Use the filters to focus on certifications, education, or trainings. Click ➜ to page through a stack.
+  </p>
+</section>
+
+
+
+
+<!-- ============================================================
+     [PROJECTS v3.9] — Paper-Fu Projects & Creations Showcase
+     ------------------------------------------------------------
+     • Color-coded tabs (Web, C#, Discord, SOAR, Scripts, Other)
+     • Rich project descriptions + polished consistency
+     • Unified Paper-Fu tone with crystal clarity
+     ============================================================ -->
+<section id="projects" class="projects-section paper-card layered aos">
+  <h2><i class="fa fa-cubes"></i> Projects &amp; Creations</h2>
+
+  <!-- ---------- CATEGORY TABS ---------- -->
+  <nav class="projects-tabs" role="tablist">
+    <button class="tab-button active purple" data-tab="web" aria-selected="true">Web Design &amp; UX</button>
+    <button class="tab-button red" data-tab="csharp" aria-selected="false">C# Applications</button>
+    <button class="tab-button blue" data-tab="discord" aria-selected="false">Discord Admin</button>
+    <button class="tab-button green" data-tab="soar" aria-selected="false">SOAR Automation</button>
+    <button class="tab-button gray" data-tab="scripts" aria-selected="false">Scripts</button>
+    <button class="tab-button amber" data-tab="other" aria-selected="false">Other Endeavors</button>
+  </nav>
+
+  <!-- ---------- PANELS WRAPPER ---------- -->
+  <div class="tabs-wrap">
+
+    <!-- ===== WEB DESIGN & UX ===== -->
+    <section class="tab-panel active" id="tab-web">
+      <!-- My Artisan Apothecary -->
+      <article class="accordion-card">
+        <header class="card-summary">
+          <img src="images/projects/artisan-thumb.png" alt="My Artisan Apothecary" class="card-thumb">
+          <div class="card-info">
+            <h3 class="card-title">My Artisan Apothecary</h3>
+            <p class="card-blurb">
+              A <strong>multi-brand digital ecosystem</strong> bringing together <em>Flamewood Candle Co.</em> and<em>Stealth Spice Co.</em> under one cohesive identity.
+              Each brand shares a unified Paper-Fu aesthetic — layered depth, nebula gradients, and hand-crafted presentation.
+            </p>
+            <div class="project-tags">
+              <span class="tag purple">HTML</span><span class="tag blue">CSS</span><span class="tag cyan">JS</span>
+            </div>
+          </div>
+          <button class="card-toggle" aria-expanded="false"></button>
+        </header>
+        <div class="card-details">
+          <ul class="feature-list">
+            <li>Unified design system with tokenized variables and brand color profiles.</li>
+            <li>Individual sub-sites seamlessly integrated under a shared portal.</li>
+            <li>Optimized for SEO, page speed, and lightweight asset delivery.</li>
+          </ul>
+          <div class="links">
+            <a href="https://myartisanapothecary.com" target="_blank" class="btn-ghost">Visit Site</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Task Karate -->
+      <article class="accordion-card">
+        <header class="card-summary">
+          <img src="images/projects/taskkarate-thumb.png" alt="Task Karate" class="card-thumb">
+          <div class="card-info">
+            <h3 class="card-title">Task Karate</h3>
+            <p class="card-blurb">
+              A <strong>dojo website redesign</strong> that fuses discipline and playfulness through the Paper-Fu art style.
+              The site features <em>rank progression systems, class schedules, and digital belt tracking</em> for students.
+            </p>
+            <div class="project-tags">
+              <span class="tag purple">UX</span><span class="tag cyan">Responsive</span><span class="tag blue">Design</span>
+            </div>
+          </div>
+          <button class="card-toggle" aria-expanded="false"></button>
+        </header>
+        <div class="card-details">
+          <ul class="feature-list">
+            <li>Printable belt charts and training PDFs styled to match the dojo brand.</li>
+            <li>Mobile-first architecture with dual-column layout for class schedules.</li>
+            <li>Used live in-studio via kiosk and classroom display.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Interactive Resume -->
+      <article class="accordion-card">
+        <header class="card-summary">
+          <img src="images/projects/resume-thumb.png" alt="Interactive Resume" class="card-thumb">
+          <div class="card-info">
+            <h3 class="card-title">Interactive Résumé (This Site)</h3>
+            <p class="card-blurb">
+              A <strong>living, interactive résumé</strong> designed to showcase personality and professional skill through glass-layered visuals, 
+              animated panels, and a <em>terminal-style contact interface</em>.
+            </p>
+            <div class="project-tags">
+              <span class="tag purple">Web</span><span class="tag blue">Design</span><span class="tag cyan">Accessibility</span>
+            </div>
+          </div>
+          <button class="card-toggle" aria-expanded="false"></button>
+        </header>
+        <div class="card-details">
+          <ul class="feature-list">
+            <li>Dual-panel hero flip system (About + Hero) using pure CSS and JS.</li>
+            <li>“Impress Mode” toggle for recruiter or portfolio views.</li>
+            <li>Paper-Fu glass styling with full dark/light theme parity.</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <!-- ===== C# APPLICATIONS ===== -->
+    <section class="tab-panel" id="tab-csharp" hidden>
+      <!-- Kwik Identity -->
+      <article class="accordion-card">
+        <header class="card-summary">
+          <img src="images/projects/kwikidentity-thumb.png" alt="Kwik Identity" class="card-thumb">
+          <div class="card-info">
+            <h3 class="card-title">Kwik Identity</h3>
+            <p class="card-blurb">
+              A secure, modular automation suite combining the functionality of <em>KT_RESET</em> and <em>KT_NINJA</em>.
+              It provides streamlined access to tools like <strong>Kwik Search, Kwik Time, and Kwik Pass</strong> for internal IT operations.
+            </p>
+            <div class="project-tags">
+              <span class="tag red">C#</span><span class="tag blue">.NET</span><span class="tag purple">WinForms</span>
+            </div>
+          </div>
+          <button class="card-toggle" aria-expanded="false"></button>
+        </header>
+        <div class="card-details">
+          <ul class="feature-list">
+            <li>Encrypted configuration and integrated RBAC module enforcement.</li>
+            <li>Resetti utility enables MFA + network password resets securely.</li>
+            <li>Includes internal modules for search, scheduling, and credential generation.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- SPAMr -->
+      <article class="accordion-card">
+        <header class="card-summary">
+          <img src="images/projects/spamr-thumb.png" alt="SPAMr" class="card-thumb">
+          <div class="card-info">
+            <h3 class="card-title">SPAMr</h3>
+            <p class="card-blurb">
+              <strong>Security Penetration and Monitoring Reporter</strong> — an internal red-team tool designed to 
+              ethically test <strong>MFA push fatigue</strong> within a corporate environment.
+            </p>
+            <div class="project-tags">
+              <span class="tag red">Security</span><span class="tag blue">Audit</span><span class="tag purple">Pen-Test</span>
+            </div>
+          </div>
+          <button class="card-toggle" aria-expanded="false"></button>
+        </header>
+        <div class="card-details">
+          <ul class="feature-list">
+            <li>Simulates legitimate Okta Push notifications to test employee vigilance.</li>
+            <li>Logs and reports events to the InfoSec team for review and awareness campaigns.</li>
+            <li>Helps identify social engineering weaknesses safely.</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <!-- ===== DISCORD ADMIN ===== -->
+    <section class="tab-panel" id="tab-discord" hidden>
+      <!-- Ragol Relocation Bot -->
+      <article class="accordion-card">
+        <header class="card-summary">
+          <img src="images/projects/ragol-thumb.png" alt="Ragol Relocation Bot" class="card-thumb">
+          <div class="card-info">
+            <h3 class="card-title">Ragol Relocation Bot</h3>
+            <p class="card-blurb">
+              A custom <strong>Discord.js</strong> automation bot for server roles, XP systems, and event coordination built for the <em>PSO Blue Burst</em> community.
+            </p>
+            <div class="project-tags">
+              <span class="tag purple">Node.js</span><span class="tag cyan">Discord.js</span><span class="tag blue">Automation</span>
+            </div>
+          </div>
+          <button class="card-toggle" aria-expanded="false"></button>
+        </header>
+        <div class="card-details">
+          <ul class="feature-list">
+            <li>Manages user onboarding, event scheduling, and team assignments.</li>
+            <li>Integrates XP-based level systems and dynamic role allocation.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Insult Bot -->
+      <article class="accordion-card">
+        <header class="card-summary">
+          <img src="images/projects/insultbot-thumb.png" alt="Insult Bot" class="card-thumb">
+          <div class="card-info">
+            <h3 class="card-title">Insult Bot</h3>
+            <p class="card-blurb">
+              A light-hearted side project featuring over 200 original, PSO-themed “burns” for team events — 
+              fully randomized and safe-for-work humor automation.
+            </p>
+            <div class="project-tags">
+              <span class="tag blue">AI</span><span class="tag purple">Humor</span><span class="tag cyan">Discord.js</span>
+            </div>
+          </div>
+          <button class="card-toggle" aria-expanded="false"></button>
+        </header>
+        <div class="card-details">
+          <ul class="feature-list">
+            <li>Utilizes structured JSON arrays for fast randomized content delivery.</li>
+            <li>Modular and easily expandable insult sets for themed events.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Server Admin -->
+      <article class="accordion-card">
+        <header class="card-summary">
+          <img src="images/projects/serveradmin-thumb.png" alt="Server Admin (PSBros)" class="card-thumb">
+          <div class="card-info">
+            <h3 class="card-title">Server Admin (PSBros)</h3>
+            <p class="card-blurb">
+              A moderation and automation toolkit used to manage multiple PSO community servers, including moderation commands, event logs, and tiered access roles.
+            </p>
+            <div class="project-tags">
+              <span class="tag red">Admin</span><span class="tag purple">Moderation</span><span class="tag blue">Automation</span>
+            </div>
+          </div>
+          <button class="card-toggle" aria-expanded="false"></button>
+        </header>
+        <div class="card-details">
+          <ul class="feature-list">
+            <li>Centralized control panel for moderators and role distribution.</li>
+            <li>Built with redundancy and quick-deploy functions for rapid rollback.</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <!-- ===== SOAR AUTOMATIONS ===== -->
+    <section class="tab-panel" id="tab-soar" hidden>
+      <!-- AirLock OTP Generator -->
+      <article class="accordion-card">
+        <header class="card-summary">
+          <img src="images/projects/airlock-thumb.png" alt="AirLock OTP Generator" class="card-thumb">
+          <div class="card-info">
+            <h3 class="card-title">AirLock OTP Generator</h3>
+            <p class="card-blurb">
+              Creates time-limited <strong>One-Time Pads</strong> allowing users to execute untrusted software after MFA verification.
+              Enforces membership validation and logs all activity via Tines.
+            </p>
+            <div class="project-tags">
+              <span class="tag blue">Tines</span><span class="tag cyan">SOAR</span><span class="tag purple">Security</span>
+            </div>
+          </div>
+          <button class="card-toggle" aria-expanded="false"></button>
+        </header>
+        <div class="card-details">
+          <ul class="feature-list">
+            <li>Integrates with Active Directory for dynamic group checks.</li>
+            <li>Enforces OTP expiration with midnight reset policy.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- CS USB Temp Allow -->
+      <article class="accordion-card">
+        <header class="card-summary">
+          <img src="images/projects/csusb-thumb.png" alt="CS USB Temp Allow" class="card-thumb">
+          <div class="card-info">
+            <h3 class="card-title">CS USB Temp Allow</h3>
+            <p class="card-blurb">
+              Temporary access automation that adds approved users to a <strong>CrowdStrike USB Allow</strong> group for a single day, automatically removed at midnight by cleanup flow.
+            </p>
+            <div class="project-tags">
+              <span class="tag green">Tines</span><span class="tag blue">CrowdStrike</span><span class="tag purple">SOAR</span>
+            </div>
+          </div>
+          <button class="card-toggle" aria-expanded="false"></button>
+        </header>
+        <div class="card-details">
+          <ul class="feature-list">
+            <li>Uses Tines for scheduling, approval, and automation workflow.</li>
+            <li>Executes full group cleanup automatically at midnight.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Unified Security Alert Management -->
+      <article class="accordion-card">
+        <header class="card-summary">
+          <img src="images/projects/unified-thumb.png" alt="Unified Security Alert Management" class="card-thumb">
+          <div class="card-info">
+            <h3 class="card-title">Unified Security Alert Management</h3>
+            <p class="card-blurb">
+              A <strong>Tines-based automation pipeline</strong> aggregating alerts from <em>CrowdStrike, Rapid7, Thinkst Canary</em>, and more — transforming raw telemetry into actionable cases.
+            </p>
+            <div class="project-tags">
+              <span class="tag purple">Automation</span><span class="tag cyan">Integration</span><span class="tag blue">Tines</span>
+            </div>
+          </div>
+          <button class="card-toggle" aria-expanded="false"></button>
+        </header>
+        <div class="card-details">
+          <ul class="feature-list">
+            <li>Normalizes and triages cross-platform alerts using AI classification.</li>
+            <li>Auto-assigns severity, TTP mapping, and ownership to SecOps queues.</li>
+            <li>Drastically reduces manual case handling time.</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <!-- ===== SCRIPTS ===== -->
+    <section class="tab-panel" id="tab-scripts" hidden>
+      <article class="accordion-card">
+        <header class="card-summary">
+          <img src="images/projects/scripts-thumb.png" alt="Automation Scripts" class="card-thumb">
+          <div class="card-info">
+            <h3 class="card-title">Security Automation Scripts</h3>
+            <p class="card-blurb">
+              A growing private library of <strong>Python</strong> and <strong>PowerShell</strong> scripts supporting internal security automation, data parsing, and rapid diagnostics.
+            </p>
+            <div class="project-tags">
+              <span class="tag red">Python</span><span class="tag cyan">PowerShell</span><span class="tag blue">API</span>
+            </div>
+          </div>
+          <button class="card-toggle" aria-expanded="false"></button>
+        </header>
+        <div class="card-details"><p class="rpg-text">Currently in private development — more to come.</p></div>
+      </article>
+    </section>
+
+    <!-- ===== OTHER ENDEAVORS ===== -->
+    <section class="tab-panel" id="tab-other" hidden>
+      <!-- Dojo Deckbuilder -->
+      <article class="accordion-card">
+        <header class="card-summary">
+          <img src="images/projects/dojo-thumb.png" alt="Dojo Deckbuilder" class="card-thumb">
+          <div class="card-info">
+            <h3 class="card-title">Dojo Deckbuilder</h3>
+            <p class="card-blurb">
+              A martial-arts-themed deck-building card game blending <strong>strategy, comedy, and parody</strong>.
+              Inspired by <em>Munchkin</em>, <em>Boss Monster</em>, and <em>Disgaea</em>, it features over-the-top martial artists and real-world mechanics.
+            </p>
+            <div class="project-tags">
+              <span class="tag amber">Game</span><span class="tag purple">Design</span><span class="tag red">Parody</span>
+            </div>
+          </div>
+          <button class="card-toggle" aria-expanded="false"></button>
+        </header>
+        <div class="card-details"><ul class="feature-list"><li>Playable JS prototype + dynamic card generation engine.</li></ul></div>
+      </article>
+
+      <!-- Blog -->
+      <article class="accordion-card">
+        <header class="card-summary">
+          <img src="images/projects/blog-thumb.png" alt="Blog" class="card-thumb">
+          <div class="card-info">
+            <h3 class="card-title">Blog (Coming Soon)</h3>
+            <p class="card-blurb">
+              My upcoming <strong>security and automation blog</strong> — documenting lessons learned, project breakdowns, and reflections on resilience in cybersecurity.
+            </p>
+            <div class="project-tags">
+              <span class="tag blue">Writing</span><span class="tag purple">Medium</span><span class="tag cyan">Security</span>
+            </div>
+          </div>
+          <button class="card-toggle" aria-expanded="false"></button>
+        </header>
+      </article>
+    </section>
+  </div>
+
+  <!-- ---------- CTA ---------- -->
+  <div class="projects-cta">
+    <a href="https://github.com/thomasebryant" target="_blank" class="cta-primary">
+      <i class="fa fa-github"></i> View More on GitHub
+    </a>
+  </div>
+</section>
+
+
+
+
+    <!-- ---------- CONTACT TERMINAL ---------- -->
+    <section id="contact" class="contact-terminal" aria-label="Contact">
+      <button id="contact-launcher" class="minimized-btn show" type="button" aria-controls="contact-terminal-window">
+        Contact Me
+      </button>
+
+      <div id="contact-terminal-window" class="terminal-window" role="dialog" aria-modal="false" aria-label="Contact Terminal" style="display:none;">
+        <div class="terminal-header">
+          <div class="buttons" aria-hidden="true">
+            <span class="close" title="Close">×</span>
+            <span class="minimize" title="Minimize">▭</span>
+            <span class="maximize" title="Maximize">☐</span>
+          </div>
+          <div>root@nulldomain:~</div>
+        </div>
+
+        <div class="terminal-body" id="contact-terminal" role="region" aria-live="polite">
+          <div id="contact-output"></div>
+          <pre class="prompt-line"><span class="prompt">root@nulldomain:~#</span><span id="contact-input">█</span></pre>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       [8] CORE SCRIPTS
+       ============================================================ -->
+  <script src="assets/js/background.js"></script>
+  <script src="assets/js/background-toggle.js"></script>
+  <script src="assets/js/nav-dock.js"></script>
+  <script defer src="assets/js/about-links.js"></script>
+  <script defer src="assets/js/contact-terminal.js"></script>
+  <script defer src="assets/js/skills.js"></script>
+  <script defer src="assets/js/projects.js"></script>
+  <script defer src="assets/js/projects-tabs.js"></script>
+  <script defer src="assets/js/experience.js"></script>
+
+
+
+  <script>
+    /* ============================================================
+       FLIP HANDLER — prevents accidental flip when interacting
+       ============================================================ */
+    document.addEventListener("DOMContentLoaded", () => {
+      const flipContainer = document.querySelector(".flip-container");
+      if (!flipContainer) return;
+      flipContainer.addEventListener("click", (e) => {
+        const isInteractive = e.target.closest(
+          "a, button, input, select, textarea, label, .pill"
+        );
+        if (isInteractive) return;
+        flipContainer.classList.toggle("flipped");
+      });
+    });
+  </script>
+
+</body>
+</html>

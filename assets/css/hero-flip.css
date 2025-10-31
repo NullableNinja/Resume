@@ -1,0 +1,109 @@
+/* ============================================================
+   HERO-FLIP.CSS — FAIL-SAFE FLIP (one face always in flow)
+   ------------------------------------------------------------
+   • Fixes "invisible panel" by keeping exactly one face relative
+   • Front = relative by default (container gets height)
+   • When .flipped, Back = relative and Front becomes absolute
+   • Works with or without any JS height manager
+   • 3D flip preserved; smooth + robust
+   ============================================================ */
+
+/* ---------- CONFIG ---------- */
+:root{
+  --flip-duration: 650ms;
+  --flip-ease: cubic-bezier(.2,.7,.2,1);
+  --panel-min-height: 480px; /* safety floor */
+}
+
+/* ---------- FLIP CONTAINER ---------- */
+.flip-container{
+  position: relative;
+  perspective: 1600px;
+  min-height: var(--panel-min-height);
+  /* Height is dictated by the face that is in normal flow (relative). */
+}
+
+/* Inner rotor */
+.flipper{
+  position: relative;
+  width: 100%;
+  height: 100%;           /* tracks whichever face is in flow */
+  transform-style: preserve-3d;
+  transition: transform var(--flip-duration) var(--flip-ease);
+}
+
+/* Flip rotation */
+.flip-container.flipped .flipper{
+  transform: rotateY(180deg);
+}
+
+/* ---------- FACES (CRITICAL FIX) ---------- */
+/* By default: FRONT is in normal flow; BACK is stacked absolutely. */
+.front,
+.back{
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: visible;
+}
+
+/* FRONT visible and in flow */
+.front{
+  position: relative;     /* <-- keeps container height */
+  z-index: 2;
+  transform: rotateY(0deg);
+}
+
+/* BACK stacked behind until flipped */
+.back{
+  position: absolute;     /* <-- out of flow until .flipped */
+  inset: 0;
+  transform: rotateY(180deg);
+}
+
+/* When flipped, we swap roles:
+   - BACK becomes relative (in flow, sets height)
+   - FRONT becomes absolute (stacked)
+*/
+.flip-container.flipped .back{
+  position: relative;     /* <-- now container height comes from BACK */
+  inset: auto;
+  z-index: 2;
+}
+.flip-container.flipped .front{
+  position: absolute;     /* <-- out of flow while flipped */
+  inset: 0;
+}
+
+/* ---------- COMMON FACE CONTENT HELPERS ----------
+   These keep your existing inner wrappers working.
+*/
+.front > .hero-inner,
+.back  > .hero-back{
+  position: relative;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- FLIP HINT (optional, unchanged) ---------- */
+.flip-hint{
+  position: absolute;
+  right: 18px;
+  bottom: 14px;
+  padding: .35rem .6rem;
+  font-size: .8rem;
+  border-radius: 999px;
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.12);
+  backdrop-filter: blur(8px);
+  user-select: none;
+  z-index: 5;
+}
+html[data-theme="light"] .flip-hint{
+  background: rgba(0,0,0,.06);
+  border-color: rgba(0,0,0,.12);
+}
+
+/* ---------- RESPONSIVE SAFETY ---------- */
+@media (max-width: 900px){
+  :root{ --panel-min-height: 520px; }
+}

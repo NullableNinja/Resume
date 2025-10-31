@@ -1,0 +1,277 @@
+/* ============================================================
+   ABOUT.CSS — Back face crystal card (mirrors hero)
+   ------------------------------------------------------------
+   • Two-column grid (portrait + text) — FLIPPED (portrait left)
+   • Eyebrow label above heading
+   • Matching glass, rim, and spacing
+   • Tuned proportions + Paper-Fu depth project buttons
+   • Tighter portrait spacing + refined “projects” block
+   ============================================================ */
+
+/* ============================================================
+   [1] TOKENS
+   ------------------------------------------------------------ */
+:root {
+  --about-ink:        var(--ink, #eef1f9);
+  --about-ink-muted:  var(--ink-muted, #cfd4e0);
+  --about-ink-dim:    var(--ink-dim, #aeb6c8);
+  --about-purple:     var(--purple, #9e70ff);
+  --about-purple-bright: var(--purple-bright, #c28fff);
+
+  --about-glass-top: rgba(22,25,35,.82);
+  --about-glass-bot: rgba(8,10,16,.82);
+  --about-inner-fog: rgba(255,255,255,.04);
+
+  /* Depth button tones */
+  --btn-red-1:#ff5a78;  --btn-red-2:#d9354e;  --btn-red-shadow:rgba(120,25,40,.65);
+  --btn-blue-1:#3d7eff; --btn-blue-2:#204dcc; --btn-blue-shadow:rgba(20,40,110,.65);
+}
+
+/* ============================================================
+   [2] CRYSTAL CARD CONTAINER
+   ------------------------------------------------------------ */
+.hero-back {
+  position: relative;
+  color: var(--about-ink);
+  border-radius: 24px;
+  isolation: isolate;
+  background: linear-gradient(160deg, var(--about-glass-top), var(--about-glass-bot));
+  box-shadow:
+    0 28px 84px rgba(0,0,0,.85),
+    0 10px 28px rgba(0,0,0,.6),
+    inset 0 0 48px var(--about-inner-fog);
+}
+
+/* Inner noise */
+.hero-back::before {
+  content:"";
+  position:absolute; inset:0; border-radius:24px; pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  mix-blend-mode:soft-light;
+}
+
+/* Rim pulse */
+.hero-back::after {
+  content:"";
+  position:absolute; inset:0; border-radius:24px; pointer-events:none;
+  box-shadow: inset 0 0 0 1.4px rgba(190,150,255,.42);
+  animation: aboutRimPulse 6s ease-in-out infinite;
+}
+@keyframes aboutRimPulse {
+  0%,100%{ box-shadow: inset 0 0 0 1.4px rgba(190,150,255,.42); }
+  50%    { box-shadow: inset 0 0 0 1.4px rgba(220,190,255,.62), 0 0 26px rgba(160,70,255,.22); }
+}
+
+/* ============================================================
+   [3] INNER GRID (FLIPPED, EXPANDED)
+   ------------------------------------------------------------
+   • Enlarged panel height and breathing room
+   • Does not affect hero.css or front card
+   ============================================================ */
+.about-inner {
+  display: grid;
+  grid-template-columns: 0.9fr 1.4fr;  /* slightly more text area */
+  align-items: center;
+  gap: 2rem;
+  padding: 3rem 2.75rem 3.25rem; /* ⬆️ increased top/bottom padding */
+}
+
+/* Text (RIGHT column) */
+.about-text {
+  grid-column: 2;
+  max-width: 880px; /* ⬆️ slightly wider */
+  text-align: left;
+  padding-left: 0.75rem;
+}
+
+/* Portrait (LEFT column) */
+.about-portrait {
+  grid-column: 1;
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-end;
+  transform: translateX(10px);
+}
+.about-portrait img {
+  width: clamp(280px, 28vw, 390px); /* ⬆️ larger image */
+  height: auto;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(0 10px 18px rgba(0,0,0,.55));
+}
+
+
+/* ============================================================
+   [4] EYEBROW LABEL
+   ------------------------------------------------------------ */
+.about-text .hero-eyebrow-label {
+  display:inline-block;
+  background:linear-gradient(90deg, rgba(90,65,255,.28), rgba(150,100,255,.25));
+  border:1px solid rgba(255,255,255,.15);
+  color:var(--about-ink-muted);
+  font-weight:700;
+  font-size:.75rem;
+  letter-spacing:.075em;
+  text-transform:uppercase;
+  border-radius:8px;
+  padding:.3rem .75rem;
+  margin-bottom:1.2rem;
+  box-shadow:0 2px 6px rgba(0,0,0,.35), inset 0 0 10px rgba(255,255,255,.05);
+  backdrop-filter: blur(10px) saturate(180%);
+}
+
+/* ============================================================
+   [5] TYPOGRAPHY
+   ------------------------------------------------------------ */
+.hero-back h2 {
+  font-family:"Orbitron",system-ui,sans-serif;
+  text-transform:uppercase;
+  letter-spacing:.2px;
+  line-height:1.1;
+  font-weight:800;
+  font-size:clamp(1.4rem,1.1vw+1rem,2rem);
+  margin:0 0 1.5rem;
+  color:var(--about-ink);
+  padding-left:.9rem;
+  border-left:5px solid #ff4966;
+}
+
+.hero-back p,
+.hero-back ul,
+.hero-back .about-subcard { max-width: 75ch; }
+
+.hero-back p {
+  margin:0 0 1.25rem;
+  color:var(--about-ink);
+  line-height:1.75;
+  font-size:1.04rem;
+}
+.hero-back strong { color: var(--about-purple); }
+
+/* Bullets */
+.about-points { list-style:none; padding:0; margin:0 0 1.25rem; }
+.about-points li { position:relative; padding-left:1.4rem; margin:.55rem 0; }
+.about-points li::before {
+  content:"•"; position:absolute; left:0; top:0;
+  color:var(--about-purple); font-weight:800;
+}
+
+/* ============================================================
+   [6] PROJECTS BLOCK — improved layout
+   ------------------------------------------------------------ */
+.about-projects {
+  margin: 1.6rem 0 1.8rem;
+  padding: 1.2rem 1.4rem 1.3rem;
+  border-radius: 12px;
+  background: rgba(40,40,60,0.45);
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: inset 0 0 16px rgba(255,255,255,0.04), 0 4px 12px rgba(0,0,0,0.45);
+}
+.about-projects p {
+  margin: 0;
+  color: var(--about-ink-muted);
+  font-size: 1.02rem;
+  line-height: 1.65;
+}
+.about-projects .pill {
+  margin-top: 0.35rem;
+}
+
+/* ============================================================
+   [7] PROJECT BUTTONS — Paper-Fu “Depth” Style
+   ------------------------------------------------------------ */
+.hero-back .pill {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:4px 10px;                 /* ⬇ shorter height */
+  border-radius:8px;
+  font-size:.78rem;                 /* ⬇ smaller text */
+  font-weight:800;
+  letter-spacing:.02em;
+  text-transform:none;
+  color:#fff;
+  text-decoration:none;
+  margin:0 8px 4px 0;               /* ⬆ little gap below for wrapping */
+  box-shadow:
+    5px 6px 0 rgba(0,0,0,.28),
+    0 3px 12px rgba(0,0,0,.45),
+    inset 0 0 4px rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,0.14);
+  background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(0,0,0,.2));
+  transition:transform .12s ease, filter .2s ease, box-shadow .2s ease;
+}
+.hero-back .pill:hover {
+  transform:translateY(-1px);
+  filter:brightness(1.08);
+  box-shadow:
+    5px 7px 0 rgba(0,0,0,.30),
+    0 5px 14px rgba(0,0,0,.5),
+    inset 0 0 6px rgba(255,255,255,.08);
+}
+
+
+/* Red / Blue variants */
+.hero-back .pill.red {
+  background:linear-gradient(180deg, var(--btn-red-1), var(--btn-red-2));
+  box-shadow:6px 8px 0 var(--btn-red-shadow), 0 4px 16px rgba(0,0,0,.45), inset 0 0 6px rgba(255,255,255,.06);
+}
+.hero-back .pill.blue {
+  background:linear-gradient(180deg, var(--btn-blue-1), var(--btn-blue-2));
+  box-shadow:6px 8px 0 var(--btn-blue-shadow), 0 4px 16px rgba(0,0,0,.45), inset 0 0 6px rgba(255,255,255,.06);
+}
+
+/* ============================================================
+   [8] SUBCARD (BOTTOM BOX)
+   ------------------------------------------------------------ */
+.about-subcard {
+  background: rgba(30,30,50,.55);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:12px;
+  padding:1.25rem 1.5rem;
+  box-shadow: inset 0 0 20px rgba(255,255,255,.04), 0 4px 18px rgba(0,0,0,.5);
+  color:var(--about-ink);
+}
+.about-subcard h3 {
+  margin:0 0 .8rem;
+  font-family:"Orbitron",system-ui,sans-serif;
+  font-size:1rem;
+  letter-spacing:.4px;
+  text-transform:uppercase;
+  color:#b387ff;
+}
+.about-subcard p {
+  margin:0;
+  color:var(--about-ink-muted);
+  line-height:1.65;
+  font-size:.98rem;
+}
+
+/* ============================================================
+   [9] LIGHT MODE OVERRIDES
+   ------------------------------------------------------------ */
+html[data-theme="light"] .hero-back {
+  background:linear-gradient(155deg, rgba(255,255,255,.66), rgba(226,230,240,.62));
+  color:#1a1c26;
+  box-shadow:
+    0 26px 56px rgba(0,0,0,.28),
+    0 10px 26px rgba(0,0,0,.14),
+    inset 0 0 36px rgba(255,255,255,.08),
+    0 0 0 1px rgba(110,100,170,.35);
+}
+html[data-theme="light"] .hero-back p { color:#242837; }
+html[data-theme="light"] .hero-back strong { color:#5b2eff; }
+html[data-theme="light"] .about-subcard p { color:#2a2e42; }
+
+/* ============================================================
+   [10] RESPONSIVE
+   ------------------------------------------------------------ */
+@media (max-width:980px){
+  .about-inner {
+    grid-template-columns:1fr;
+    gap:1rem;
+    padding:1.25rem;
+  }
+  .about-portrait { justify-content:center; transform:none; }
+  .hero-back p, .hero-back ul, .hero-back .about-subcard { max-width:100%; }
+}

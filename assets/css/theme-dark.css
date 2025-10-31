@@ -1,0 +1,50 @@
+/* ============================================================
+   THEME-DARK.CSS — Deep cosmic environment
+   ============================================================ */
+
+html[data-theme="dark"] {
+  --nebula1: rgba(255, 60, 60, 0.45);
+  --nebula2: rgba(60, 100, 255, 0.45);
+  --nebula3: rgba(150, 60, 220, 0.35);
+  --nebula-bg: #03040a;
+
+  --cloud1: rgba(255,255,255,0.10);
+  --cloud2: rgba(255,255,255,0.08);
+  --cloud3: rgba(255,255,255,0.06);
+  --cloud-opacity: 0.25;
+
+  --mask-gradient: linear-gradient(
+    to top,
+    rgba(0,0,0,0.9) 0%,
+    rgba(0,0,0,0.6) 40%,
+    rgba(0,0,0,0.2) 80%,
+    transparent 100%
+  );
+  --mask-opacity: 0.9;
+
+  --stars-opacity: 0.6;
+  background: var(--nebula-bg);
+  color: #f0f0f0;
+}
+
+/* Apply colors */
+html[data-theme="dark"] #nebula-bg {
+  background:
+    radial-gradient(circle at 25% 50%, var(--nebula1), transparent 70%),
+    radial-gradient(circle at 75% 50%, var(--nebula2), transparent 70%),
+    radial-gradient(circle at 50% 50%, var(--nebula3), transparent 75%),
+    var(--nebula-bg);
+  background-blend-mode: screen;
+  filter: blur(95px) brightness(1.0) contrast(1.15);
+  opacity: 0.85;
+  animation: nebulaPulse 90s ease-in-out infinite;
+}
+
+/* ============================================================
+   TEXT COLORS — Dark Mode
+   ============================================================ */
+html[data-theme="dark"] h1,
+html[data-theme="dark"] p {
+  color: rgba(245, 245, 255, 0.95);
+  text-shadow: 0 0 8px rgba(0, 0, 0, 0.4);
+}
