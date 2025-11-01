@@ -448,57 +448,107 @@
 
 
 <!-- ============================================================
-     EXPERIENCE, EDUCATION & CERTIFICATIONS — Hybrid Layout
+     [EXPERIENCE, EDUCATION & ACHIEVEMENTS] — Card Grid v2
+     ------------------------------------------------------------
+     • Type filters (no empty “Experience” category)
+     • Year slider (0 = All Years)
+     • Modal with badge well
+     • Data loaded from /assets/data/experience.html
      ============================================================ -->
-<section id="experience" class="experience-section paper-card layered aos" aria-labelledby="experienceHeading">
+<section id="experience-section" class="experience-shell aos" aria-labelledby="experienceHeading">
   <div class="exp-constellation"></div>
 
-  <h2 id="experienceHeading">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-      <path d="M6 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/>
-    </svg>
-    Experience, Education &amp; Achievements
+  <h2 id="experienceHeading" class="section-title exp-title">
+    <span class="exp-title-label">Experience, Education &amp; Achievements</span>
+    <span class="exp-title-underline"></span>
   </h2>
+  <p class="edu-sub">
+    Continuous learning through study, certification, and practice.
+  </p>
 
-  <!-- ---------- Filter Bars ---------- -->
-  <div class="exp-filters-wrapper">
-    <div class="filter-group-block">
-      <div class="filter-group-label">Filter by Type</div>
-      <div class="exp-filters" role="toolbar">
-        <button class="exp-filter-btn active" data-filter="all">All</button>
-        <button class="exp-filter-btn" data-filter="experience">Experience</button>
-        <button class="exp-filter-btn" data-filter="education">Education</button>
-        <button class="exp-filter-btn" data-filter="certification">Certifications</button>
-        <button class="exp-filter-btn" data-filter="training">Training</button>
-        <button class="exp-filter-btn" data-filter="conference">Conferences</button>
-        <button class="exp-filter-btn" data-filter="webinar">Webinars</button>
-        <button class="exp-filter-btn" data-filter="roadmap">Roadmap</button>
-      </div>
-    </div>
-
-    <div class="filter-group-block">
-      <div class="filter-group-label">Filter by Year</div>
-      <div class="exp-year-filters" role="toolbar">
-        <button class="exp-year-btn active" data-year="all">All Years</button>
-        <button class="exp-year-btn" data-year="2027">2027</button>
-        <button class="exp-year-btn" data-year="2026">2026</button>
-        <button class="exp-year-btn" data-year="2025">2025</button>
-        <button class="exp-year-btn" data-year="2024">2024</button>
-        <button class="exp-year-btn" data-year="2023">2023</button>
-        <button class="exp-year-btn" data-year="2022">2022</button>
-		<button class="exp-year-btn" data-year="2020">2021</button>
-        <button class="exp-year-btn" data-year="2020">2020</button>
-		<button class="exp-year-btn" data-year="2014">2014</button>
-      </div>
+<!-- ---------- FILTER BAR (Side-by-Side Final) ---------- -->
+<div class="exp-filters-wrapper side-by-side">
+  <div class="filter-block">
+    <div class="filter-group-label">Filter by Type</div>
+    <div class="exp-filters" role="toolbar" aria-label="Filter by Type">
+      <button class="exp-filter-btn active" data-filter="all" aria-pressed="true">All</button>
+      <button class="exp-filter-btn" data-filter="education">Education</button>
+      <button class="exp-filter-btn" data-filter="certification">Certifications</button>
+      <button class="exp-filter-btn" data-filter="training">Training</button>
+      <button class="exp-filter-btn" data-filter="conference">Conferences</button>
+      <button class="exp-filter-btn" data-filter="webinar">Webinars</button>
+      <button class="exp-filter-btn" data-filter="roadmap">Roadmap</button>
     </div>
   </div>
 
-  <!-- ---------- Dynamic Container ---------- -->
-  <div id="experience-container" class="edu-board"></div>
+  <div class="filter-divider" role="separator" aria-hidden="true"></div>
+
+  <div class="filter-block year">
+    <div class="filter-group-label">Filter by Year</div>
+    <div class="exp-year-slider-group">
+      <label for="expYearRange" class="year-label">Year</label>
+      <div class="year-slider-wrap">
+        <input
+          type="range"
+          id="expYearRange"
+          min="0"
+          max="9"
+          step="1"
+          value="0"
+          list="expYearTicks"
+          aria-label="Filter by year (0 = All Years)">
+        <span id="expYearValue" class="year-value">All Years</span>
+      </div>
+      <datalist id="expYearTicks">
+        <option value="0" label="All"></option>
+        <option value="1" label="2027"></option>
+        <option value="2" label="2026"></option>
+        <option value="3" label="2025"></option>
+        <option value="4" label="2024"></option>
+        <option value="5" label="2023"></option>
+        <option value="6" label="2022"></option>
+        <option value="7" label="2021"></option>
+        <option value="8" label="2020"></option>
+        <option value="9" label="2014"></option>
+      </datalist>
+    </div>
+  </div>
+</div>
+
+
+
+  <!-- ---------- CARD GRID (populated from /assets/data/experience.html) ---------- -->
+  <div id="experienceBoard" class="edu-board" aria-live="polite">
+    <!-- JS will inject cards here -->
+  </div>
 
   <p class="edu-tip">
     Tip: Click any card to view details. Use Type + Year together to narrow the board.
   </p>
+
+  <!-- ---------- MODAL ---------- -->
+  <div id="expModal" class="exp-modal" aria-hidden="true" role="dialog" aria-labelledby="expModalTitle">
+    <div class="exp-modal-backdrop" data-exp-close></div>
+    <div class="exp-modal-dialog">
+      <header class="exp-modal-header">
+        <h3 id="expModalTitle" class="exp-modal-title">Item title</h3>
+        <button id="expModalClose" class="exp-modal-close" type="button" aria-label="Close">
+          &times;
+        </button>
+      </header>
+      <div class="exp-modal-body">
+        <div class="exp-modal-main">
+          <p id="expModalSubtitle" class="exp-modal-sub"></p>
+          <p id="expModalDetail" class="exp-modal-detail"></p>
+          <p id="expModalMeta" class="exp-modal-meta"></p>
+        </div>
+        <div class="exp-modal-badge">
+          <img id="expModalBadge" src="/assets/images/certs/badge-placeholder.png" alt="Certification badge">
+          <p class="exp-badge-hint">Drop real badge here later.</p>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
 
