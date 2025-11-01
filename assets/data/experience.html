@@ -1,0 +1,499 @@
+<!-- ============================================================
+     EXPERIENCE.HTML — Paper-Fu Card Grid Data (Part 1 of 3)
+     ------------------------------------------------------------
+     • Self-contained SVG sprite
+     • Education + Certifications grouped and year-sorted
+     • Certifications include data-badge attribute for modal badge
+     ============================================================ -->
+
+<!-- ---------- Inline SVG Icon Sprite (self-contained) ---------- -->
+<svg aria-hidden="true" style="display:none">
+  <!-- Certification -->
+  <symbol id="exp-cert" viewBox="0 0 24 24">
+    <path d="M7 3h10a2 2 0 0 1 2 2v11.5l-4-2-3 2-3-2-4 2V5a2 2 0 0 1 2-2z" fill="currentColor" opacity=".12"/>
+    <path d="M9 7h6M9 11h3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+  </symbol>
+  <!-- Conference / Community -->
+  <symbol id="exp-conf" viewBox="0 0 24 24">
+    <path d="M4 5h16v10H4z" fill="currentColor" opacity=".12"/>
+    <path d="M4 5h16v10H4zM9 21l3-4 3 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <!-- Training / Course -->
+  <symbol id="exp-training" viewBox="0 0 24 24">
+    <path d="M3 7l9-4 9 4-9 4-9-4z" fill="currentColor" opacity=".12"/>
+    <path d="m3 13 9 4 9-4M3 9l9 4 9-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <!-- Webinar / Recurring -->
+  <symbol id="exp-webinar" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="4" fill="currentColor" opacity=".12"></circle>
+    <path d="M5 5l2.5 2.5M19 5 16.5 7.5M5 19l2.5-2.5M19 19l-2.5-2.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+  </symbol>
+  <!-- Roadmap / Future -->
+  <symbol id="exp-roadmap" viewBox="0 0 24 24">
+    <path d="M5 19V5l6-2v14l-6 2zm8 0V5l6-2v14l-6 2z" fill="currentColor" opacity=".12"/>
+    <path d="M5 19V5l6-2v14l-6 2zm8 0V5l6-2v14l-6 2z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+  </symbol>
+  <!-- Ongoing / Lab -->
+  <symbol id="exp-ongoing" viewBox="0 0 24 24">
+    <path d="M12 6v6l4 2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.4" opacity=".6"/>
+  </symbol>
+</svg>
+
+
+<!-- ============================================================
+     ░▒▓  EDUCATION  ▓▒░
+     ============================================================ -->
+<div class="edu-board-grid">
+    <article class="edu-card" data-category="education" data-year="2014">
+      <svg class="card-icon"><use href="#exp-training"/></svg>
+      <h3 class="edu-title">A.A.S. Information Technology</h3>
+      <p class="edu-blurb">
+        Globe University — La Crosse, WI<br>
+        Graduated March 2014 with honors and perfect attendance.<br>
+        Selected as graduation speaker.
+      </p>
+      <div class="edu-tags">
+        <span class="tag blue">Degree</span><span class="tag cyan">Information Technology</span>
+      </div>
+      <p class="edu-meta">Completed 2014</p>
+    </article>
+    
+    <article class="edu-card" data-category="education" data-year="2020">
+      <svg class="card-icon"><use href="#exp-training"/></svg>
+      <h3 class="edu-title">B.S. Cyber Security</h3>
+      <p class="edu-blurb">
+        Bellevue University — Online Program<br>
+        Focus on defensive engineering, automation, and security architecture.
+      </p>
+      <div class="edu-tags">
+        <span class="tag blue">Degree</span><span class="tag cyan">Cyber Security</span>
+      </div>
+      <p class="edu-meta">Graduated August 2020</p>
+    </article>
+    
+    
+    <!-- ============================================================
+         ░▒▓  CERTIFICATIONS  ▓▒░
+         ============================================================ -->
+    
+    <!-- Security Blue Team — SBT Certified -->
+    <article class="edu-card" data-category="certification" data-year="2023"
+             data-badge="assets/images/badges/security-blue-team.png">
+      <svg class="card-icon"><use href="#exp-cert"/></svg>
+      <h3 class="edu-title">Security Blue Team — SBT Certified</h3>
+      <p class="edu-blurb">
+        Completed June 2023 with a perfect score on exam.<br>
+        Demonstrated excellence in defensive tooling, SOC workflows, and cyber operations.
+      </p>
+      <div class="edu-tags">
+        <span class="tag blue">Certification</span><span class="tag cyan">Blue Team</span>
+      </div>
+      <p class="edu-meta">Certified June 2023</p>
+    </article>
+    
+    <!-- Tines Core Certification -->
+    <article class="edu-card" data-category="certification" data-year="2024"
+             data-badge="assets/images/badges/tines-core.png">
+      <svg class="card-icon"><use href="#exp-cert"/></svg>
+      <h3 class="edu-title">Tines Core Certification</h3>
+      <p class="edu-blurb">
+        Tines University • Completed 2024 — Platform fundamentals, stories, actions, and credentials handling.
+      </p>
+      <div class="edu-tags">
+        <span class="tag blue">Tines</span><span class="tag cyan">SOAR</span><span class="tag purple">Automation</span>
+      </div>
+      <p class="edu-meta">Completed 2024</p>
+    </article>
+    
+    <!-- Tines Advanced Certification -->
+    <article class="edu-card" data-category="certification" data-year="2024"
+             data-badge="assets/images/badges/tines-advanced.png">
+      <svg class="card-icon"><use href="#exp-cert"/></svg>
+      <h3 class="edu-title">Tines Advanced Certification</h3>
+      <p class="edu-blurb">
+        Tines University • Completed 2024 — Scaling, branching, security, and reusable automation components.
+      </p>
+      <div class="edu-tags">
+        <span class="tag blue">Tines</span><span class="tag purple">Advanced</span><span class="tag cyan">Story Design</span>
+      </div>
+      <p class="edu-meta">Completed 2024</p>
+    </article>
+    
+    <!-- Tines Basics & Advanced Builder Score 65 000+ (2025) -->
+    <article class="edu-card" data-category="certification" data-year="2025"
+             data-badge="assets/images/badges/tines-builder.png">
+      <svg class="card-icon"><use href="#exp-cert"/></svg>
+      <h3 class="edu-title">Tines Basics & Advanced — Builder Score 65 000+</h3>
+      <p class="edu-blurb">
+        Completed both Tines Basics and Advanced in 2025 — Automation-first SOAR stories with complex branching,
+        API integrations, and secure approvals.
+      </p>
+      <div class="edu-tags">
+        <span class="tag blue">SOAR</span><span class="tag cyan">Tines</span>
+      </div>
+      <p class="edu-meta">Completed 2025</p>
+    </article>
+    
+    <!-- BTL1 — Blue Team Level 1 (Planned 2025) -->
+    <article class="edu-card" data-category="certification" data-year="2025"
+             data-badge="assets/images/badges/btl1.png">
+      <svg class="card-icon"><use href="#exp-cert"/></svg>
+      <h3 class="edu-title">BTL1 — Blue Team Level 1</h3>
+      <p class="edu-blurb">
+        Detection engineering, log analysis, incident response, and defensive operations.
+        Baseline blue-team cert to formalize existing skills.
+      </p>
+      <div class="edu-tags">
+        <span class="tag gold">Blue Team</span><span class="tag cyan">SIEM</span>
+      </div>
+      <p class="edu-meta">Planned / Target 2025</p>
+    </article>
+    
+    <!-- CompTIA Security+ (Planned 2025) -->
+    <article class="edu-card" data-category="certification" data-year="2025"
+             data-badge="assets/images/badges/security-plus.png">
+      <svg class="card-icon"><use href="#exp-cert"/></svg>
+      <h3 class="edu-title">CompTIA Security+ (Planned 2025)</h3>
+      <p class="edu-blurb">
+        Baseline certification for enterprise security compliance and HR parity.
+        Reinforces core SecOps principles and validates current experience.
+      </p>
+      <div class="edu-tags">
+        <span class="tag purple">Roadmap</span><span class="tag blue">Certification</span>
+      </div>
+      <p class="edu-meta">Planned for 2025</p>
+    </article>
+    
+    <!-- ============================================================
+         ░▒▓  TRAINING (BHIS / Antisyphon / Udemy / Ongoing)  ▓▒░
+         ============================================================ -->
+    
+    <!-- 2025 — Antisyphon • Blue Team Summit -->
+    <article class="edu-card" data-category="training" data-year="2025">
+      <svg class="card-icon"><use href="#exp-training"/></svg>
+      <h3 class="edu-title">Antisyphon — Blue Team Summit</h3>
+      <p class="edu-blurb">
+        Virtual summit + live labs on Active Directory hardening, detection engineering, and SOC-ready defensive controls.
+        Includes attack-path analysis and mitigation labs.
+      </p>
+      <div class="edu-tags">
+        <span class="tag purple">Blue Team</span><span class="tag cyan">AD Security</span>
+      </div>
+      <p class="edu-meta">Completed 2025</p>
+    </article>
+    
+    <!-- 2025 — Antisyphon • Red Team Summit -->
+    <article class="edu-card" data-category="training" data-year="2025">
+      <svg class="card-icon"><use href="#exp-training"/></svg>
+      <h3 class="edu-title">Antisyphon — Red Team Summit</h3>
+      <p class="edu-blurb">
+        One-day virtual summit plus extended hands-on labs for offensive security, red-team tooling, and enterprise attack emulation.
+      </p>
+      <div class="edu-tags">
+        <span class="tag red">Red Team</span><span class="tag cyan">Offense</span>
+      </div>
+      <p class="edu-meta">Completed 2025</p>
+    </article>
+    
+    <!-- 2025 — Professionally Evil API Testing (Jennifer Shannon) -->
+    <article class="edu-card" data-category="training" data-year="2025">
+      <svg class="card-icon"><use href="#exp-training"/></svg>
+      <h3 class="edu-title">Professionally Evil API Testing — Jennifer&nbsp;Shannon</h3>
+      <p class="edu-blurb">
+        Practical API security for REST / SOAP / GraphQL — Burp, Postman, and real-world API attack surfaces with mitigations.
+      </p>
+      <div class="edu-tags">
+        <span class="tag purple">API Security</span><span class="tag cyan">Web Pentest</span>
+      </div>
+      <p class="edu-meta">Completed 2025</p>
+    </article>
+    
+    <!-- 2025 — Foundational Application Security (Bill McCauley) -->
+    <article class="edu-card" data-category="training" data-year="2025">
+      <svg class="card-icon"><use href="#exp-training"/></svg>
+      <h3 class="edu-title">Foundational Application Security — Bill&nbsp;McCauley</h3>
+      <p class="edu-blurb">
+        Secure coding principles, threat modeling, and common injection / logic flaws for engineers building security automation.
+      </p>
+      <div class="edu-tags">
+        <span class="tag purple">AppSec</span><span class="tag cyan">Secure Coding</span>
+      </div>
+      <p class="edu-meta">Completed 2025</p>
+    </article>
+    
+    <!-- 2025 — Building a C2 Framework in Go (Faan Rossouw) -->
+    <article class="edu-card" data-category="training" data-year="2025">
+      <svg class="card-icon"><use href="#exp-training"/></svg>
+      <h3 class="edu-title">Building a C2 Framework in Go — Faan&nbsp;Rossouw</h3>
+      <p class="edu-blurb">
+        Hands-on workshop on C2 architecture, Go implementation patterns, and using C2s for purple-team detection testing.
+      </p>
+      <div class="edu-tags">
+        <span class="tag red">Red/Purple</span><span class="tag cyan">C2 Dev</span>
+      </div>
+      <p class="edu-meta">Completed 2025</p>
+    </article>
+    
+    <!-- 2025 — Exploiting AI (Ben Bowman) -->
+    <article class="edu-card" data-category="training" data-year="2025">
+      <svg class="card-icon"><use href="#exp-training"/></svg>
+      <h3 class="edu-title">Exploiting AI — Ben&nbsp;Bowman</h3>
+      <p class="edu-blurb">
+        AI/ML attack surfaces, model abuse techniques, and defensive hardening for AI-powered SOC tooling.
+      </p>
+      <div class="edu-tags">
+        <span class="tag purple">AI Security</span><span class="tag cyan">Adversarial ML</span>
+      </div>
+      <p class="edu-meta">Completed 2025</p>
+    </article>
+    
+    <!-- 2025 — Getting Started in Security — BHIS & MITRE ATT&CK (John Strand) -->
+    <article class="edu-card" data-category="training" data-year="2025">
+      <svg class="card-icon"><use href="#exp-training"/></svg>
+      <h3 class="edu-title">Getting Started in Security — BHIS &amp; MITRE&nbsp;ATT&amp;CK</h3>
+      <p class="edu-blurb">
+        Entry-friendly detection, SOC workflows, and ATT&amp;CK mapping taught in classic BHIS style.
+      </p>
+      <div class="edu-tags">
+        <span class="tag purple">Entry</span><span class="tag cyan">MITRE ATT&amp;CK</span>
+      </div>
+      <p class="edu-meta">Completed 2025</p>
+    </article>
+    
+    <!-- 2025 — SOC Core Skills — John Strand -->
+    <article class="edu-card" data-category="training" data-year="2025">
+      <svg class="card-icon"><use href="#exp-training"/></svg>
+      <h3 class="edu-title">SOC Core Skills — John&nbsp;Strand</h3>
+      <p class="edu-blurb">
+        Alert triage, enrichment, SOC runbooks, and detection-engineering handoff aligned with real enterprise operations.
+      </p>
+      <div class="edu-tags">
+        <span class="tag purple">SOC</span><span class="tag cyan">Detection</span>
+      </div>
+      <p class="edu-meta">Completed 2025</p>
+    </article>
+    
+    <!-- 2024 → 2025 — 100 Days of Code (Python) -->
+    <article class="edu-card" data-category="training" data-year="2025">
+      <svg class="card-icon"><use href="#exp-training"/></svg>
+      <h3 class="edu-title">100 Days of Code — Python (Udemy)</h3>
+      <p class="edu-blurb">
+        Daily Python practice for automation, data parsing, and SOAR-ready utilities. Rolled from late 2024 into 2025.
+      </p>
+      <div class="edu-tags">
+        <span class="tag purple">Udemy</span><span class="tag cyan">Python</span>
+      </div>
+      <p class="edu-meta">Status: In Progress (2025)</p>
+    </article>
+    
+    <!-- ============================================================
+         ░▒▓  CONFERENCES (WWHF / CypherCon / CrowdStrike)  ▓▒░
+         ============================================================ -->
+    
+    <!-- 2025 — Wild West Hackin’ Fest — Deadwood 2025 (you said: already attended) -->
+    <article class="edu-card" data-category="conference" data-year="2025">
+      <svg class="card-icon"><use href="#exp-conf"/></svg>
+      <h3 class="edu-title">Wild West Hackin’ Fest 2025 — Purple Team Attack Emulation</h3>
+      <p class="edu-blurb">
+        Training week: Oct 6–10, 2025 • Instructor: Carrie Roberts.<br>
+        Focus on attack emulation, purple-team collaboration, and detection engineering in live labs.
+      </p>
+      <div class="edu-tags">
+        <span class="tag red">Conference</span><span class="tag purple">Purple Team</span><span class="tag cyan">Detection</span>
+      </div>
+      <p class="edu-meta">Completed October 2025</p>
+    </article>
+    
+    <!-- 2024 — Wild West Hackin’ Fest — Deadwood 2024 -->
+    <article class="edu-card" data-category="conference" data-year="2024">
+      <svg class="card-icon"><use href="#exp-conf"/></svg>
+      <h3 class="edu-title">Wild West Hackin’ Fest 2024 — Intro to Python w/ Joff&nbsp;Thyer</h3>
+      <p class="edu-blurb">
+        Training: Oct 7–11, 2024<br>
+        Hands-on Python for InfoSec automation + 2 days of main con content.
+      </p>
+      <div class="edu-tags">
+        <span class="tag red">Conference</span><span class="tag purple">Python</span><span class="tag cyan">Automation</span>
+      </div>
+      <p class="edu-meta">Attended October 2024</p>
+    </article>
+    
+    <!-- 2025 — CrowdStrike User Group — Twin Cities (Recurring) -->
+    <article class="edu-card" data-category="conference" data-year="2025">
+      <svg class="card-icon"><use href="#exp-conf"/></svg>
+      <h3 class="edu-title">CrowdStrike User Group — Twin Cities (Recurring)</h3>
+      <p class="edu-blurb">
+        Quarterly meetup • Falcon, LogScale, identity, threat intel.<br>
+        Good slot to present Tines + Falcon automation wins.
+      </p>
+      <div class="edu-tags">
+        <span class="tag purple">CrowdStrike</span><span class="tag cyan">Community</span>
+      </div>
+      <p class="edu-meta">Ongoing 2025</p>
+    </article>
+    
+    <!-- 2025 — CypherCon (Attended) -->
+    <article class="edu-card" data-category="conference" data-year="2025">
+      <svg class="card-icon"><use href="#exp-conf"/></svg>
+      <h3 class="edu-title">CypherCon 2025 — Milwaukee</h3>
+      <p class="edu-blurb">
+        Talks and workshops across blue-team operations, detections, and adversary emulation.
+        Sets up 2026 speaking goal.
+      </p>
+      <div class="edu-tags">
+        <span class="tag blue">Security Conf</span>
+      </div>
+      <p class="edu-meta">Attended 2025 • Next Target: 2026 (Speaker)</p>
+    </article>
+    
+    <!-- 2023 — CypherCon 2023 -->
+    <article class="edu-card" data-category="conference" data-year="2023">
+      <svg class="card-icon"><use href="#exp-conf"/></svg>
+      <h3 class="edu-title">CypherCon 2023 — Milwaukee</h3>
+      <p class="edu-blurb">
+        Core Midwest hacker con — badge challenges, IR/pentesting content, hallway track.
+      </p>
+      <div class="edu-tags">
+        <span class="tag purple">Hacker Con</span><span class="tag cyan">Midwest</span>
+      </div>
+      <p class="edu-meta">Attended 2023</p>
+    </article>
+    
+    <!-- 2022 — CypherCon 2022 -->
+    <article class="edu-card" data-category="conference" data-year="2022">
+      <svg class="card-icon"><use href="#exp-conf"/></svg>
+      <h3 class="edu-title">CypherCon 2022 — Milwaukee</h3>
+      <p class="edu-blurb">
+        Earlier run of the Milwaukee security conference — baseline for future attendance.
+      </p>
+      <div class="edu-tags">
+        <span class="tag purple">Hacker Con</span>
+      </div>
+      <p class="edu-meta">Attended 2022</p>
+    </article>
+    
+    <!-- 2026 — CypherCon 2026 (Attend Only) -->
+    <article class="edu-card" data-category="conference" data-year="2026">
+      <svg class="card-icon"><use href="#exp-conf"/></svg>
+      <h3 class="edu-title">CypherCon 2026 — Attend (Not Speaking)</h3>
+      <p class="edu-blurb">
+        Documented: attending only, 2026 — builds continuity from 2022 and 2023 events.
+      </p>
+      <div class="edu-tags">
+        <span class="tag cyan">Roadmap</span>
+      </div>
+      <p class="edu-meta">Planned 2026</p>
+    </article>
+    
+    <!-- ============================================================
+         ░▒▓  ONGOING TRAINING / WEBINARS  ▓▒░
+         ============================================================ -->
+    
+    <!-- 2025 — Hack The Box (Labs) -->
+    <article class="edu-card" data-category="training" data-year="2025">
+      <svg class="card-icon"><use href="#exp-ongoing"/></svg>
+      <h3 class="edu-title">Hack The Box — Ongoing Labs</h3>
+      <p class="edu-blurb">
+        Weekly practice maintaining active HTB streak. Focused on Windows AD, pivoting, and C2 tooling.
+        Supports 2027 HTB certification roadmap.
+      </p>
+      <div class="edu-tags">
+        <span class="tag cyan">HTB</span><span class="tag purple">Offense</span>
+      </div>
+      <p class="edu-meta">Ongoing 2025 → 2027</p>
+    </article>
+    
+    <!-- 2025 — Boot.Dev (Backend / Python / Go) -->
+    <article class="edu-card" data-category="training" data-year="2025">
+      <svg class="card-icon"><use href="#exp-ongoing"/></svg>
+      <h3 class="edu-title">Boot.Dev — Backend / Python / Go</h3>
+      <p class="edu-blurb">
+        Long-term backend engineering curriculum complementing automation work.
+        Courses in Python, Go, and APIs for web-app versions of KT tools.
+      </p>
+      <div class="edu-tags">
+        <span class="tag blue">Backend</span><span class="tag cyan">Boot.Dev</span>
+      </div>
+      <p class="edu-meta">Ongoing 2025</p>
+    </article>
+    
+    <!-- 2025 — BHIS AntiCasts (Weekly) -->
+    <article class="edu-card" data-category="webinar" data-year="2025">
+      <svg class="card-icon"><use href="#exp-webinar"/></svg>
+      <h3 class="edu-title">BHIS AntiCasts — Weekly (Webinar Series)</h3>
+      <p class="edu-blurb">
+        Continuous learning through weekly BHIS AntiCasts covering pentesting, SOC skills, IR, and defensive tactics.
+      </p>
+      <div class="edu-tags">
+        <span class="tag purple">BHIS</span><span class="tag cyan">AntiCast</span>
+      </div>
+      <p class="edu-meta">Ongoing 2025</p>
+    </article>
+    
+    
+    <!-- ============================================================
+         ░▒▓  ROADMAP / FUTURE GOALS  ▓▒░
+         ============================================================ -->
+    
+    <!-- 2026 — 2026 Certification Path -->
+    <article class="edu-card" data-category="roadmap" data-year="2026">
+      <svg class="card-icon"><use href="#exp-roadmap"/></svg>
+      <h3 class="edu-title">2026 Certification Path</h3>
+      <p class="edu-blurb">
+        Target sequence — BTL1 → SANS-style Purple Team / Atomic Red Team focus.
+        Strengthen adversary-emulation + defensive-automation skills.
+      </p>
+      <div class="edu-tags">
+        <span class="tag cyan">Future</span><span class="tag purple">Purple</span>
+      </div>
+      <p class="edu-meta">Planned 2026</p>
+    </article>
+    
+    <!-- 2026 — Conference Speaking Goal -->
+    <article class="edu-card" data-category="roadmap" data-year="2026">
+      <svg class="card-icon"><use href="#exp-roadmap"/></svg>
+      <h3 class="edu-title">Conference Speaking Goal</h3>
+      <p class="edu-blurb">
+        Submit lightning talk on SOAR hardening or Paper-Fu security UX.  
+        Tie back to real-world automation projects (KT_NINJA / KT_RESET).
+      </p>
+      <div class="edu-tags">
+        <span class="tag cyan">Community</span><span class="tag purple">SOAR</span>
+      </div>
+      <p class="edu-meta">Target 2026</p>
+    </article>
+    
+    <!-- 2027 — Hack The Box Certification (Goal) -->
+    <article class="edu-card" data-category="roadmap" data-year="2027"
+             data-badge="assets/images/badges/htb-cert.png">
+      <svg class="card-icon"><use href="#exp-roadmap"/></svg>
+      <h3 class="edu-title">Hack The Box Certification — Target 2027</h3>
+      <p class="edu-blurb">
+        Documented intent: complete HTB certification by 2027 to validate offensive skills over BTL2.  
+        Weekly lab work and report practice in progress.
+      </p>
+      <div class="edu-tags">
+        <span class="tag cyan">HTB</span><span class="tag purple">Offense</span><span class="tag blue">Roadmap</span>
+      </div>
+      <p class="edu-meta">Planned 2027</p>
+    </article>
+    
+    <!-- 2027 — Wild West Hackin’ Fest Mile High (Speaker Goal) -->
+    <article class="edu-card" data-category="roadmap" data-year="2027"
+             data-badge="assets/images/badges/wwhf-milehigh.png">
+      <svg class="card-icon"><use href="#exp-roadmap"/></svg>
+      <h3 class="edu-title">Wild West Hackin’ Fest — Mile High 2027 (Speaker Goal)</h3>
+      <p class="edu-blurb">
+        Planned Fireside Chat — “Securely Rotating Network Credentials Using Automation.”  
+        Demo heavy, showcasing Tines-based credential rotation and IAM integration.
+      </p>
+      <div class="edu-tags">
+        <span class="tag purple">Roadmap</span><span class="tag cyan">Speaking</span><span class="tag blue">Automation</span>
+      </div>
+      <p class="edu-meta">Target 2027</p>
+    </article>
+</div>
+<!-- ============================================================
+     ░▒▓  END OF DATASET  ▓▒░
+     ============================================================ -->

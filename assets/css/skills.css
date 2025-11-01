@@ -1,395 +1,486 @@
 /* ============================================================
-   SKILLS.CSS — Paper-Fu Dark Crystal Edition (v6)
+   SKILLS.CSS — Dojo Rank Dashboard (v7.5)
    ------------------------------------------------------------
-   • Polished nebula-divider & depth cues
-   • Balanced left/right vertical weight
-   • Animated dot-grid pulse + scroll cue
-   • Enhanced Arsenal hierarchy + glow accent
-   • Fully commented, drop-in safe, no placeholders
+   • Everything from v7.4
+   • Text/info panel moved to top-right of grid
+   • Node fade-out / fade-in
+   • Per-constellation color support
    ============================================================ */
 
-
-/* ============================================================
+/* ------------------------------------------------------------
    [1] SECTION CONTAINER
-   ============================================================ */
-#skills {
+   ------------------------------------------------------------ */
+#skills.skills-section {
   position: relative;
-  margin: 4rem auto 2rem;
-  padding: 2rem;
   max-width: 1100px;
-  color: var(--ink);
-  font-family: var(--body);
+  margin: 4rem auto 3rem;
+  padding: 2rem;
   z-index: 10;
+  font-family: var(--body);
+  color: var(--ink);
 }
 
-/* --- Heading + glow divider --- */
-#skills h2 {
+#skills .section-title {
   text-align: center;
   font-family: var(--headline);
   font-size: 2rem;
   font-weight: 700;
   color: #d7c6ff;
-  text-shadow:
-    0 0 8px rgba(158,112,255,0.7),
-    0 0 18px rgba(199,125,255,0.6);
-  margin-bottom: 2.75rem;
-  letter-spacing: 0.5px;
   position: relative;
+  margin-bottom: 2.5rem;
 }
 
-/* Decorative nebula line beneath header */
-#skills h2::after {
-  content: "";
+#skills .section-title .section-underline {
   display: block;
-  width: 220px;
-  height: 2px;
+  width: 210px;
+  height: 3px;
   margin: 0.75rem auto 0;
-  background: linear-gradient(90deg, transparent, #b58dff, transparent);
-  box-shadow: 0 0 12px rgba(158,112,255,0.6);
-  opacity: 0.8;
-  border-radius: 2px;
+  background: linear-gradient(90deg, rgba(211,157,255,0) 0%, rgba(211,157,255,1) 50%, rgba(211,157,255,0) 100%);
+  border-radius: 999px;
+  box-shadow: 0 0 14px rgba(183,135,255,.45);
 }
 
-
-/* ============================================================
-   [2] GRID LAYOUT
-   ============================================================ */
-.skills-wrapper {
-  display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: 2rem;
-  align-items: stretch; /* keeps equal column height */
+.skills-block {
+  margin-bottom: 2.5rem;
 }
 
-
-/* ============================================================
-   [3] LEFT STACK — MINI CARDS (Core / Power-Ups)
-   ------------------------------------------------------------
-   • Slight top rim glow for balance
-   • Smooth hover lift
-   ============================================================ */
-.mini-card {
-  background: linear-gradient(180deg, rgba(14,16,25,0.96) 0%, rgba(6,8,15,0.94) 100%);
-  border: 1px solid rgba(190,150,255,0.18);
-  border-radius: 14px;
-  box-shadow:
-    0 4px 14px rgba(0,0,0,0.7),
-    0 -1px 0px rgba(158,112,255,0.3) inset,
-    inset 0 0 10px rgba(255,255,255,0.05);
-  padding: 1.5rem 1.5rem;
-  margin-bottom: 1.5rem;
-  backdrop-filter: blur(14px) saturate(160%);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-.mini-card.lower { transform: translateY(6px); }
-
-.mini-card:hover {
-  transform: translateY(-3px);
-  box-shadow:
-    0 6px 18px rgba(0,0,0,0.75),
-    0 0 12px rgba(158,112,255,0.4);
-}
-
-.mini-card h3 {
+.block-title {
   font-family: var(--headline);
-  font-size: 1.15rem;
-  color: var(--accent);
-  text-shadow: 0 0 8px rgba(158,112,255,0.6);
-  margin-bottom: 0.8rem;
+  font-size: 1.05rem;
+  margin-bottom: 1rem;
+  color: #c6b9ff;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: .5rem;
+  letter-spacing: .04em;
 }
 
-.mini-card ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.mini-card li {
+/* ------------------------------------------------------------
+   [2] CORE DISCIPLINES — PATCH GRID
+   ------------------------------------------------------------ */
+.core-grid {
   position: relative;
-  padding-left: 1.2rem;
-  margin-bottom: 0.45rem;
-  color: var(--ink);
-  font-size: 0.95rem;
-  line-height: 1.4;
+  display: flex;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  min-height: 140px;
 }
 
-.mini-card li::before {
-  content: "◆";
+.core-grid .core-lines {
   position: absolute;
-  left: 0;
-  top: 0.1rem;
-  font-size: 0.65rem;
-  color: #a06eff;
-  text-shadow:
-    0 0 6px rgba(158,112,255,0.7),
-    0 0 12px rgba(180,140,255,0.5),
-    0 0 18px rgba(158,112,255,0.25);
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  opacity: .7;
 }
 
-
-/* ============================================================
-   [4] RIGHT SIDE — Professional Skills Grid (v6)
-   ------------------------------------------------------------
-   • Scrollable, equal height to left stack
-   • Dot pulse + scroll cue
-   ============================================================ */
-
-.skills-card.scrollable {
+.patch {
   position: relative;
+  width: 140px;
+  height: 120px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: .75rem;
+  background: radial-gradient(circle at 20% 20%, rgba(255,255,255,.08), rgba(24,20,40,.9));
+  border: 1.5px solid rgba(216,186,255,.55);
+  box-shadow: 0 6px 22px rgba(0,0,0,.45), inset 0 0 16px rgba(255,255,255,.04);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  isolation: isolate;
+}
+
+.patch:hover { transform: translateY(-4px); }
+
+.patch .patch-label {
+  font-weight: 700;
+  font-size: .78rem;
+  line-height: 1.2;
+  color: #fff;
+}
+
+.patch::after {
+  content: attr(data-rank);
+  position: absolute;
+  top: 6px;
+  right: 10px;
+  font-size: .6rem;
+  text-transform: uppercase;
+  opacity: .5;
+}
+
+.patch.active {
+  box-shadow: 0 0 22px rgba(186,155,255,.4);
+  border-color: rgba(219,199,255,.95);
+  transform: translateY(-4px);
+}
+
+/* shapes */
+.patch[data-shape="hex"] {
+  clip-path: polygon(50% 0%, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
+}
+.patch[data-shape="shield"] {
+  clip-path: polygon(50% 0%, 93% 20%, 93% 60%, 50% 100%, 7% 60%, 7% 20%);
+}
+.patch[data-shape="diamond"] {
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0 50%);
+}
+
+/* rank colors */
+.patch[data-rank="black"] {
+  background: radial-gradient(circle at 50% 15%, rgba(255,255,255,.05), rgba(7,7,7,.95));
+  border-color: rgba(255,255,255,.1);
+}
+.patch[data-rank="red"] { border-color: rgba(255,100,100,.5); }
+.patch[data-rank="blue"] { border-color: rgba(87,132,255,.6); }
+.patch[data-rank="green"] { border-color: rgba(112,231,157,.6); }
+.patch[data-rank="gold"] { border-color: rgba(255,210,124,.8); }
+
+.patch-shine {
+  position: absolute;
+  inset: -20% -60%;
+  background: linear-gradient(110deg, rgba(255,255,255,.4) 0%, rgba(255,255,255,0) 60%);
+  transform: translateX(-120%);
+  transition: transform 1.1s ease;
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------
+   [3] PASSIVE TRAITS — INLINE SVG ICONS
+   ------------------------------------------------------------ */
+.trait-grid {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.trait {
+  width: 115px;
+  height: 115px;
+  background: rgba(255,255,255,.03);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 18px;
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
-  height: 460px;
-  overflow: hidden;
-  background: linear-gradient(180deg, #0f1018 0%, #070812 100%);
-  border: 1px solid rgba(190,150,255,0.22);
-  border-radius: 16px;
-  box-shadow:
-    0 6px 18px rgba(0,0,0,0.85),
-    inset 0 0 16px rgba(158,112,255,0.08),
-    inset 0 0 28px rgba(255,255,255,0.05);
-  padding: 0;
-  backdrop-filter: none;
-  isolation: isolate;
-  z-index: 5;
-}
-
-/* --- Scroll area --- */
-.skills-scroll {
-  flex: 1;
-  height: 100%;
-  overflow-y: auto;
-  padding: 1.5rem 1.5rem 1rem 1.5rem;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(158,112,255,0.5) rgba(30,30,40,0.5);
-}
-
-/* --- Scrollbar styling --- */
-.skills-scroll::-webkit-scrollbar { width: 6px; }
-.skills-scroll::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg,#9e70ff,#c28fff);
-  border-radius: 8px;
-}
-.skills-scroll::-webkit-scrollbar-track { background: rgba(30,30,40,0.4); }
-
-/* --- Subtle scroll cue (bottom gradient) --- */
-.skills-scroll::after {
-  content:"";
-  position: sticky;
-  bottom:0;
-  display:block;
-  height:20px;
-  background:linear-gradient(to top,rgba(10,10,16,0.9),transparent);
-  pointer-events:none;
-}
-
-/* --- Skill block --- */
-.skill {
-  margin-bottom: 1rem;
-  padding-bottom: 0.25rem;
-  border-bottom: 1px solid rgba(255,255,255,0.04);
-}
-
-.skill span {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  font-weight: 700;
-  font-size: 0.95rem;
-  color: #e5dcff;
-  margin-bottom: 0.4rem;
-}
-
-/* --- Dot grid --- */
-.bar {
-  display: flex;
-  gap: 8px;
-  justify-content: flex-start;
+  gap: .45rem;
   align-items: center;
-  margin-bottom: 0.25rem;
+  justify-content: center;
+  text-align: center;
+  font-size: .68rem;
+  color: #eef1f9;
+  box-shadow: inset 0 0 10px rgba(255,255,255,.02);
+  transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
 }
 
-.bar-dot {
-  width: 13px;
-  height: 13px;
-  border-radius: 50%;
-  background: rgba(100,80,150,0.15);
-  border: 1px solid rgba(190,150,255,0.25);
-  box-shadow: inset 0 0 3px rgba(255,255,255,0.05);
-  transition: background 0.3s ease, box-shadow 0.3s ease;
+.trait:hover {
+  background: rgba(176,120,255,.22);
+  transform: translateY(-3px);
+  box-shadow: 0 0 14px rgba(176,120,255,.35);
 }
 
-/* --- Active dots --- */
-.bar-dot.filled {
-  background: radial-gradient(circle at 30% 30%, #caa9ff 0%, #9e70ff 100%);
-  box-shadow:
-    0 0 8px rgba(158,112,255,0.75),
-    0 0 14px rgba(180,150,255,0.5);
+.trait.active {
+  box-shadow: 0 0 22px rgba(186,155,255,.4);
+  border-color: rgba(219,199,255,.95);
+  transform: translateY(-3px);
 }
 
-/* --- Hover pulse --- */
-@keyframes pulseDot {
-  0%,100% { box-shadow: 0 0 6px rgba(158,112,255,0.4); }
-  50% { box-shadow: 0 0 12px rgba(158,112,255,0.9); }
+.trait-icon {
+  width: 40px;
+  height: 40px;
 }
-.bar-dot.filled:hover {
-  animation: pulseDot 1.8s ease-in-out infinite;
+.trait-icon .ti-base { fill: rgba(205,175,255,.9); }
+.trait-icon .ti-ring {
+  fill: none;
+  stroke: rgba(252,247,255,.8);
+  stroke-width: 2;
 }
-
-/* --- Description text --- */
-.skill .rpg-text {
-  font-family: var(--code);
-  font-size: 0.8rem;
-  color: var(--accent);
-  opacity: 0.85;
-  font-style: italic;
-  margin-top: 0.2rem;
+.trait-icon .ti-line {
+  fill: none;
+  stroke: rgba(252,247,255,.7);
+  stroke-width: 2;
+  stroke-linecap: round;
 }
 
-
-/* ============================================================
-   [5] TAG REPOSITORY — Hero-Pill Arsenal
-   ------------------------------------------------------------
-   • Added cog icon glow + cluster spacing
-   ============================================================ */
-.tag-repo {
-  margin-top: 3rem;
-  grid-column: 1 / -1;
-  width: 100%;
-  background: linear-gradient(180deg, rgba(14,16,25,.95), rgba(5,7,12,.94));
-  border: 1px solid rgba(190,150,255,.18);
-  border-radius: 16px;
-  box-shadow: 0 4px 16px rgba(0,0,0,.7), inset 0 0 12px rgba(255,255,255,.05);
-  padding: 1.75rem;
-  backdrop-filter: blur(18px) saturate(160%);
+/* ------------------------------------------------------------
+   [4] COMBAT STATS GRID — STARGATE
+   ------------------------------------------------------------ */
+.stats-grid {
   position: relative;
-  overflow: hidden;
+  width: 330px;
+  height: 330px;
+  margin: 1.5rem auto 0;
+  border-radius: 50%;
+  border: 1px solid rgba(189,154,255,.35);
+  background: radial-gradient(circle, rgba(255,255,255,.03) 0%, rgba(0,0,0,0) 70%);
+  box-shadow: inset 0 0 24px rgba(174,140,255,.22);
+  overflow: visible;
+}
+
+/* rotating inner layer */
+.stats-grid .stats-rotor {
+  position: absolute;
+  inset: 0;
+  transition: transform .55s ease;
+  transform-origin: center;
+}
+
+/* stargate spin (720deg) */
+@keyframes stargate-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(720deg); }
+}
+.stats-grid .stats-rotor.spin-anim {
+  animation: stargate-spin 1.4s cubic-bezier(0.45, 0.05, 0.2, 1);
+}
+
+/* inner dashed rings */
+.stats-grid::before,
+.stats-grid::after {
+  content: "";
+  position: absolute;
+  inset: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1px dashed rgba(199,160,255,.25);
+}
+.stats-grid::before { width: 220px; height: 220px; }
+.stats-grid::after { width: 110px; height: 110px; }
+
+/* ENERGY RIPPLE */
+@keyframes energy-ripple {
+  0% { box-shadow: 0 0 0 0 rgba(186,155,255,.4); }
+  50% { box-shadow: 0 0 0 40px rgba(186,155,255,0); }
+  100% { box-shadow: 0 0 0 0 rgba(186,155,255,0); }
+}
+.stats-grid.ripple::after {
+  content: "";
+  position: absolute;
+  inset: 50%;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: energy-ripple 1.2s ease-out;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* dynamic dots */
+.stats-grid .stat {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  background: var(--stat-color, #fff);
+  border: 1px solid rgba(140,98,255,.4);
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(159,121,255,.65);
+  animation: stat-pulse 4s ease-in-out infinite;
+  cursor: pointer;
+  opacity: 0;
+  transform: scale(.4);
+  transition: opacity .25s ease, transform .25s ease;
+}
+.stats-grid .stat.stat-in {
+  opacity: 1;
+  transform: scale(1);
+}
+.stats-grid .stat.stat-out {
+  opacity: 0;
+  transform: scale(.4);
+}
+
+@keyframes stat-pulse {
+  0%,100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.28); opacity: .6; }
+}
+
+/* canvas */
+.stats-links {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* TOP-RIGHT INFO PANEL */
+.stat-desc-bubble {
+  position: absolute;
+  top: -4px;
+  right: -265px;
+  min-width: 240px;
+  max-width: 270px;
+  background: rgba(9,9,14,.9);
+  border: 1px solid rgba(210,178,255,.85);
+  border-radius: 12px;
+  padding: .6rem .9rem .7rem;
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+  align-items: flex-start;
+  text-align: left;
+  box-shadow: 0 10px 26px rgba(0,0,0,.35);
+  backdrop-filter: blur(6px);
+  pointer-events: none;
+  transition: opacity .4s ease;
+  z-index: 10;
+}
+.stat-desc-bubble h4 {
+  font-size: .75rem;
+  margin: 0;
+  color: #fff;
+  font-weight: 600;
+}
+.stat-desc-bubble p {
+  margin: 0;
+  font-size: .64rem;
+  line-height: 1.3;
+  color: rgba(233,229,247,.72);
+}
+
+/* subtext */
+.rpg-text.subtle-center {
+  text-align: center;
+  margin-top: .85rem;
+  font-size: .75rem;
+  color: rgba(231,231,241,.65);
+}
+
+/* ------------------------------------------------------------
+   [5] TECHNICAL ARSENAL (restored)
+   ------------------------------------------------------------ */
+.tag-repo {
+  margin-top: 2.5rem;
+  background: radial-gradient(circle at 20% 20%, rgba(15,16,24,.32), rgba(8,9,14,.85));
+  border: 1px solid rgba(255,255,255,.035);
+  border-radius: 14px;
+  box-shadow: 0 5px 24px rgba(0,0,0,.4);
+  padding: 1.25rem 1.3rem 1.3rem;
 }
 
 .tag-header {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  flex-wrap: wrap;
-  gap: .75rem;
-  margin-bottom: 1.1rem;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
 }
 
-.tag-repo h3 {
-  margin: 0;
+.tag-header h3 {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
   font-family: var(--headline);
-  font-size: 1.3rem;
-  color: #e9e1ff;
-  text-shadow: 0 0 8px rgba(158,112,255,.6);
+  font-size: 1rem;
+  color: #fff;
 }
 
-.tag-repo h3::before {
-  content: "⚙️ ";
-  opacity: .7;
-  margin-right: .3rem;
-}
-
-/* --- Filter Buttons --- */
 .tag-filters {
   display: flex;
+  gap: .4rem;
   flex-wrap: wrap;
-  gap: .6rem;
 }
 
 .tag-filter {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: .35rem .9rem;
-  border-radius: 8px;
-  cursor: pointer;
-  user-select: none;
-  font-family: var(--headline);
-  font-weight: 700;
-  font-size: .78rem;
-  letter-spacing: .05em;
-  text-transform: uppercase;
-  background: rgba(255,255,255,.07);
-  border: 1px solid rgba(255,255,255,.12);
-  color: var(--ink);
-  text-shadow: 0 1px 1px rgba(0,0,0,.35);
-  box-shadow: inset 0 1px 2px rgba(255,255,255,.04);
-  transition: opacity .2s ease, filter .2s ease, background .2s ease, color .2s ease;
-  opacity: .9;
-}
-.tag-filter:hover { opacity: 1; filter: brightness(1.06); }
-.tag-filter.active {
-  background: rgba(160,110,255,.25);
+  background: rgba(223,210,255,.05);
+  border: 1px solid rgba(223,210,255,.25);
   color: #fff;
-  border-color: rgba(180,150,255,.28);
+  font-size: .65rem;
+  padding: .35rem .6rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background .15s ease;
+}
+.tag-filter.active,
+.tag-filter:hover {
+  background: rgba(169,121,255,.4);
 }
 
-/* --- Tag Pills --- */
 .tag-scroll {
   display: flex;
   flex-wrap: wrap;
-  gap: .65rem .45rem;
-  align-content: flex-start;
-  padding-top: .25rem;
+  gap: .45rem;
 }
 
 .tag {
-  display: none;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: .35rem .9rem;
-  border-radius: 8px;
-  font-family: var(--headline);
-  font-weight: 700;
-  font-size: .85rem;
-  letter-spacing: .05em;
-  text-transform: uppercase;
-  user-select: none;
-  text-shadow: 0 1px 1px rgba(0,0,0,.35);
-  background: rgba(255,255,255,.07);
-  border: 1px solid rgba(255,255,255,.12);
-  box-shadow: inset 0 1px 2px rgba(255,255,255,.04);
-  color: #fff;
+  padding: .35rem .7rem .4rem;
+  border-radius: 999px;
+  font-size: .62rem;
+  font-weight: 500;
+  letter-spacing: .02em;
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.03);
+  color: #eef1f9;
+  backdrop-filter: blur(4px);
+  transition: transform .15s ease, opacity .15s ease;
+}
+.tag.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+.tag:not(.show) {
   opacity: 0;
-  transform: scale(.9);
-  transition: opacity .22s ease, transform .22s ease, filter .2s ease;
+  transform: translateY(3px);
+}
+.tag.red { background: rgba(255,112,112,.14); }
+.tag.purple { background: rgba(171,120,255,.14); }
+.tag.blue { background: rgba(77,124,255,.14); }
+.tag.cyan { background: rgba(87,214,255,.08); }
+
+.tag:hover {
+  transform: translateY(-1px);
 }
 
-.tag.show {
-  display: inline-flex;
+/* ------------------------------------------------------------
+   [6] RESPONSIVE
+   ------------------------------------------------------------ */
+@media (max-width: 1024px) {
+  .stat-desc-bubble {
+    position: static;
+    margin: 1rem auto 0;
+    transform: none;
+    max-width: 520px;
+  }
+  .stats-grid {
+    margin-bottom: 1.5rem;
+  }
+}
+
+@media (max-width: 760px) {
+  #skills.skills-section { padding: 1.4rem 1rem 3rem; }
+  .core-grid { gap: .85rem; }
+  .patch { width: 118px; height: 100px; }
+  .trait { width: 100px; height: 100px; }
+  .tag-header { flex-direction: column; align-items: flex-start; }
+}
+
+
+/* ====== RECONFIGURE DURING SPIN (v7.6 tweaks) ====== */
+
+/* smoother stat transitions mid-motion */
+.stats-grid .stat {
+  transition: opacity .6s ease, transform .6s ease;
+}
+.stats-grid .stat.stat-in {
   opacity: 1;
   transform: scale(1);
+  filter: drop-shadow(0 0 6px var(--stat-color, #fff));
+}
+.stats-grid .stat.stat-out {
+  opacity: 0;
+  transform: scale(.3);
+  filter: blur(2px);
 }
 
-.tag.show:hover { filter: brightness(1.06); }
-
-/* --- Color Variants --- */
-.tag.red   { background: rgba(226,90,90,.25);   color: #ffbcbc;  border-color: rgba(255,160,160,.2); }
-.tag.blue  { background: rgba(90,130,255,.25);  color: #b8caff;  border-color: rgba(150,180,255,.2); }
-.tag.purple{ background: rgba(160,110,255,.25); color: #dcc8ff;  border-color: rgba(180,150,255,.25); }
-.tag.cyan  { background: rgba(78,200,255,.25);  color: #d9f5ff;  border-color: rgba(120,220,255,.25); }
-
-/* --- Light mode vivid pass --- */
-html[data-theme="light"] .tag {
-  color:#1a1c26;
-  background:rgba(255,255,255,.9);
-  border:1px solid rgba(0,0,0,.12);
-  text-shadow:none;
+/* slightly slower spin for grace */
+@keyframes stargate-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(720deg); }
 }
-html[data-theme="light"] .tag.red    { color:#621717; background:linear-gradient(180deg, rgba(255,140,140,.7), rgba(255,80,80,.45)); }
-html[data-theme="light"] .tag.blue   { color:#102066; background:linear-gradient(180deg, rgba(150,180,255,.65), rgba(90,120,255,.45)); }
-html[data-theme="light"] .tag.purple { color:#2e0f6b; background:linear-gradient(180deg, rgba(200,170,255,.65), rgba(140,110,255,.45)); }
-html[data-theme="light"] .tag.cyan   { color:#004b5e; background:linear-gradient(180deg, rgba(180,240,255,.75), rgba(120,220,255,.55)); }
-
-
-/* ============================================================
-   [6] RESPONSIVE DESIGN
-   ============================================================ */
-@media (max-width: 900px) {
-  .skills-wrapper { grid-template-columns: 1fr; }
-  .tag-repo { grid-column: 1; }
-  .tag-scroll { justify-content: center; }
+.stats-grid .stats-rotor.spin-anim {
+  animation: stargate-spin 1.6s cubic-bezier(0.45, 0.05, 0.2, 1);
 }

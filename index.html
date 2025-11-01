@@ -275,148 +275,130 @@
       </div>
     </section>
 
+
+
 <!-- ============================================================
-     [SKILLS & PROFICIENCIES]
-     ------------------------------------------------------------
-     • Paper-Fu Dark Crystal layout with refined glass panels
-     • Balanced left/right visual weight
-     • Scrollable right card + hover dot animation
-     • Glow divider & technical arsenal enhancements
+     [SKILLS & PROFICIENCIES] — Dojo Rank Dashboard (v7.3)
      ============================================================ -->
 <section id="skills" class="paper-card layered aos skills-section">
 
   <!-- ---------- Section Heading ---------- -->
-  <h2>
+  <h2 class="section-title">
     <i class="fa fa-dice-d20 rpg-icon"></i>
     Skills &amp; Proficiencies
+    <span class="section-underline"></span>
   </h2>
 
-  <!-- ---------- Core Grid ---------- -->
-  <div class="skills-wrapper">
-    
-    <!-- ---------- LEFT STACKED MINI-CARDS ---------- -->
-    <div class="skills-card left-stack">
-      <div class="mini-card">
-        <h3><i class="fa fa-terminal"></i> Core Disciplines</h3>
-        <ul>
-          <li><i class="fa fa-shield-alt"></i> Security Engineering &amp; Defensive Automation</li>
-          <li><i class="fa fa-cogs"></i> SOAR &amp; Workflow Orchestration (Tines, Rapid7 IDR)</li>
-          <li><i class="fa fa-code"></i> Secure Development (C# / Python / .NET)</li>
-          <li><i class="fa fa-database"></i> SQL, API, and Systems Integration</li>
-          <li><i class="fa fa-network-wired"></i> SIEM / EDR Integration (CrowdStrike • Rapid7)</li>
-        </ul>
+  <!-- ========================================================
+       [1] CORE DISCIPLINES — DOJO PATCHES
+       ======================================================== -->
+  <div class="skills-block">
+    <h3 class="block-title"><i class="fa fa-terminal"></i> Core Disciplines 🥋</h3>
+    <div class="core-grid">
+      <div class="patch" data-rank="black" data-shape="hex" data-skill="security-engineering">
+        <span class="patch-label">Security Engineering</span>
+      </div>
+      <div class="patch" data-rank="red" data-shape="shield" data-skill="soar-orch">
+        <span class="patch-label">SOAR &amp; Orchestration</span>
+      </div>
+      <div class="patch" data-rank="blue" data-shape="diamond" data-skill="automation-dev">
+        <span class="patch-label">Automation Development</span>
+      </div>
+      <div class="patch" data-rank="green" data-shape="hex" data-skill="api-integration">
+        <span class="patch-label">API &amp; Integration</span>
+      </div>
+      <div class="patch" data-rank="gold" data-shape="shield" data-skill="defensive-strategy">
+        <span class="patch-label">Defensive Strategy</span>
       </div>
 
-      <div class="mini-card lower">
-        <h3><i class="fa fa-bolt"></i> Power-Ups</h3>
-        <ul>
-          <li><i class="fa fa-user-shield"></i> RBAC &amp; Permission Model Design</li>
-          <li><i class="fa fa-brain"></i> Threat Modeling &amp; Purple Team Strategy</li>
-          <li><i class="fa fa-wrench"></i> Automation Maintenance &amp; Hardening</li>
-          <li><i class="fa fa-comments"></i> Documentation &amp; Mentorship</li>
-        </ul>
-      </div>
+      <svg class="core-lines" viewBox="0 0 1100 180" preserveAspectRatio="none">
+        <polyline points="80,90 300,45 520,90 740,60 960,90"
+          stroke="rgba(186,155,255,.28)"
+          stroke-width="2"
+          fill="none"
+          stroke-linecap="round"
+          stroke-linejoin="round"/>
+      </svg>
     </div>
+  </div>
 
-    <!-- ---------- RIGHT SCROLLABLE SKILL GRID ---------- -->
-    <div class="skills-card scrollable">
-      <div class="skills-scroll">
+  <!-- ========================================================
+       [2] PASSIVE TRAITS — SVG ICONS
+       ======================================================== -->
+  <div class="skills-block">
+    <h3 class="block-title"><i class="fa fa-bolt"></i> Passive Traits ⚡</h3>
+    <div class="trait-grid">
+      <div class="trait" data-skill="focused-calm">
+        <svg viewBox="0 0 64 64" class="trait-icon">
+          <circle cx="32" cy="32" r="20" class="ti-base"></circle>
+          <circle cx="32" cy="32" r="10" class="ti-ring"></circle>
+          <path d="M20 44 Q32 30 44 44" class="ti-line"></path>
+        </svg>
+        <span>Focused Calm</span>
+      </div>
 
-        <div class="skill">
-          <span>C# <span class="rpg-text">(Code Warrior)</span></span>
-          <div class="bar">
-            <span class="bar-dot filled"></span><span class="bar-dot filled"></span><span class="bar-dot filled"></span>
-            <span class="bar-dot filled"></span><span class="bar-dot filled"></span><span class="bar-dot filled"></span>
-            <span class="bar-dot filled"></span><span class="bar-dot"></span><span class="bar-dot"></span><span class="bar-dot"></span>
-          </div>
-          <p class="rpg-text">Critical hits vs legacy enterprise code.</p>
-        </div>
+      <div class="trait" data-skill="mentorship">
+        <svg viewBox="0 0 64 64" class="trait-icon">
+          <circle cx="24" cy="26" r="7" class="ti-base"></circle>
+          <circle cx="42" cy="22" r="5" class="ti-ring"></circle>
+          <path d="M14 50 Q24 36 34 50" class="ti-line"></path>
+          <path d="M34 50 Q42 38 50 50" class="ti-line"></path>
+        </svg>
+        <span>Mentorship</span>
+      </div>
 
-        <div class="skill">
-          <span>Python <span class="rpg-text">(Script Ninja)</span></span>
-          <div class="bar">
-            <span class="bar-dot filled"></span><span class="bar-dot filled"></span><span class="bar-dot filled"></span>
-            <span class="bar-dot filled"></span><span class="bar-dot filled"></span><span class="bar-dot filled"></span>
-            <span class="bar-dot"></span><span class="bar-dot"></span><span class="bar-dot"></span><span class="bar-dot"></span>
-          </div>
-          <p class="rpg-text">Sneaks automation into impossible places.</p>
-        </div>
+      <div class="trait" data-skill="creative-problem">
+        <svg viewBox="0 0 64 64" class="trait-icon">
+          <rect x="22" y="14" width="20" height="22" rx="6" class="ti-base"></rect>
+          <circle cx="32" cy="42" r="4" class="ti-ring"></circle>
+          <path d="M32 48 L32 54" class="ti-line"></path>
+        </svg>
+        <span>Creative Problem-Solving</span>
+      </div>
 
-        <div class="skill">
-          <span>Secure Coding &amp; RBAC <span class="rpg-text">(Security Sentinel)</span></span>
-          <div class="bar">
-            <span class="bar-dot filled"></span><span class="bar-dot filled"></span><span class="bar-dot filled"></span>
-            <span class="bar-dot filled"></span><span class="bar-dot filled"></span><span class="bar-dot"></span>
-            <span class="bar-dot"></span><span class="bar-dot"></span><span class="bar-dot"></span><span class="bar-dot"></span>
-          </div>
-          <p class="rpg-text">Shields the realm from injection dragons.</p>
-        </div>
+      <div class="trait" data-skill="adaptability">
+        <svg viewBox="0 0 64 64" class="trait-icon">
+          <path d="M14 32 L32 14 L50 32 L32 50 Z" class="ti-base"></path>
+          <path d="M24 32 L32 24 L40 32 L32 40 Z" class="ti-ring"></path>
+        </svg>
+        <span>Adaptability</span>
+      </div>
 
-        <div class="skill">
-          <span>Automation &amp; APIs <span class="rpg-text">(Automation Overlord)</span></span>
-          <div class="bar">
-            <span class="bar-dot filled"></span><span class="bar-dot filled"></span><span class="bar-dot filled"></span>
-            <span class="bar-dot filled"></span><span class="bar-dot filled"></span><span class="bar-dot filled"></span>
-            <span class="bar-dot filled"></span><span class="bar-dot"></span><span class="bar-dot"></span><span class="bar-dot"></span>
-          </div>
-          <p class="rpg-text">Commands armies of scripts to defend the kingdom.</p>
-        </div>
-
-        <div class="skill">
-          <span>Web Design &amp; UX <span class="rpg-text">(Interface Architect)</span></span>
-          <div class="bar">
-            <span class="bar-dot filled"></span><span class="bar-dot filled"></span><span class="bar-dot filled"></span>
-            <span class="bar-dot filled"></span><span class="bar-dot filled"></span>
-            <span class="bar-dot"></span><span class="bar-dot"></span><span class="bar-dot"></span><span class="bar-dot"></span><span class="bar-dot"></span>
-          </div>
-          <p class="rpg-text">Crafts user journeys that feel like flow-charts in motion.</p>
-        </div>
-
-        <div class="skill">
-          <span>SOAR &amp; Orchestration <span class="rpg-text">(Workflow Tactician)</span></span>
-          <div class="bar">
-            <span class="bar-dot filled"></span><span class="bar-dot filled"></span><span class="bar-dot filled"></span>
-            <span class="bar-dot filled"></span><span class="bar-dot filled"></span><span class="bar-dot"></span>
-            <span class="bar-dot"></span><span class="bar-dot"></span><span class="bar-dot"></span><span class="bar-dot"></span>
-          </div>
-          <p class="rpg-text">Directs automated legions with pinpoint precision.</p>
-        </div>
-
-        <div class="skill">
-          <span>Cloud &amp; Infrastructure <span class="rpg-text">(Ops Alchemist)</span></span>
-          <div class="bar">
-            <span class="bar-dot filled"></span><span class="bar-dot filled"></span><span class="bar-dot filled"></span>
-            <span class="bar-dot filled"></span><span class="bar-dot"></span>
-            <span class="bar-dot"></span><span class="bar-dot"></span><span class="bar-dot"></span><span class="bar-dot"></span><span class="bar-dot"></span>
-          </div>
-          <p class="rpg-text">Transmutes bare metal into scalable fortresses.</p>
-        </div>
-
-        <div class="skill">
-          <span>Threat Modeling <span class="rpg-text">(Adversary Scholar)</span></span>
-          <div class="bar">
-            <span class="bar-dot filled"></span><span class="bar-dot filled"></span><span class="bar-dot filled"></span>
-            <span class="bar-dot filled"></span><span class="bar-dot"></span>
-            <span class="bar-dot"></span><span class="bar-dot"></span><span class="bar-dot"></span><span class="bar-dot"></span><span class="bar-dot"></span>
-          </div>
-          <p class="rpg-text">Reads the enemy’s playbook before the game begins.</p>
-        </div>
-
-        <div class="skill">
-          <span>Documentation &amp; Mentorship <span class="rpg-text">(Knowledge Sage)</span></span>
-          <div class="bar">
-            <span class="bar-dot filled"></span><span class="bar-dot filled"></span><span class="bar-dot filled"></span>
-            <span class="bar-dot filled"></span><span class="bar-dot filled"></span>
-            <span class="bar-dot"></span><span class="bar-dot"></span><span class="bar-dot"></span><span class="bar-dot"></span><span class="bar-dot"></span>
-          </div>
-          <p class="rpg-text">Writes scrolls and guides to train future heroes.</p>
-        </div>
-
+      <div class="trait" data-skill="team-sync">
+        <svg viewBox="0 0 64 64" class="trait-icon">
+          <circle cx="20" cy="28" r="6" class="ti-base"></circle>
+          <circle cx="44" cy="28" r="6" class="ti-base"></circle>
+          <path d="M14 44 Q32 54 50 44" class="ti-line"></path>
+          <path d="M20 28 C20 20 44 20 44 28" class="ti-line"></path>
+        </svg>
+        <span>Team Synchronization</span>
       </div>
     </div>
   </div>
 
-  <!-- ---------- TECHNICAL ARSENAL ---------- -->
+  <!-- ========================================================
+       [3] COMBAT STATS GRID — WITH ROTOR
+       ======================================================== -->
+  <div class="skills-block">
+    <h3 class="block-title"><i class="fa fa-chart-line"></i> Combat Stats Grid 📊</h3>
+    <div class="stats-grid">
+      <div class="stats-rotor">
+        <!-- dots live here so rotor can rotate -->
+        <div class="stat" data-label="Stat A" data-value="9"></div>
+        <div class="stat" data-label="Stat B" data-value="8"></div>
+        <div class="stat" data-label="Stat C" data-value="7"></div>
+        <div class="stat" data-label="Stat D" data-value="10"></div>
+        <div class="stat" data-label="Stat E" data-value="9"></div>
+        <!-- canvas injected by JS inside this rotor -->
+      </div>
+      <!-- tooltip + desc bubble injected by JS into .stats-grid -->
+    </div>
+    <p class="rpg-text subtle-center">Click a discipline or trait to map it onto the grid.</p>
+  </div>
+
+  <!-- ========================================================
+       [4] TECHNICAL ARSENAL — UNCHANGED
+       ======================================================== -->
   <div class="tag-repo">
     <div class="tag-header">
       <h3><i class="fa fa-tags"></i> Technical Arsenal</h3>
@@ -439,7 +421,7 @@
       <span class="tag blue" data-category="languages">PowerShell</span>
 
       <span class="tag purple" data-category="frameworks">.NET</span>
-	  <span class="tag purple" data-category="frameworks">MITRE ATT&CK!</span>
+      <span class="tag purple" data-category="frameworks">MITRE ATT&amp;CK!</span>
 
       <span class="tag red" data-category="security">Tines</span>
       <span class="tag purple" data-category="security">Rapid7</span>
@@ -447,9 +429,9 @@
       <span class="tag cyan" data-category="security">PagerDuty</span>
       <span class="tag purple" data-category="security">Okta</span>
       <span class="tag red" data-category="security">Active Directory</span>
-	  <span class="tag purple" data-category="security">ZScaler</span>
-	  <span class="tag blue" data-category="security">AirLock/ThreatLocker</span>
-	  <span class="tag cyan" data-category="security">Carbon Black</span>
+      <span class="tag purple" data-category="security">ZScaler</span>
+      <span class="tag blue" data-category="security">AirLock/ThreatLocker</span>
+      <span class="tag cyan" data-category="security">Carbon Black</span>
 
       <span class="tag cyan" data-category="systems">Azure</span>
       <span class="tag red" data-category="systems">Linux ( Arch )</span>
@@ -458,246 +440,64 @@
       <span class="tag cyan" data-category="systems">Docker</span>
       <span class="tag purple" data-category="systems">VirtualBox</span>
       <span class="tag blue" data-category="systems">ProtonVPN</span>
-	  <span class="tag blue" data-category="systems">Discord</span>
+      <span class="tag blue" data-category="systems">Discord</span>
     </div>
   </div>
 </section>
 
 
+
 <!-- ============================================================
-     EXPERIENCE & EDUCATION v4.2 — Paper-Fu Crystal Timeline
-     ------------------------------------------------------------
-     • Inline SVG controls (Eye / Next / Reset)
-     • Unified violet palette (#9e70ff → #b58dff)
-     • Clean stacking, no pink bleed
-     • Triple-dot shimmer cue for layered cards
+     EXPERIENCE, EDUCATION & CERTIFICATIONS — Hybrid Layout
      ============================================================ -->
 <section id="experience" class="experience-section paper-card layered aos" aria-labelledby="experienceHeading">
+  <div class="exp-constellation"></div>
 
-  <!-- ---------- Section Heading ---------- -->
   <h2 id="experienceHeading">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg>
-    Experience &amp; Education
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+      <path d="M6 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/>
+    </svg>
+    Experience, Education &amp; Achievements
   </h2>
 
-  <!-- ---------- Filter Bar ---------- -->
-  <div class="exp-filters" role="toolbar" aria-label="Filter timeline categories">
-    <button class="exp-filter-btn active" data-filter="all" aria-pressed="true">All</button>
-    <button class="exp-filter-btn" data-filter="experience">Experience</button>
-    <button class="exp-filter-btn" data-filter="education">Education</button>
-    <button class="exp-filter-btn" data-filter="certification">Certifications</button>
-    <button class="exp-filter-btn" data-filter="conference">Conferences</button>
-    <button class="exp-filter-btn" data-filter="training">Paid Training</button>
-    <button class="exp-filter-btn" data-filter="webinar">Webinars</button>
-    <button class="exp-filter-btn" data-filter="roadmap">Roadmap</button>
-  </div>
+  <!-- ---------- Filter Bars ---------- -->
+  <div class="exp-filters-wrapper">
+    <div class="filter-group-block">
+      <div class="filter-group-label">Filter by Type</div>
+      <div class="exp-filters" role="toolbar">
+        <button class="exp-filter-btn active" data-filter="all">All</button>
+        <button class="exp-filter-btn" data-filter="experience">Experience</button>
+        <button class="exp-filter-btn" data-filter="education">Education</button>
+        <button class="exp-filter-btn" data-filter="certification">Certifications</button>
+        <button class="exp-filter-btn" data-filter="training">Training</button>
+        <button class="exp-filter-btn" data-filter="conference">Conferences</button>
+        <button class="exp-filter-btn" data-filter="webinar">Webinars</button>
+        <button class="exp-filter-btn" data-filter="roadmap">Roadmap</button>
+      </div>
+    </div>
 
-  <!-- ---------- Timeline ---------- -->
-  <div class="timeline-wrap">
-    <div class="timeline-column" role="list" aria-label="Timeline entries">
-      <div class="timeline-rail" aria-hidden="true"></div>
-
-      <!-- =======================================================
-           CERTIFICATION — BTL1
-           ======================================================= -->
-      <article class="timeline-item has-stack" data-category="certification" role="listitem">
-        <header class="timeline-header">
-          <div class="timeline-meta">
-            <h3 class="timeline-title">BTL1 — Blue Team Level 1</h3>
-            <div class="timeline-sub">Certification (Date: TBD)</div>
-          </div>
-          <div class="timeline-controls">
-            <!-- Eye -->
-            <button class="icon-btn exp-eye" title="Hide this item">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-                <circle cx="12" cy="12" r="3"/>
-              </svg>
-            </button>
-            <!-- Next -->
-            <button class="icon-btn exp-next" title="Next layer (Details)">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="9 18 15 12 9 6"/>
-              </svg>
-            </button>
-            <!-- Reset -->
-            <button class="icon-btn exp-reset" title="Reset stack">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="1 4 1 10 7 10"/>
-                <path d="M3.5 15a9 9 0 1 0 .5-9.36"/>
-              </svg>
-            </button>
-          </div>
-        </header>
-
-        <div class="exp-stack">
-          <!-- Layer 1 -->
-          <section class="stack-layer is-active" data-layer="1">
-            <p>Blue-team certification emphasizing detection engineering, log analysis, incident response, and defensive operations.</p>
-            <div class="tag-row">
-              <span class="tag purple">Blue Team</span>
-              <span class="tag cyan">Detection</span>
-              <span class="tag blue">SIEM</span>
-            </div>
-          </section>
-          <!-- Layer 2 -->
-          <section class="stack-layer" data-layer="2">
-            <ul class="feature-list">
-              <li>Core skills: threat hunting, enrichment, correlation, and alert triage.</li>
-              <li>Hands-on labs mapped to MITRE ATT&amp;CK.</li>
-              <li>Deliverables: detection notes and refinement checklist.</li>
-            </ul>
-          </section>
-          <!-- Layer 3 -->
-          <section class="stack-layer" data-layer="3">
-            <ul class="feature-list">
-              <li>Outcome: reusable blue-team playbook patterns for SOC use.</li>
-              <li>Next: publish detection runbooks and tuning PRs.</li>
-            </ul>
-          </section>
-        </div>
-      </article>
-
-      <!-- =======================================================
-           TRAINING — 100 Days of Code
-           ======================================================= -->
-      <article class="timeline-item has-stack" data-category="training" role="listitem">
-        <header class="timeline-header">
-          <div class="timeline-meta">
-            <h3 class="timeline-title">100 Days of Code — Python (Udemy)</h3>
-            <div class="timeline-sub">Self-directed (Date: TBD)</div>
-          </div>
-          <div class="timeline-controls">
-            <button class="icon-btn exp-eye" title="Hide item">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
-              </svg>
-            </button>
-            <button class="icon-btn exp-next" title="Next layer">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="9 18 15 12 9 6"/>
-              </svg>
-            </button>
-            <button class="icon-btn exp-reset" title="Reset stack">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="1 4 1 10 7 10"/><path d="M3.5 15a9 9 0 1 0 .5-9.36"/>
-              </svg>
-            </button>
-          </div>
-        </header>
-
-        <div class="exp-stack">
-          <section class="stack-layer is-active" data-layer="1">
-            <p>Daily Python practice — automation patterns, data parsing, quick utilities, and API scripting.</p>
-            <div class="tag-row"><span class="tag purple">Udemy</span><span class="tag cyan">Python</span></div>
-          </section>
-          <section class="stack-layer" data-layer="2">
-            <ul class="feature-list">
-              <li>Built a small toolkit: CSV wrangler, log tokenizer, and API fetcher.</li>
-              <li>Logged progress; candidates for SOAR helper functions.</li>
-            </ul>
-          </section>
-        </div>
-      </article>
-
-      <!-- =======================================================
-           CONFERENCE — Wild West Hackin’ Fest
-           ======================================================= -->
-      <article class="timeline-item has-stack" data-category="conference training" role="listitem">
-        <header class="timeline-header">
-          <div class="timeline-meta">
-            <h3 class="timeline-title">Wild West Hackin’ Fest — Conf + Paid Training</h3>
-            <div class="timeline-sub">Purple Teaming: Attack Emulation, Reporting, Detection Identification</div>
-          </div>
-          <div class="timeline-controls">
-            <button class="icon-btn exp-eye" title="Hide item">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-            </button>
-            <button class="icon-btn exp-next" title="Next layer">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
-            </button>
-            <button class="icon-btn exp-reset" title="Reset">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.5 15a9 9 0 1 0 .5-9.36"/></svg>
-            </button>
-          </div>
-        </header>
-
-        <div class="exp-stack">
-          <section class="stack-layer is-active" data-layer="1">
-            <p>Attended past two years. Focused on AI + Atomic Red Team and Purple operations. Last year: Intro to Python track.</p>
-            <div class="tag-row"><span class="tag red">Conference</span><span class="tag purple">Purple Team</span><span class="tag blue">AI / Atomic RT</span></div>
-          </section>
-          <section class="stack-layer" data-layer="2">
-            <ul class="feature-list">
-              <li>Produced emulation notes; mapped detections to ATT&amp;CK.</li>
-              <li>Action item: convert labs into SOC runbooks &amp; Tines stories.</li>
-            </ul>
-          </section>
-        </div>
-      </article>
-
-      <!-- =======================================================
-           CONFERENCE — CypherCon
-           ======================================================= -->
-      <article class="timeline-item has-stack" data-category="conference" role="listitem">
-        <header class="timeline-header">
-          <div class="timeline-meta">
-            <h3 class="timeline-title">CypherCon</h3>
-            <div class="timeline-sub">Attended last year; planning again for 2026</div>
-          </div>
-          <div class="timeline-controls">
-            <button class="icon-btn exp-eye" title="Hide item">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-            </button>
-            <button class="icon-btn exp-next" title="Next layer">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
-            </button>
-            <button class="icon-btn exp-reset" title="Reset">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.5 15a9 9 0 1 0 .5-9.36"/></svg>
-            </button>
-          </div>
-        </header>
-
-        <div class="exp-stack">
-          <section class="stack-layer is-active" data-layer="1">
-            <p>Talks and workshops across blue-team ops, detections, and adversary emulation.</p>
-            <div class="tag-row"><span class="tag blue">Security Conf</span></div>
-          </section>
-          <section class="stack-layer" data-layer="2">
-            <ul class="feature-list">
-              <li>Networking outcomes and session notes queued for knowledge base.</li>
-              <li>Target for 2026: speaker or lightning talk slot.</li>
-            </ul>
-          </section>
-        </div>
-      </article>
-
-      <!-- =======================================================
-           WEBINARS — BHIS AntiCasts
-           ======================================================= -->
-      <article class="timeline-item recurring" data-category="webinar" role="listitem">
-        <header class="timeline-header">
-          <div class="timeline-meta">
-            <h3 class="timeline-title">BHIS AntiCasts — Weekly (Black Hills InfoSec)</h3>
-            <div class="timeline-sub">Ongoing education</div>
-          </div>
-          <div class="timeline-controls">
-            <span class="badge" title="Recurring">∞</span>
-            <button class="icon-btn exp-eye" title="Hide item">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-            </button>
-          </div>
-        </header>
-        <div class="timeline-summary">
-          <p>Weekly webinars covering pentesting, SOC skills, IR, and practical defense.</p>
-          <div class="tag-row"><span class="tag purple">BHIS</span><span class="tag cyan">AntiCast</span></div>
-        </div>
-      </article>
+    <div class="filter-group-block">
+      <div class="filter-group-label">Filter by Year</div>
+      <div class="exp-year-filters" role="toolbar">
+        <button class="exp-year-btn active" data-year="all">All Years</button>
+        <button class="exp-year-btn" data-year="2027">2027</button>
+        <button class="exp-year-btn" data-year="2026">2026</button>
+        <button class="exp-year-btn" data-year="2025">2025</button>
+        <button class="exp-year-btn" data-year="2024">2024</button>
+        <button class="exp-year-btn" data-year="2023">2023</button>
+        <button class="exp-year-btn" data-year="2022">2022</button>
+		<button class="exp-year-btn" data-year="2020">2021</button>
+        <button class="exp-year-btn" data-year="2020">2020</button>
+		<button class="exp-year-btn" data-year="2014">2014</button>
+      </div>
     </div>
   </div>
 
-  <p class="muted" style="margin-top:.8rem;font-size:.9rem;">
-    Tip: Use the filters to focus on certifications, education, or trainings. Click ➜ to page through a stack.
+  <!-- ---------- Dynamic Container ---------- -->
+  <div id="experience-container" class="edu-board"></div>
+
+  <p class="edu-tip">
+    Tip: Click any card to view details. Use Type + Year together to narrow the board.
   </p>
 </section>
 
