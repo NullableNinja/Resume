@@ -17,90 +17,37 @@
   <link rel="stylesheet" href="assets/css/toggle.css" />
   <link rel="stylesheet" href="assets/css/nav-dock.css" />
   <link rel="stylesheet" href="assets/css/hero.css" />
-  <link rel="stylesheet" href="assets/css/about.css" />
   <link rel="stylesheet" href="assets/css/hero-flip.css" />
+  <link rel="stylesheet" href="assets/css/about.css" />
   <link rel="stylesheet" href="assets/css/skills.css" />
-  <link rel="stylesheet" href="assets/css/contact.css" />
-  <link rel="stylesheet" href="assets/css/scrollbar.css" />
+  <link rel="stylesheet" href="assets/css/experience.css" />
   <link rel="stylesheet" href="assets/css/projects.css" />
   <link rel="stylesheet" href="assets/css/projects-tabs.css" />
-  <link rel="stylesheet" href="assets/css/experience.css" />
+  <link rel="stylesheet" href="assets/css/contact.css" />
+  <link rel="stylesheet" href="assets/css/scrollbar.css" />
 
+  <!-- ============================================================
+       [3] INLINE PATCH — FINAL FIX v5
+       ============================================================ -->
   <style>
-    /* ============================================================
-       GLOBAL PATCH — FINAL FIX v5
-       ------------------------------------------------------------
-       • Fast scroll, one scrollbar
-       • Nebula fixed to viewport
-       • Navbar pinned above all
-       ============================================================ */
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      height: 100%;
-      overflow-x: hidden;        /* prevent horizontal scroll */
-      overflow-y: auto;          /* allow vertical scrolling on document */
-      scroll-behavior: smooth;   /* smooth anchor and script scrolling */
-      background: transparent;
-    }
-    
-    body {
-      position: relative;
-      min-height: 100vh;
-      z-index: 0;
-    }
-
-    main {
-      position: relative;
-      display: block;
-      z-index: 10;
-      width: 100%;
-      padding-top: 115px;
-      padding-bottom: 4rem;
-    }
-
-    /* --- FIXED NEBULA BACKGROUND STACK --- */
-    #nebula-container {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      pointer-events: none;
-      overflow: hidden;
-    }
-
-    #nebula-container > * {
-      position: absolute !important;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-    }
-
-    /* --- FLOATING NAVBAR CONTAINER --- */
-    #pf-header {
-      position: relative;       /* ✅ allow navbar to animate itself */
-      width: 100%;
-      z-index: 9999;
-      display: flex;
-      justify-content: center;
-      pointer-events: none;
-    }
-    
-    #pf-navbar {
-      pointer-events: all;
-    }
-
+    html,body{margin:0;padding:0;width:100%;height:100%;overflow-x:hidden;
+      overflow-y:auto;scroll-behavior:smooth;background:transparent}
+    body{position:relative;min-height:100vh;z-index:0}
+    main{position:relative;display:block;z-index:10;width:100%;
+      padding-top:115px;padding-bottom:4rem}
+    #nebula-container{position:fixed;top:0;left:0;width:100%;height:100%;
+      z-index:0;pointer-events:none;overflow:hidden}
+    #nebula-container>*{position:absolute!important;inset:0;width:100%;
+      height:100%;pointer-events:none}
+    #pf-header{position:relative;width:100%;z-index:9999;display:flex;
+      justify-content:center;pointer-events:none}
+    #pf-navbar{pointer-events:all}
   </style>
 </head>
 
 <body>
   <!-- ============================================================
-       [0] FIXED BACKGROUND WRAPPER
+       [0] FIXED BACKGROUND LAYERS — NEBULA ENGINE
        ============================================================ -->
   <div id="nebula-container">
     <div id="nebula-bg"></div>
@@ -116,7 +63,7 @@
   </div>
 
   <!-- ============================================================
-       [1] FIXED NAV HEADER ABOVE EVERYTHING
+       [1] NAV HEADER (Updated Order — vFinal)
        ============================================================ -->
   <header id="pf-header">
     <nav id="pf-navbar" class="nav-dock">
@@ -124,20 +71,41 @@
         <span class="brand-name">THOMAS E. BRYANT III</span>
         <small class="brand-title">Security Automation Engineer</small>
       </div>
+
       <ul class="nav-links">
-        <li><a href="#home" class="active"><svg class="icon"><use href="#icon-home"/></svg><span>Home</span></a></li>
-        <li><a href="#about"><svg class="icon"><use href="#icon-user"/></svg><span>About</span></a></li>
-        <li><a href="#skills"><svg class="icon"><use href="#icon-cpu"/></svg><span>Skills</span></a></li>
-        <li><a href="#projects"><svg class="icon"><use href="#icon-box"/></svg><span>Projects</span></a></li>
-        <li><a href="#certs"><svg class="icon"><use href="#icon-award"/></svg><span>Certs</span></a></li>
-        <li><a href="#contact"><svg class="icon"><use href="#icon-mail"/></svg><span>Contact</span></a></li>
+        <!-- Active anchor links -->
+        <li><a href="#home" class="active">
+          <svg class="icon"><use href="#icon-home"/></svg><span>Home</span>
+        </a></li>
+
+        <li><a href="#about">
+          <svg class="icon"><use href="#icon-user"/></svg><span>About</span>
+        </a></li>
+
+        <li><a href="#skills">
+          <svg class="icon"><use href="#icon-cpu"/></svg><span>Skills</span>
+        </a></li>
+
+        <li><a href="#experience-section">
+          <svg class="icon"><use href="#icon-award"/></svg><span>Experience</span>
+        </a></li>
+
+        <li><a href="#projects-section-wrapper">
+          <svg class="icon"><use href="#icon-box"/></svg><span>Projects</span>
+        </a></li>
+
+        <li><a href="#contact">
+          <svg class="icon"><use href="#icon-mail"/></svg><span>Contact</span>
+        </a></li>
       </ul>
+
       <div class="dock-glow" aria-hidden="true"></div>
     </nav>
   </header>
 
+
   <!-- ============================================================
-       [2] THEME TOGGLE BUTTON
+       [2] THEME TOGGLE
        ============================================================ -->
   <button id="themeButton" aria-label="Toggle theme">
     <svg id="iconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
@@ -159,38 +127,15 @@
   </button>
 
   <!-- ============================================================
-       [3] SVG SPRITE — ICONS
+       [3] ICON SPRITE
        ============================================================ -->
-  <svg style="display:none;">
-    <symbol id="icon-home" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-      <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V12H9v8a2 2 0 0 1-2 2H3z"/>
-    </symbol>
-
-    <symbol id="icon-user" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-      <path d="M20 21v-2a4 4 0 0 0-3-3.87M4 21v-2a4 4 0 0 1 3-3.87M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/>
-    </symbol>
-
-    <symbol id="icon-cpu" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-      <rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect>
-      <rect x="9" y="9" width="6" height="6"></rect>
-      <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"/>
-    </symbol>
-
-    <symbol id="icon-box" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-      <path d="M21 16V8a2 2 0 0 0-1-1.73L13 2.27a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
-      <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
-      <line x1="12" y1="22.08" x2="12" y2="12"/>
-    </symbol>
-
-    <symbol id="icon-award" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-      <circle cx="12" cy="8" r="6"></circle>
-      <path d="M8.21 13.89L7 23l5-3 5 3-1.21-9.11"/>
-    </symbol>
-
-    <symbol id="icon-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-      <path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/>
-      <polyline points="22,6 12,13 2,6"/>
-    </symbol>
+  <svg style="display:none">
+    <symbol id="icon-home" viewBox="0 0 24 24" stroke="currentColor"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V12H9v8a2 2 0 0 1-2 2H3z"/></symbol>
+    <symbol id="icon-user" viewBox="0 0 24 24" stroke="currentColor"><path d="M20 21v-2a4 4 0 0 0-3-3.87M4 21v-2a4 4 0 0 1 3-3.87M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></symbol>
+    <symbol id="icon-cpu" viewBox="0 0 24 24" stroke="currentColor"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"/></symbol>
+    <symbol id="icon-box" viewBox="0 0 24 24" stroke="currentColor"><path d="M21 16V8a2 2 0 0 0-1-1.73L13 2.27a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></symbol>
+    <symbol id="icon-award" viewBox="0 0 24 24" stroke="currentColor"><circle cx="12" cy="8" r="6"/><path d="M8.21 13.89L7 23l5-3 5 3-1.21-9.11"/></symbol>
+    <symbol id="icon-mail" viewBox="0 0 24 24" stroke="currentColor"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><polyline points="22,6 12,13 2,6"/></symbol>
   </svg>
 
   <!-- ============================================================
@@ -198,10 +143,13 @@
        ============================================================ -->
   <main id="main-content">
 
-
-    <!-- ---------- HERO ---------- -->
+    <!-- ============================================================
+         HERO / ABOUT FLIP PANEL
+         ============================================================ -->
     <section id="hero" class="resume-hero flip-container" aria-label="Introduction">
       <div class="flipper">
+
+        <!-- ---------- FRONT SIDE ---------- -->
         <div class="front">
           <div class="hero-bg-layer" aria-hidden="true"></div>
           <div class="hero-inner">
@@ -209,43 +157,37 @@
               <div class="hero-eyebrow-label"><span>Automation • Security • Creativity</span></div>
               <p class="hero-intro">Hi, I’m <strong>Thomas Bryant</strong> — blending automation, security, and creativity.</p>
               <h1 class="hero-title"><span>Security</span> Automation Engineer</h1>
-
               <p class="hero-sub">
                 Imagining the future of cybersecurity — where <strong>automation</strong> meets <strong>defense</strong>.<br>
                 Designing and engineering intelligent systems that <strong>adapt</strong> and <strong>respond</strong> to protect enterprise infrastructure at scale.
               </p>
-
               <p class="hero-core-text">
-                With an emphasis in <strong>C#</strong>, <strong>Python</strong>, and the <strong>language of APIs</strong>,
-                I’m actively seeking opportunities to help reshape the cybersecurity world through
+                With an emphasis in <strong>C#</strong>, <strong>Python</strong>, and the <strong>language of APIs</strong>, I’m actively seeking opportunities to reshape the cybersecurity world through 
                 <strong>defensive engineering</strong>, <strong>orchestration</strong>, and <strong>UI/UX design</strong>.
               </p>
-
               <div class="hero-pills">
                 <button class="hero-pill red"><span>Security Automation</span></button>
                 <button class="hero-pill blue"><span>API Architecture</span></button>
                 <button class="hero-pill purple"><span>Defensive Engineering</span></button>
               </div>
-
               <br><br>
               <a class="cta-primary" href="assets/Thomas_Bryant_Resume.pdf" download>Download Résumé</a>
             </div>
 
             <figure class="hero-portrait">
-              <img src="images/Thomas Bryant.png" alt="Animated character portrait of Thomas Bryant">
+              <img src="images/Thomas Bryant.png" alt="Animated portrait of Thomas Bryant">
             </figure>
           </div>
           <div class="flip-hint">Click to Flip</div>
         </div>
 
-        <!-- ---------- BACK (About Side) ---------- -->
+        <!-- ---------- BACK SIDE (ABOUT) ---------- -->
         <div class="back">
           <div class="hero-back">
             <div class="about-inner">
               <a class="about-portrait" href="assets/Thomas_Bryant_Resume.pdf" download aria-label="Download Résumé">
-                <img src="images/Thomas Bryant Back.png" alt="Animated portrait of Thomas Bryant">
+                <img src="images/Thomas Bryant Back.png" alt="Animated back portrait of Thomas Bryant">
               </a>
-
               <div class="about-text">
                 <div class="hero-eyebrow-label"><span>Automation • Security • Creativity</span></div>
                 <h2>About Me</h2>
@@ -255,17 +197,13 @@
                   <li>Engineer clarity and efficiency using <strong>C#</strong>, <strong>Python</strong>, and modern SOAR frameworks.</li>
                   <li>Transform manual security processes into automated, auditable, repeatable workflows.</li>
                 </ul>
-                <p>
-                  Outside of professional work, I channel that same creativity into projects like
-                  <a href="#" class="pill red">My Artisan Apothecary</a> — candle &amp; spice crafting — 
-                  and <a href="#" class="pill blue">Dojo Deckbuilder</a>, a martial-arts-themed card game blending humor, design, and strategy.
+                <p>Outside of professional work I channel that same creativity into projects like 
+                  <a href="#" class="pill red">My Artisan Apothecary</a> and 
+                  <a href="#" class="pill blue">Dojo Deckbuilder</a>.
                 </p>
                 <div class="about-subcard">
                   <h3>Driven to Collaborate, Build, and Break (Responsibly)</h3>
-                  <p>
-                    I’m actively seeking opportunities that push my boundaries in <strong>Purple Teaming</strong>,
-                    <strong>Adversary Emulation</strong>, and <strong>Defensive Automation</strong> — where creativity and engineering meet to make security smarter.
-                  </p>
+                  <p>I’m actively seeking opportunities that push my boundaries in <strong>Purple Teaming</strong>, <strong>Adversary Emulation</strong>, and <strong>Defensive Automation</strong>.</p>
                 </div>
               </div>
             </div>
@@ -274,667 +212,259 @@
         </div>
       </div>
     </section>
+    <!-- ============================================================
+         SKILLS & PROFICIENCIES — Dojo Rank Dashboard v7.3
+         ============================================================ -->
+    <section id="skills" class="paper-card layered aos skills-section">
 
+      <!-- ---------- Section Heading ---------- -->
+      <h2 class="section-title">
+        <i class="fa fa-dice-d20 rpg-icon"></i>
+        Skills &amp; Proficiencies
+        <span class="section-underline"></span>
+      </h2>
 
+      <!-- ========================================================
+           [1] CORE DISCIPLINES — DOJO PATCHES
+           ======================================================== -->
+      <div class="skills-block">
+        <h3 class="block-title"><i class="fa fa-terminal"></i> Core Disciplines 🥋</h3>
+        <div class="core-grid">
+          <div class="patch" data-rank="black" data-shape="hex" data-skill="security-engineering"><span class="patch-label">Security Engineering</span></div>
+          <div class="patch" data-rank="red" data-shape="shield" data-skill="soar-orch"><span class="patch-label">SOAR &amp; Orchestration</span></div>
+          <div class="patch" data-rank="blue" data-shape="diamond" data-skill="automation-dev"><span class="patch-label">Automation Development</span></div>
+          <div class="patch" data-rank="green" data-shape="hex" data-skill="api-integration"><span class="patch-label">API &amp; Integration</span></div>
+          <div class="patch" data-rank="gold" data-shape="shield" data-skill="defensive-strategy"><span class="patch-label">Defensive Strategy</span></div>
 
-<!-- ============================================================
-     [SKILLS & PROFICIENCIES] — Dojo Rank Dashboard (v7.3)
-     ============================================================ -->
-<section id="skills" class="paper-card layered aos skills-section">
-
-  <!-- ---------- Section Heading ---------- -->
-  <h2 class="section-title">
-    <i class="fa fa-dice-d20 rpg-icon"></i>
-    Skills &amp; Proficiencies
-    <span class="section-underline"></span>
-  </h2>
-
-  <!-- ========================================================
-       [1] CORE DISCIPLINES — DOJO PATCHES
-       ======================================================== -->
-  <div class="skills-block">
-    <h3 class="block-title"><i class="fa fa-terminal"></i> Core Disciplines 🥋</h3>
-    <div class="core-grid">
-      <div class="patch" data-rank="black" data-shape="hex" data-skill="security-engineering">
-        <span class="patch-label">Security Engineering</span>
-      </div>
-      <div class="patch" data-rank="red" data-shape="shield" data-skill="soar-orch">
-        <span class="patch-label">SOAR &amp; Orchestration</span>
-      </div>
-      <div class="patch" data-rank="blue" data-shape="diamond" data-skill="automation-dev">
-        <span class="patch-label">Automation Development</span>
-      </div>
-      <div class="patch" data-rank="green" data-shape="hex" data-skill="api-integration">
-        <span class="patch-label">API &amp; Integration</span>
-      </div>
-      <div class="patch" data-rank="gold" data-shape="shield" data-skill="defensive-strategy">
-        <span class="patch-label">Defensive Strategy</span>
-      </div>
-
-      <svg class="core-lines" viewBox="0 0 1100 180" preserveAspectRatio="none">
-        <polyline points="80,90 300,45 520,90 740,60 960,90"
-          stroke="rgba(186,155,255,.28)"
-          stroke-width="2"
-          fill="none"
-          stroke-linecap="round"
-          stroke-linejoin="round"/>
-      </svg>
-    </div>
-  </div>
-
-  <!-- ========================================================
-       [2] PASSIVE TRAITS — SVG ICONS
-       ======================================================== -->
-  <div class="skills-block">
-    <h3 class="block-title"><i class="fa fa-bolt"></i> Passive Traits ⚡</h3>
-    <div class="trait-grid">
-      <div class="trait" data-skill="focused-calm">
-        <svg viewBox="0 0 64 64" class="trait-icon">
-          <circle cx="32" cy="32" r="20" class="ti-base"></circle>
-          <circle cx="32" cy="32" r="10" class="ti-ring"></circle>
-          <path d="M20 44 Q32 30 44 44" class="ti-line"></path>
-        </svg>
-        <span>Focused Calm</span>
-      </div>
-
-      <div class="trait" data-skill="mentorship">
-        <svg viewBox="0 0 64 64" class="trait-icon">
-          <circle cx="24" cy="26" r="7" class="ti-base"></circle>
-          <circle cx="42" cy="22" r="5" class="ti-ring"></circle>
-          <path d="M14 50 Q24 36 34 50" class="ti-line"></path>
-          <path d="M34 50 Q42 38 50 50" class="ti-line"></path>
-        </svg>
-        <span>Mentorship</span>
-      </div>
-
-      <div class="trait" data-skill="creative-problem">
-        <svg viewBox="0 0 64 64" class="trait-icon">
-          <rect x="22" y="14" width="20" height="22" rx="6" class="ti-base"></rect>
-          <circle cx="32" cy="42" r="4" class="ti-ring"></circle>
-          <path d="M32 48 L32 54" class="ti-line"></path>
-        </svg>
-        <span>Creative Problem-Solving</span>
-      </div>
-
-      <div class="trait" data-skill="adaptability">
-        <svg viewBox="0 0 64 64" class="trait-icon">
-          <path d="M14 32 L32 14 L50 32 L32 50 Z" class="ti-base"></path>
-          <path d="M24 32 L32 24 L40 32 L32 40 Z" class="ti-ring"></path>
-        </svg>
-        <span>Adaptability</span>
-      </div>
-
-      <div class="trait" data-skill="team-sync">
-        <svg viewBox="0 0 64 64" class="trait-icon">
-          <circle cx="20" cy="28" r="6" class="ti-base"></circle>
-          <circle cx="44" cy="28" r="6" class="ti-base"></circle>
-          <path d="M14 44 Q32 54 50 44" class="ti-line"></path>
-          <path d="M20 28 C20 20 44 20 44 28" class="ti-line"></path>
-        </svg>
-        <span>Team Synchronization</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- ========================================================
-       [3] COMBAT STATS GRID — WITH ROTOR
-       ======================================================== -->
-  <div class="skills-block">
-    <h3 class="block-title"><i class="fa fa-chart-line"></i> Combat Stats Grid 📊</h3>
-    <div class="stats-grid">
-      <div class="stats-rotor">
-        <!-- dots live here so rotor can rotate -->
-        <div class="stat" data-label="Stat A" data-value="9"></div>
-        <div class="stat" data-label="Stat B" data-value="8"></div>
-        <div class="stat" data-label="Stat C" data-value="7"></div>
-        <div class="stat" data-label="Stat D" data-value="10"></div>
-        <div class="stat" data-label="Stat E" data-value="9"></div>
-        <!-- canvas injected by JS inside this rotor -->
-      </div>
-      <!-- tooltip + desc bubble injected by JS into .stats-grid -->
-    </div>
-    <p class="rpg-text subtle-center">Click a discipline or trait to map it onto the grid.</p>
-  </div>
-
-  <!-- ========================================================
-       [4] TECHNICAL ARSENAL — UNCHANGED
-       ======================================================== -->
-  <div class="tag-repo">
-    <div class="tag-header">
-      <h3><i class="fa fa-tags"></i> Technical Arsenal</h3>
-
-      <div class="tag-filters">
-        <button class="tag-filter active" data-filter="all">All</button>
-        <button class="tag-filter" data-filter="languages">Languages</button>
-        <button class="tag-filter" data-filter="frameworks">Frameworks</button>
-        <button class="tag-filter" data-filter="security">Security</button>
-        <button class="tag-filter" data-filter="systems">Systems</button>
-      </div>
-    </div>
-
-    <div class="tag-scroll">
-      <span class="tag red" data-category="languages">C#</span>
-      <span class="tag purple" data-category="languages">Python</span>
-      <span class="tag blue" data-category="languages">JavaScript</span>
-      <span class="tag cyan" data-category="languages">HTML5</span>
-      <span class="tag cyan" data-category="languages">CSS3</span>
-      <span class="tag blue" data-category="languages">PowerShell</span>
-
-      <span class="tag purple" data-category="frameworks">.NET</span>
-      <span class="tag purple" data-category="frameworks">MITRE ATT&amp;CK!</span>
-
-      <span class="tag red" data-category="security">Tines</span>
-      <span class="tag purple" data-category="security">Rapid7</span>
-      <span class="tag blue" data-category="security">CrowdStrike</span>
-      <span class="tag cyan" data-category="security">PagerDuty</span>
-      <span class="tag purple" data-category="security">Okta</span>
-      <span class="tag red" data-category="security">Active Directory</span>
-      <span class="tag purple" data-category="security">ZScaler</span>
-      <span class="tag blue" data-category="security">AirLock/ThreatLocker</span>
-      <span class="tag cyan" data-category="security">Carbon Black</span>
-
-      <span class="tag cyan" data-category="systems">Azure</span>
-      <span class="tag red" data-category="systems">Linux ( Arch )</span>
-      <span class="tag purple" data-category="systems">Raspberry Pi</span>
-      <span class="tag blue" data-category="systems">GitHub</span>
-      <span class="tag cyan" data-category="systems">Docker</span>
-      <span class="tag purple" data-category="systems">VirtualBox</span>
-      <span class="tag blue" data-category="systems">ProtonVPN</span>
-      <span class="tag blue" data-category="systems">Discord</span>
-    </div>
-  </div>
-</section>
-
-
-
-<!-- ============================================================
-     [EXPERIENCE, EDUCATION & ACHIEVEMENTS] — Card Grid v2
-     ------------------------------------------------------------
-     • Type filters (no empty “Experience” category)
-     • Year slider (0 = All Years)
-     • Modal with badge well
-     • Data loaded from /assets/data/experience.html
-     ============================================================ -->
-<section id="experience-section" class="experience-shell aos" aria-labelledby="experienceHeading">
-  <div class="exp-constellation"></div>
-
-  <h2 id="experienceHeading" class="section-title exp-title">
-    <span class="exp-title-label">Experience, Education &amp; Achievements</span>
-    <span class="exp-title-underline"></span>
-  </h2>
-  <p class="edu-sub">
-    Continuous learning through study, certification, and practice.
-  </p>
-
-<!-- ---------- FILTER BAR (Side-by-Side Final) ---------- -->
-<div class="exp-filters-wrapper side-by-side">
-  <div class="filter-block">
-    <div class="filter-group-label">Filter by Type</div>
-    <div class="exp-filters" role="toolbar" aria-label="Filter by Type">
-      <button class="exp-filter-btn active" data-filter="all" aria-pressed="true">All</button>
-      <button class="exp-filter-btn" data-filter="education">Education</button>
-      <button class="exp-filter-btn" data-filter="certification">Certifications</button>
-      <button class="exp-filter-btn" data-filter="training">Training</button>
-      <button class="exp-filter-btn" data-filter="conference">Conferences</button>
-      <button class="exp-filter-btn" data-filter="webinar">Webinars</button>
-      <button class="exp-filter-btn" data-filter="roadmap">Roadmap</button>
-    </div>
-  </div>
-
-  <div class="filter-divider" role="separator" aria-hidden="true"></div>
-
-  <div class="filter-block year">
-    <div class="filter-group-label">Filter by Year</div>
-    <div class="exp-year-slider-group">
-      <label for="expYearRange" class="year-label">Year</label>
-      <div class="year-slider-wrap">
-        <input
-          type="range"
-          id="expYearRange"
-          min="0"
-          max="9"
-          step="1"
-          value="0"
-          list="expYearTicks"
-          aria-label="Filter by year (0 = All Years)">
-        <span id="expYearValue" class="year-value">All Years</span>
-      </div>
-      <datalist id="expYearTicks">
-        <option value="0" label="All"></option>
-        <option value="1" label="2027"></option>
-        <option value="2" label="2026"></option>
-        <option value="3" label="2025"></option>
-        <option value="4" label="2024"></option>
-        <option value="5" label="2023"></option>
-        <option value="6" label="2022"></option>
-        <option value="7" label="2021"></option>
-        <option value="8" label="2020"></option>
-        <option value="9" label="2014"></option>
-      </datalist>
-    </div>
-  </div>
-</div>
-
-
-
-  <!-- ---------- CARD GRID (populated from /assets/data/experience.html) ---------- -->
-  <div id="experienceBoard" class="edu-board" aria-live="polite">
-    <!-- JS will inject cards here -->
-  </div>
-
-  <p class="edu-tip">
-    Tip: Click any card to view details. Use Type + Year together to narrow the board.
-  </p>
-
-  <!-- ---------- MODAL ---------- -->
-  <div id="expModal" class="exp-modal" aria-hidden="true" role="dialog" aria-labelledby="expModalTitle">
-    <div class="exp-modal-backdrop" data-exp-close></div>
-    <div class="exp-modal-dialog">
-      <header class="exp-modal-header">
-        <h3 id="expModalTitle" class="exp-modal-title">Item title</h3>
-        <button id="expModalClose" class="exp-modal-close" type="button" aria-label="Close">
-          &times;
-        </button>
-      </header>
-      <div class="exp-modal-body">
-        <div class="exp-modal-main">
-          <p id="expModalSubtitle" class="exp-modal-sub"></p>
-          <p id="expModalDetail" class="exp-modal-detail"></p>
-          <p id="expModalMeta" class="exp-modal-meta"></p>
-        </div>
-        <div class="exp-modal-badge">
-          <img id="expModalBadge" src="/assets/images/certs/badge-placeholder.png" alt="Certification badge">
-          <p class="exp-badge-hint">Drop real badge here later.</p>
+          <svg class="core-lines" viewBox="0 0 1100 180" preserveAspectRatio="none">
+            <polyline points="80,90 300,45 520,90 740,60 960,90"
+              stroke="rgba(186,155,255,.28)"
+              stroke-width="2"
+              fill="none"
+              stroke-linecap="round"
+              stroke-linejoin="round"/>
+          </svg>
         </div>
       </div>
-    </div>
-  </div>
-</section>
 
-
-
-
-<!-- ============================================================
-     [PROJECTS v3.9] — Paper-Fu Projects & Creations Showcase
-     ------------------------------------------------------------
-     • Color-coded tabs (Web, C#, Discord, SOAR, Scripts, Other)
-     • Rich project descriptions + polished consistency
-     • Unified Paper-Fu tone with crystal clarity
-     ============================================================ -->
-<section id="projects" class="projects-section paper-card layered aos">
-  <h2><i class="fa fa-cubes"></i> Projects &amp; Creations</h2>
-
-  <!-- ---------- CATEGORY TABS ---------- -->
-  <nav class="projects-tabs" role="tablist">
-    <button class="tab-button active purple" data-tab="web" aria-selected="true">Web Design &amp; UX</button>
-    <button class="tab-button red" data-tab="csharp" aria-selected="false">C# Applications</button>
-    <button class="tab-button blue" data-tab="discord" aria-selected="false">Discord Admin</button>
-    <button class="tab-button green" data-tab="soar" aria-selected="false">SOAR Automation</button>
-    <button class="tab-button gray" data-tab="scripts" aria-selected="false">Scripts</button>
-    <button class="tab-button amber" data-tab="other" aria-selected="false">Other Endeavors</button>
-  </nav>
-
-  <!-- ---------- PANELS WRAPPER ---------- -->
-  <div class="tabs-wrap">
-
-    <!-- ===== WEB DESIGN & UX ===== -->
-    <section class="tab-panel active" id="tab-web">
-      <!-- My Artisan Apothecary -->
-      <article class="accordion-card">
-        <header class="card-summary">
-          <img src="images/projects/artisan-thumb.png" alt="My Artisan Apothecary" class="card-thumb">
-          <div class="card-info">
-            <h3 class="card-title">My Artisan Apothecary</h3>
-            <p class="card-blurb">
-              A <strong>multi-brand digital ecosystem</strong> bringing together <em>Flamewood Candle Co.</em> and<em>Stealth Spice Co.</em> under one cohesive identity.
-              Each brand shares a unified Paper-Fu aesthetic — layered depth, nebula gradients, and hand-crafted presentation.
-            </p>
-            <div class="project-tags">
-              <span class="tag purple">HTML</span><span class="tag blue">CSS</span><span class="tag cyan">JS</span>
-            </div>
+      <!-- ========================================================
+           [2] PASSIVE TRAITS — SVG ICONS
+           ======================================================== -->
+      <div class="skills-block">
+        <h3 class="block-title"><i class="fa fa-bolt"></i> Passive Traits ⚡</h3>
+        <div class="trait-grid">
+          <div class="trait" data-skill="focused-calm">
+            <svg viewBox="0 0 64 64" class="trait-icon">
+              <circle cx="32" cy="32" r="20" class="ti-base"></circle>
+              <circle cx="32" cy="32" r="10" class="ti-ring"></circle>
+              <path d="M20 44 Q32 30 44 44" class="ti-line"></path>
+            </svg>
+            <span>Focused Calm</span>
           </div>
-          <button class="card-toggle" aria-expanded="false"></button>
-        </header>
-        <div class="card-details">
-          <ul class="feature-list">
-            <li>Unified design system with tokenized variables and brand color profiles.</li>
-            <li>Individual sub-sites seamlessly integrated under a shared portal.</li>
-            <li>Optimized for SEO, page speed, and lightweight asset delivery.</li>
-          </ul>
-          <div class="links">
-            <a href="https://myartisanapothecary.com" target="_blank" class="btn-ghost">Visit Site</a>
+
+          <div class="trait" data-skill="mentorship">
+            <svg viewBox="0 0 64 64" class="trait-icon">
+              <circle cx="24" cy="26" r="7" class="ti-base"></circle>
+              <circle cx="42" cy="22" r="5" class="ti-ring"></circle>
+              <path d="M14 50 Q24 36 34 50" class="ti-line"></path>
+              <path d="M34 50 Q42 38 50 50" class="ti-line"></path>
+            </svg>
+            <span>Mentorship</span>
+          </div>
+
+          <div class="trait" data-skill="creative-problem">
+            <svg viewBox="0 0 64 64" class="trait-icon">
+              <rect x="22" y="14" width="20" height="22" rx="6" class="ti-base"></rect>
+              <circle cx="32" cy="42" r="4" class="ti-ring"></circle>
+              <path d="M32 48 L32 54" class="ti-line"></path>
+            </svg>
+            <span>Creative Problem-Solving</span>
+          </div>
+
+          <div class="trait" data-skill="adaptability">
+            <svg viewBox="0 0 64 64" class="trait-icon">
+              <path d="M14 32 L32 14 L50 32 L32 50 Z" class="ti-base"></path>
+              <path d="M24 32 L32 24 L40 32 L32 40 Z" class="ti-ring"></path>
+            </svg>
+            <span>Adaptability</span>
+          </div>
+
+          <div class="trait" data-skill="team-sync">
+            <svg viewBox="0 0 64 64" class="trait-icon">
+              <circle cx="20" cy="28" r="6" class="ti-base"></circle>
+              <circle cx="44" cy="28" r="6" class="ti-base"></circle>
+              <path d="M14 44 Q32 54 50 44" class="ti-line"></path>
+              <path d="M20 28 C20 20 44 20 44 28" class="ti-line"></path>
+            </svg>
+            <span>Team Synchronization</span>
           </div>
         </div>
-      </article>
+      </div>
 
-      <!-- Task Karate -->
-      <article class="accordion-card">
-        <header class="card-summary">
-          <img src="images/projects/taskkarate-thumb.png" alt="Task Karate" class="card-thumb">
-          <div class="card-info">
-            <h3 class="card-title">Task Karate</h3>
-            <p class="card-blurb">
-              A <strong>dojo website redesign</strong> that fuses discipline and playfulness through the Paper-Fu art style.
-              The site features <em>rank progression systems, class schedules, and digital belt tracking</em> for students.
-            </p>
-            <div class="project-tags">
-              <span class="tag purple">UX</span><span class="tag cyan">Responsive</span><span class="tag blue">Design</span>
-            </div>
+      <!-- ========================================================
+           [3] COMBAT STATS GRID
+           ======================================================== -->
+      <div class="skills-block">
+        <h3 class="block-title"><i class="fa fa-chart-line"></i> Combat Stats Grid 📊</h3>
+        <div class="stats-grid">
+          <div class="stats-rotor">
+            <div class="stat" data-label="Stat A" data-value="9"></div>
+            <div class="stat" data-label="Stat B" data-value="8"></div>
+            <div class="stat" data-label="Stat C" data-value="7"></div>
+            <div class="stat" data-label="Stat D" data-value="10"></div>
+            <div class="stat" data-label="Stat E" data-value="9"></div>
           </div>
-          <button class="card-toggle" aria-expanded="false"></button>
-        </header>
-        <div class="card-details">
-          <ul class="feature-list">
-            <li>Printable belt charts and training PDFs styled to match the dojo brand.</li>
-            <li>Mobile-first architecture with dual-column layout for class schedules.</li>
-            <li>Used live in-studio via kiosk and classroom display.</li>
-          </ul>
         </div>
-      </article>
+        <p class="rpg-text subtle-center">Click a discipline or trait to map it onto the grid.</p>
+      </div>
 
-      <!-- Interactive Resume -->
-      <article class="accordion-card">
-        <header class="card-summary">
-          <img src="images/projects/resume-thumb.png" alt="Interactive Resume" class="card-thumb">
-          <div class="card-info">
-            <h3 class="card-title">Interactive Résumé (This Site)</h3>
-            <p class="card-blurb">
-              A <strong>living, interactive résumé</strong> designed to showcase personality and professional skill through glass-layered visuals, 
-              animated panels, and a <em>terminal-style contact interface</em>.
-            </p>
-            <div class="project-tags">
-              <span class="tag purple">Web</span><span class="tag blue">Design</span><span class="tag cyan">Accessibility</span>
-            </div>
+      <!-- ========================================================
+           [4] TECHNICAL ARSENAL
+           ======================================================== -->
+      <div class="tag-repo">
+        <div class="tag-header">
+          <h3><i class="fa fa-tags"></i> Technical Arsenal</h3>
+          <div class="tag-filters">
+            <button class="tag-filter active" data-filter="all">All</button>
+            <button class="tag-filter" data-filter="languages">Languages</button>
+            <button class="tag-filter" data-filter="frameworks">Frameworks</button>
+            <button class="tag-filter" data-filter="security">Security</button>
+            <button class="tag-filter" data-filter="systems">Systems</button>
           </div>
-          <button class="card-toggle" aria-expanded="false"></button>
-        </header>
-        <div class="card-details">
-          <ul class="feature-list">
-            <li>Dual-panel hero flip system (About + Hero) using pure CSS and JS.</li>
-            <li>“Impress Mode” toggle for recruiter or portfolio views.</li>
-            <li>Paper-Fu glass styling with full dark/light theme parity.</li>
-          </ul>
         </div>
-      </article>
+
+        <div class="tag-scroll">
+          <span class="tag red" data-category="languages">C#</span>
+          <span class="tag purple" data-category="languages">Python</span>
+          <span class="tag blue" data-category="languages">JavaScript</span>
+          <span class="tag cyan" data-category="languages">HTML5</span>
+          <span class="tag cyan" data-category="languages">CSS3</span>
+          <span class="tag blue" data-category="languages">PowerShell</span>
+
+          <span class="tag purple" data-category="frameworks">.NET</span>
+          <span class="tag purple" data-category="frameworks">MITRE ATT&amp;CK!</span>
+
+          <span class="tag red" data-category="security">Tines</span>
+          <span class="tag purple" data-category="security">Rapid7</span>
+          <span class="tag blue" data-category="security">CrowdStrike</span>
+          <span class="tag cyan" data-category="security">PagerDuty</span>
+          <span class="tag purple" data-category="security">Okta</span>
+          <span class="tag red" data-category="security">Active Directory</span>
+          <span class="tag purple" data-category="security">ZScaler</span>
+          <span class="tag blue" data-category="security">AirLock/ThreatLocker</span>
+          <span class="tag cyan" data-category="security">Carbon Black</span>
+
+          <span class="tag cyan" data-category="systems">Azure</span>
+          <span class="tag red" data-category="systems">Linux ( Arch )</span>
+          <span class="tag purple" data-category="systems">Raspberry Pi</span>
+          <span class="tag blue" data-category="systems">GitHub</span>
+          <span class="tag cyan" data-category="systems">Docker</span>
+          <span class="tag purple" data-category="systems">VirtualBox</span>
+          <span class="tag blue" data-category="systems">ProtonVPN</span>
+          <span class="tag blue" data-category="systems">Discord</span>
+        </div>
+      </div>
     </section>
 
-    <!-- ===== C# APPLICATIONS ===== -->
-    <section class="tab-panel" id="tab-csharp" hidden>
-      <!-- Kwik Identity -->
-      <article class="accordion-card">
-        <header class="card-summary">
-          <img src="images/projects/kwikidentity-thumb.png" alt="Kwik Identity" class="card-thumb">
-          <div class="card-info">
-            <h3 class="card-title">Kwik Identity</h3>
-            <p class="card-blurb">
-              A secure, modular automation suite combining the functionality of <em>KT_RESET</em> and <em>KT_NINJA</em>.
-              It provides streamlined access to tools like <strong>Kwik Search, Kwik Time, and Kwik Pass</strong> for internal IT operations.
-            </p>
-            <div class="project-tags">
-              <span class="tag red">C#</span><span class="tag blue">.NET</span><span class="tag purple">WinForms</span>
-            </div>
-          </div>
-          <button class="card-toggle" aria-expanded="false"></button>
-        </header>
-        <div class="card-details">
-          <ul class="feature-list">
-            <li>Encrypted configuration and integrated RBAC module enforcement.</li>
-            <li>Resetti utility enables MFA + network password resets securely.</li>
-            <li>Includes internal modules for search, scheduling, and credential generation.</li>
-          </ul>
-        </div>
-      </article>
+    <!-- ============================================================
+         EXPERIENCE, EDUCATION & ACHIEVEMENTS
+         ============================================================ -->
+    <section id="experience-section" class="experience-shell aos" aria-labelledby="experienceHeading">
+      <div class="exp-constellation"></div>
 
-      <!-- SPAMr -->
-      <article class="accordion-card">
-        <header class="card-summary">
-          <img src="images/projects/spamr-thumb.png" alt="SPAMr" class="card-thumb">
-          <div class="card-info">
-            <h3 class="card-title">SPAMr</h3>
-            <p class="card-blurb">
-              <strong>Security Penetration and Monitoring Reporter</strong> — an internal red-team tool designed to 
-              ethically test <strong>MFA push fatigue</strong> within a corporate environment.
-            </p>
-            <div class="project-tags">
-              <span class="tag red">Security</span><span class="tag blue">Audit</span><span class="tag purple">Pen-Test</span>
+      <h2 id="experienceHeading" class="section-title exp-title">
+        <span class="exp-title-label">Experience, Education &amp; Achievements</span>
+        <span class="exp-title-underline"></span>
+      </h2>
+
+      <p class="edu-sub">Continuous learning through study, certification, and practice.</p>
+
+      <!-- ---------- FILTER BAR ---------- -->
+      <div class="exp-filters-wrapper side-by-side">
+        <div class="filter-block">
+          <div class="filter-group-label">Filter by Type</div>
+          <div class="exp-filters" role="toolbar" aria-label="Filter by Type">
+            <button class="exp-filter-btn active" data-filter="all" aria-pressed="true">All</button>
+            <button class="exp-filter-btn" data-filter="education">Education</button>
+            <button class="exp-filter-btn" data-filter="certification">Certifications</button>
+            <button class="exp-filter-btn" data-filter="training">Training</button>
+            <button class="exp-filter-btn" data-filter="conference">Conferences</button>
+            <button class="exp-filter-btn" data-filter="webinar">Webinars</button>
+            <button class="exp-filter-btn" data-filter="roadmap">Roadmap</button>
+          </div>
+        </div>
+
+        <div class="filter-divider" role="separator" aria-hidden="true"></div>
+
+        <div class="filter-block year">
+          <div class="filter-group-label">Filter by Year</div>
+          <div class="exp-year-slider-group">
+            <label for="expYearRange" class="year-label">Year</label>
+            <div class="year-slider-wrap">
+              <input type="range" id="expYearRange" min="0" max="9" step="1" value="0" list="expYearTicks" aria-label="Filter by year (0 = All Years)">
+              <span id="expYearValue" class="year-value">All Years</span>
+            </div>
+            <datalist id="expYearTicks">
+              <option value="0" label="All"></option>
+              <option value="1" label="2027"></option>
+              <option value="2" label="2026"></option>
+              <option value="3" label="2025"></option>
+              <option value="4" label="2024"></option>
+              <option value="5" label="2023"></option>
+              <option value="6" label="2022"></option>
+              <option value="7" label="2021"></option>
+              <option value="8" label="2020"></option>
+              <option value="9" label="2014"></option>
+            </datalist>
+          </div>
+        </div>
+      </div>
+
+      <!-- ---------- CARD GRID (dynamic) ---------- -->
+      <div id="experienceBoard" class="edu-board" aria-live="polite"></div>
+      <p class="edu-tip">Tip: Click any card to view details. Use Type + Year together to narrow the board.</p>
+
+      <!-- ---------- MODAL ---------- -->
+      <div id="expModal" class="exp-modal" aria-hidden="true" role="dialog" aria-labelledby="expModalTitle">
+        <div class="exp-modal-backdrop" data-exp-close></div>
+        <div class="exp-modal-dialog">
+          <header class="exp-modal-header">
+            <h3 id="expModalTitle" class="exp-modal-title">Item title</h3>
+            <button id="expModalClose" class="exp-modal-close" type="button" aria-label="Close">&times;</button>
+          </header>
+          <div class="exp-modal-body">
+            <div class="exp-modal-main">
+              <p id="expModalSubtitle" class="exp-modal-sub"></p>
+              <p id="expModalDetail" class="exp-modal-detail"></p>
+              <p id="expModalMeta" class="exp-modal-meta"></p>
+            </div>
+            <div class="exp-modal-badge">
+              <img id="expModalBadge" src="/assets/images/certs/badge-placeholder.png" alt="Certification badge">
+              <p class="exp-badge-hint">Drop real badge here later.</p>
             </div>
           </div>
-          <button class="card-toggle" aria-expanded="false"></button>
-        </header>
-        <div class="card-details">
-          <ul class="feature-list">
-            <li>Simulates legitimate Okta Push notifications to test employee vigilance.</li>
-            <li>Logs and reports events to the InfoSec team for review and awareness campaigns.</li>
-            <li>Helps identify social engineering weaknesses safely.</li>
-          </ul>
         </div>
-      </article>
+      </div>
+    </section>
+    <!-- ============================================================
+         PROJECTS PLACEHOLDER — Loaded via JS
+         ============================================================ -->
+    <section id="projects-section-wrapper" class="aos">
+      <div id="projectsBoard">
+        <!-- /assets/data/projects.html loads dynamically via projects-loader.js -->
+      </div>
     </section>
 
-    <!-- ===== DISCORD ADMIN ===== -->
-    <section class="tab-panel" id="tab-discord" hidden>
-      <!-- Ragol Relocation Bot -->
-      <article class="accordion-card">
-        <header class="card-summary">
-          <img src="images/projects/ragol-thumb.png" alt="Ragol Relocation Bot" class="card-thumb">
-          <div class="card-info">
-            <h3 class="card-title">Ragol Relocation Bot</h3>
-            <p class="card-blurb">
-              A custom <strong>Discord.js</strong> automation bot for server roles, XP systems, and event coordination built for the <em>PSO Blue Burst</em> community.
-            </p>
-            <div class="project-tags">
-              <span class="tag purple">Node.js</span><span class="tag cyan">Discord.js</span><span class="tag blue">Automation</span>
-            </div>
-          </div>
-          <button class="card-toggle" aria-expanded="false"></button>
-        </header>
-        <div class="card-details">
-          <ul class="feature-list">
-            <li>Manages user onboarding, event scheduling, and team assignments.</li>
-            <li>Integrates XP-based level systems and dynamic role allocation.</li>
-          </ul>
-        </div>
-      </article>
-
-      <!-- Insult Bot -->
-      <article class="accordion-card">
-        <header class="card-summary">
-          <img src="images/projects/insultbot-thumb.png" alt="Insult Bot" class="card-thumb">
-          <div class="card-info">
-            <h3 class="card-title">Insult Bot</h3>
-            <p class="card-blurb">
-              A light-hearted side project featuring over 200 original, PSO-themed “burns” for team events — 
-              fully randomized and safe-for-work humor automation.
-            </p>
-            <div class="project-tags">
-              <span class="tag blue">AI</span><span class="tag purple">Humor</span><span class="tag cyan">Discord.js</span>
-            </div>
-          </div>
-          <button class="card-toggle" aria-expanded="false"></button>
-        </header>
-        <div class="card-details">
-          <ul class="feature-list">
-            <li>Utilizes structured JSON arrays for fast randomized content delivery.</li>
-            <li>Modular and easily expandable insult sets for themed events.</li>
-          </ul>
-        </div>
-      </article>
-
-      <!-- Server Admin -->
-      <article class="accordion-card">
-        <header class="card-summary">
-          <img src="images/projects/serveradmin-thumb.png" alt="Server Admin (PSBros)" class="card-thumb">
-          <div class="card-info">
-            <h3 class="card-title">Server Admin (PSBros)</h3>
-            <p class="card-blurb">
-              A moderation and automation toolkit used to manage multiple PSO community servers, including moderation commands, event logs, and tiered access roles.
-            </p>
-            <div class="project-tags">
-              <span class="tag red">Admin</span><span class="tag purple">Moderation</span><span class="tag blue">Automation</span>
-            </div>
-          </div>
-          <button class="card-toggle" aria-expanded="false"></button>
-        </header>
-        <div class="card-details">
-          <ul class="feature-list">
-            <li>Centralized control panel for moderators and role distribution.</li>
-            <li>Built with redundancy and quick-deploy functions for rapid rollback.</li>
-          </ul>
-        </div>
-      </article>
-    </section>
-
-    <!-- ===== SOAR AUTOMATIONS ===== -->
-    <section class="tab-panel" id="tab-soar" hidden>
-      <!-- AirLock OTP Generator -->
-      <article class="accordion-card">
-        <header class="card-summary">
-          <img src="images/projects/airlock-thumb.png" alt="AirLock OTP Generator" class="card-thumb">
-          <div class="card-info">
-            <h3 class="card-title">AirLock OTP Generator</h3>
-            <p class="card-blurb">
-              Creates time-limited <strong>One-Time Pads</strong> allowing users to execute untrusted software after MFA verification.
-              Enforces membership validation and logs all activity via Tines.
-            </p>
-            <div class="project-tags">
-              <span class="tag blue">Tines</span><span class="tag cyan">SOAR</span><span class="tag purple">Security</span>
-            </div>
-          </div>
-          <button class="card-toggle" aria-expanded="false"></button>
-        </header>
-        <div class="card-details">
-          <ul class="feature-list">
-            <li>Integrates with Active Directory for dynamic group checks.</li>
-            <li>Enforces OTP expiration with midnight reset policy.</li>
-          </ul>
-        </div>
-      </article>
-
-      <!-- CS USB Temp Allow -->
-      <article class="accordion-card">
-        <header class="card-summary">
-          <img src="images/projects/csusb-thumb.png" alt="CS USB Temp Allow" class="card-thumb">
-          <div class="card-info">
-            <h3 class="card-title">CS USB Temp Allow</h3>
-            <p class="card-blurb">
-              Temporary access automation that adds approved users to a <strong>CrowdStrike USB Allow</strong> group for a single day, automatically removed at midnight by cleanup flow.
-            </p>
-            <div class="project-tags">
-              <span class="tag green">Tines</span><span class="tag blue">CrowdStrike</span><span class="tag purple">SOAR</span>
-            </div>
-          </div>
-          <button class="card-toggle" aria-expanded="false"></button>
-        </header>
-        <div class="card-details">
-          <ul class="feature-list">
-            <li>Uses Tines for scheduling, approval, and automation workflow.</li>
-            <li>Executes full group cleanup automatically at midnight.</li>
-          </ul>
-        </div>
-      </article>
-
-      <!-- Unified Security Alert Management -->
-      <article class="accordion-card">
-        <header class="card-summary">
-          <img src="images/projects/unified-thumb.png" alt="Unified Security Alert Management" class="card-thumb">
-          <div class="card-info">
-            <h3 class="card-title">Unified Security Alert Management</h3>
-            <p class="card-blurb">
-              A <strong>Tines-based automation pipeline</strong> aggregating alerts from <em>CrowdStrike, Rapid7, Thinkst Canary</em>, and more — transforming raw telemetry into actionable cases.
-            </p>
-            <div class="project-tags">
-              <span class="tag purple">Automation</span><span class="tag cyan">Integration</span><span class="tag blue">Tines</span>
-            </div>
-          </div>
-          <button class="card-toggle" aria-expanded="false"></button>
-        </header>
-        <div class="card-details">
-          <ul class="feature-list">
-            <li>Normalizes and triages cross-platform alerts using AI classification.</li>
-            <li>Auto-assigns severity, TTP mapping, and ownership to SecOps queues.</li>
-            <li>Drastically reduces manual case handling time.</li>
-          </ul>
-        </div>
-      </article>
-    </section>
-
-    <!-- ===== SCRIPTS ===== -->
-    <section class="tab-panel" id="tab-scripts" hidden>
-      <article class="accordion-card">
-        <header class="card-summary">
-          <img src="images/projects/scripts-thumb.png" alt="Automation Scripts" class="card-thumb">
-          <div class="card-info">
-            <h3 class="card-title">Security Automation Scripts</h3>
-            <p class="card-blurb">
-              A growing private library of <strong>Python</strong> and <strong>PowerShell</strong> scripts supporting internal security automation, data parsing, and rapid diagnostics.
-            </p>
-            <div class="project-tags">
-              <span class="tag red">Python</span><span class="tag cyan">PowerShell</span><span class="tag blue">API</span>
-            </div>
-          </div>
-          <button class="card-toggle" aria-expanded="false"></button>
-        </header>
-        <div class="card-details"><p class="rpg-text">Currently in private development — more to come.</p></div>
-      </article>
-    </section>
-
-    <!-- ===== OTHER ENDEAVORS ===== -->
-    <section class="tab-panel" id="tab-other" hidden>
-      <!-- Dojo Deckbuilder -->
-      <article class="accordion-card">
-        <header class="card-summary">
-          <img src="images/projects/dojo-thumb.png" alt="Dojo Deckbuilder" class="card-thumb">
-          <div class="card-info">
-            <h3 class="card-title">Dojo Deckbuilder</h3>
-            <p class="card-blurb">
-              A martial-arts-themed deck-building card game blending <strong>strategy, comedy, and parody</strong>.
-              Inspired by <em>Munchkin</em>, <em>Boss Monster</em>, and <em>Disgaea</em>, it features over-the-top martial artists and real-world mechanics.
-            </p>
-            <div class="project-tags">
-              <span class="tag amber">Game</span><span class="tag purple">Design</span><span class="tag red">Parody</span>
-            </div>
-          </div>
-          <button class="card-toggle" aria-expanded="false"></button>
-        </header>
-        <div class="card-details"><ul class="feature-list"><li>Playable JS prototype + dynamic card generation engine.</li></ul></div>
-      </article>
-
-      <!-- Blog -->
-      <article class="accordion-card">
-        <header class="card-summary">
-          <img src="images/projects/blog-thumb.png" alt="Blog" class="card-thumb">
-          <div class="card-info">
-            <h3 class="card-title">Blog (Coming Soon)</h3>
-            <p class="card-blurb">
-              My upcoming <strong>security and automation blog</strong> — documenting lessons learned, project breakdowns, and reflections on resilience in cybersecurity.
-            </p>
-            <div class="project-tags">
-              <span class="tag blue">Writing</span><span class="tag purple">Medium</span><span class="tag cyan">Security</span>
-            </div>
-          </div>
-          <button class="card-toggle" aria-expanded="false"></button>
-        </header>
-      </article>
-    </section>
-  </div>
-
-  <!-- ---------- CTA ---------- -->
-  <div class="projects-cta">
-    <a href="https://github.com/thomasebryant" target="_blank" class="cta-primary">
-      <i class="fa fa-github"></i> View More on GitHub
-    </a>
-  </div>
-</section>
-
-
-
-
-    <!-- ---------- CONTACT TERMINAL ---------- -->
+    <!-- ============================================================
+         CONTACT TERMINAL — Paper-Fu CLI (v7.3)
+         ============================================================ -->
     <section id="contact" class="contact-terminal" aria-label="Contact">
+      <!-- ---------- LAUNCHER BUTTON ---------- -->
       <button id="contact-launcher" class="minimized-btn show" type="button" aria-controls="contact-terminal-window">
         Contact Me
       </button>
 
+      <!-- ---------- TERMINAL WINDOW ---------- -->
       <div id="contact-terminal-window" class="terminal-window" role="dialog" aria-modal="false" aria-label="Contact Terminal" style="display:none;">
         <div class="terminal-header">
           <div class="buttons" aria-hidden="true">
@@ -951,37 +481,54 @@
         </div>
       </div>
     </section>
-
   </main>
 
   <!-- ============================================================
-       [8] CORE SCRIPTS
+       [5] CORE SCRIPTS — Load Order Matters
+       ------------------------------------------------------------
+       • Background → Navbar → Component → Dynamic → Interaction
        ============================================================ -->
   <script src="assets/js/background.js"></script>
   <script src="assets/js/background-toggle.js"></script>
   <script src="assets/js/nav-dock.js"></script>
   <script defer src="assets/js/about-links.js"></script>
   <script defer src="assets/js/contact-terminal.js"></script>
-  <script defer src="assets/js/skills.js"></script>
   <script defer src="assets/js/projects.js"></script>
-  <script defer src="assets/js/projects-tabs.js"></script>
   <script defer src="assets/js/experience.js"></script>
+  <script defer src="assets/js/skills.js"></script>
 
-
-
+  <!-- ============================================================
+       [6] HERO FLIP + NAV SCROLL HANDLER — Final
+       ============================================================ -->
   <script>
-    /* ============================================================
-       FLIP HANDLER — prevents accidental flip when interacting
-       ============================================================ */
     document.addEventListener("DOMContentLoaded", () => {
       const flipContainer = document.querySelector(".flip-container");
-      if (!flipContainer) return;
-      flipContainer.addEventListener("click", (e) => {
-        const isInteractive = e.target.closest(
-          "a, button, input, select, textarea, label, .pill"
-        );
-        if (isInteractive) return;
-        flipContainer.classList.toggle("flipped");
+      const heroSection = document.querySelector("#hero");
+      if (!flipContainer || !heroSection) return;
+
+      // Generic click listener for navbar links
+      document.querySelectorAll("#pf-navbar a").forEach(link => {
+        link.addEventListener("click", e => {
+          const target = link.getAttribute("href");
+
+          // --- Handle Home / About (flip instead of scroll)
+          if (target === "#home" || target === "#about") {
+            e.preventDefault();
+            const shouldShowBack = target === "#about";
+            flipContainer.classList.toggle("flipped", shouldShowBack);
+
+            // Scroll smoothly to hero top so it’s always in view
+            heroSection.scrollIntoView({ behavior: "smooth", block: "start" });
+            return;
+          }
+
+          // --- Handle all other anchors normally (smooth scroll)
+          if (target.startsWith("#")) {
+            e.preventDefault();
+            const el = document.querySelector(target);
+            if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
       });
     });
   </script>

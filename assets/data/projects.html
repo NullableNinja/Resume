@@ -1,0 +1,155 @@
+<!-- ============================================================
+     [PROJECTS v6.0] — Paper-Fu Projects & Creations Chronicle
+     ------------------------------------------------------------
+     • Matches Experience filter and card hierarchy
+     • Each project now has a narrative + action button(s)
+     • Soft glass depth + glow, staggered offsets
+     ============================================================ -->
+<section id="projects" class="projects-section paper-card layered aos">
+
+  <!-- ---------- Section Title ---------- -->
+  <h2 class="section-title">
+    <i class="fa fa-cubes"></i>
+    Projects &amp; Creations
+    <span class="section-underline"></span>
+  </h2>
+
+  <!-- ---------- Story Intro ---------- -->
+  <p class="projects-intro">
+    Each of these projects represents a phase in my journey — from building secure automation
+    frameworks to designing interactive worlds that teach, connect, and inspire.
+    Every one of them fuses <strong>security</strong>, <strong>creativity</strong>, and <strong>precision</strong> —
+    the same triad that defines my engineering philosophy.
+  </p>
+
+  <!-- ---------- Filter Bar (mirrors Experience section) ---------- -->
+  <div class="projects-filters-wrapper side-by-side">
+    <div class="filter-block">
+      <div class="filter-group-label">Filter by Category</div>
+      <div class="projects-filters" role="toolbar" aria-label="Filter by Category">
+        <button class="projects-filter-btn active" data-filter="all" aria-pressed="true">All</button>
+        <button class="projects-filter-btn" data-filter="web">Web &amp; UX</button>
+        <button class="projects-filter-btn" data-filter="csharp">C# Applications</button>
+        <button class="projects-filter-btn" data-filter="soar">SOAR Automation</button>
+        <button class="projects-filter-btn" data-filter="discord">Discord &amp; Bots</button>
+        <button class="projects-filter-btn" data-filter="other">Creative &amp; Misc</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ---------- Card Grid ---------- -->
+  <div class="projects-grid">
+
+    <!-- My Artisan Apothecary -->
+    <article class="project-card" data-category="web">
+      <header class="project-header">
+        <img src="images/projects/artisan-thumb.png" alt="My Artisan Apothecary" class="project-thumb">
+        <div class="project-meta">
+          <h3>My Artisan Apothecary</h3>
+          <p>A <strong>multi-brand digital ecosystem</strong> uniting <em>Flamewood Candle Co.</em>
+             and <em>Stealth Spice Co.</em> under a cohesive Paper-Fu identity of
+             layered parchment, nebula haze, and handcrafted realism.</p>
+        </div>
+      </header>
+      <ul class="project-details">
+        <li>Unified brand portal with shared color and typography variables.</li>
+        <li>Dynamic product showcase optimized for mobile and desktop.</li>
+        <li>Lightweight imagery pipeline for handcrafted photography.</li>
+      </ul>
+      <div class="project-actions">
+        <a href="https://myartisanapothecary.com" target="_blank" class="btn-ghost">Visit Site</a>
+      </div>
+    </article>
+
+    <!-- Task Karate -->
+    <article class="project-card" data-category="web">
+      <header class="project-header">
+        <img src="images/projects/taskkarate-thumb.png" alt="Task Karate" class="project-thumb">
+        <div class="project-meta">
+          <h3>Task Karate</h3>
+          <p>A <strong>dojo website redesign</strong> blending discipline and playfulness.
+             Built around digital belt tracking, rank charts, and student automation —
+             fully wrapped in the Paper-Fu art style.</p>
+        </div>
+      </header>
+      <ul class="project-details">
+        <li>Class schedules with color-coded belt tiers.</li>
+        <li>Printable rank PDFs and visual progress dashboard.</li>
+        <li>Live kiosk mode for in-dojo display.</li>
+      </ul>
+      <div class="project-actions">
+        <a href="https://taskkarate.com" target="_blank" class="btn-ghost">Visit Site</a>
+      </div>
+    </article>
+
+    <!-- Interactive Résumé -->
+    <article class="project-card" data-category="web">
+      <header class="project-header">
+        <img src="images/projects/resume-thumb.png" alt="Interactive Resume" class="project-thumb">
+        <div class="project-meta">
+          <h3>Interactive Résumé (This Site)</h3>
+          <p>A <strong>living résumé</strong> built as both portfolio and playground —
+             showcasing personality through Paper-Fu panels, nebula depth, and
+             a <em>terminal-style contact interface</em>.</p>
+        </div>
+      </header>
+      <ul class="project-details">
+        <li>Hero flip reveals dual-sided profile with About &amp; Skills.</li>
+        <li>Dynamic Experience timeline powered by external HTML injection.</li>
+        <li>Full light/dark theme parity under Nebula engine.</li>
+      </ul>
+      <div class="project-actions">
+        <a href="https://github.com/thomasebryant/DigitalResume" target="_blank" class="btn-ghost">View on GitHub</a>
+      </div>
+    </article>
+
+    <!-- Kwik Identity -->
+    <article class="project-card" data-category="csharp soar">
+      <header class="project-header">
+        <img src="images/projects/kwikidentity-thumb.png" alt="Kwik Identity" class="project-thumb">
+        <div class="project-meta">
+          <h3>Kwik Identity</h3>
+          <p>A secure <strong>C# automation suite</strong> merging <em>KT_RESET</em> and <em>KT_NINJA</em> into a single
+             modular ecosystem for enterprise security operations.</p>
+        </div>
+      </header>
+      <ul class="project-details">
+        <li>Integrated <strong>RBAC module</strong> with permission resolver.</li>
+        <li>Encrypted configuration + runtime decryption memory safety.</li>
+        <li>Modules for MFA reset, API sync, and asset management.</li>
+      </ul>
+      <div class="project-actions">
+        <a href="https://github.com/thomasebryant/KwikIdentity" target="_blank" class="btn-ghost">View on GitHub</a>
+        <a href="assets/images/projects/kwikidentity-screens.png" class="btn-ghost alt">See Screenshots</a>
+      </div>
+    </article>
+
+    <!-- SPAMr -->
+    <article class="project-card" data-category="csharp other">
+      <header class="project-header">
+        <img src="images/projects/spamr-thumb.png" alt="SPAMr" class="project-thumb">
+        <div class="project-meta">
+          <h3>SPAMr</h3>
+          <p>A <strong>simulation &amp; testing framework</strong> built in C# for generating
+             synthetic phishing payloads used in controlled security training.</p>
+        </div>
+      </header>
+      <ul class="project-details">
+        <li>Harmless payload stubs for internal phishing simulation.</li>
+        <li>Sandbox-safe logging for blue team analysis.</li>
+        <li>Supports modular “training campaign” configuration.</li>
+      </ul>
+      <div class="project-actions">
+        <a href="https://github.com/thomasebryant/SPAMr" target="_blank" class="btn-ghost">View on GitHub</a>
+      </div>
+    </article>
+
+  </div>
+
+  <!-- ---------- CTA ---------- -->
+  <div class="projects-cta">
+    <a href="https://github.com/thomasebryant" target="_blank" class="cta-primary">
+      <i class="fa fa-github"></i> View More on GitHub
+    </a>
+  </div>
+</section>

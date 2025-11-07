@@ -25,7 +25,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let activeYear = "all";
 
   /* ---------- Load data ---------- */
-  fetch("/assets/data/experience.html")
+  fetch("assets/data/experience.html")
     .then((res) => res.text())
     .then((html) => {
       container.innerHTML = html;
