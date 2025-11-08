@@ -498,7 +498,7 @@
   <script defer src="assets/js/skills.js"></script>
 
   <!-- ============================================================
-       [6] HERO FLIP + NAV SCROLL HANDLER — Final
+       [6] HERO FLIP + NAV SCROLL HANDLER — Final Fixed
        ============================================================ -->
   <script>
     document.addEventListener("DOMContentLoaded", () => {
@@ -506,23 +506,24 @@
       const heroSection = document.querySelector("#hero");
       if (!flipContainer || !heroSection) return;
 
-      // Generic click listener for navbar links
+      /* ------------------------------------------------------------
+         NAVBAR LINKS — scroll + flip behavior
+         ------------------------------------------------------------ */
       document.querySelectorAll("#pf-navbar a").forEach(link => {
         link.addEventListener("click", e => {
           const target = link.getAttribute("href");
+          if (!target) return;
 
           // --- Handle Home / About (flip instead of scroll)
           if (target === "#home" || target === "#about") {
             e.preventDefault();
-            const shouldShowBack = target === "#about";
-            flipContainer.classList.toggle("flipped", shouldShowBack);
-
-            // Scroll smoothly to hero top so it’s always in view
+            const showBack = target === "#about";
+            flipContainer.classList.toggle("flipped", showBack);
             heroSection.scrollIntoView({ behavior: "smooth", block: "start" });
             return;
           }
 
-          // --- Handle all other anchors normally (smooth scroll)
+          // --- Normal smooth scroll for other anchors
           if (target.startsWith("#")) {
             e.preventDefault();
             const el = document.querySelector(target);
@@ -530,8 +531,19 @@
           }
         });
       });
+
+      /* ------------------------------------------------------------
+         HERO FLIP-HINT CLICK HANDLER
+         ------------------------------------------------------------ */
+      document.querySelectorAll(".flip-hint").forEach(hint => {
+        hint.addEventListener("click", e => {
+          e.preventDefault();
+          flipContainer.classList.toggle("flipped");
+        });
+      });
     });
   </script>
+
 
 </body>
 </html>

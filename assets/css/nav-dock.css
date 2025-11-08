@@ -1,9 +1,9 @@
 /* ============================================================
-   PAPER-FU NAV DOCK v5.4 — SCROLL-TO-STICK + SMOOSH POLISH
+   PAPER-FU NAV DOCK v5.6 — ELASTIC DOCK EDITION
    ------------------------------------------------------------
    • Slides smoothly upward, locks at top
-   • Slight compression + expansion (Paper-Fu "smoosh")
-   • Optimized for buttery transitions and zero input blocking
+   • Compression + overshoot + snap-back (Paper-Fu "splash")
+   • All layout handled via CSS; JS only toggles classes
    ============================================================ */
 
 /* [1] BASE STATE */
@@ -11,7 +11,8 @@
   position: absolute;
   top: 24px;
   left: 50%;
-  transform: translateX(-50%);
+  transform: translateX(-50%); /* base transform we animate around */
+
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -28,20 +29,22 @@
   z-index: 9999;
   overflow: hidden;
   isolation: isolate;
-  will-change: top, width, height, padding, background, box-shadow;
+
+  will-change: top, width, height, padding, background, box-shadow, transform;
   transition:
     top 0.45s cubic-bezier(0.22, 1, 0.36, 1),
     width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
     height 0.45s cubic-bezier(0.22, 1, 0.36, 1),
     padding 0.45s cubic-bezier(0.22, 1, 0.36, 1),
     background 0.4s ease,
-    box-shadow 0.4s ease;
+    box-shadow 0.4s ease,
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* Fixed when scrolling at all */
 body.scrolled #pf-navbar {
   position: fixed;
 }
-
 
 /* [2] SCROLLING — NAVBAR MOVES UP */
 body.scrolled #pf-navbar {
@@ -49,6 +52,15 @@ body.scrolled #pf-navbar {
   background: rgba(25, 25, 45, 0.78);
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
 }
+
+/* [2.5] FIXED STATE — Prevent Scroll-Through */
+body.scrolled #pf-navbar,
+body.stuck #pf-navbar {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
 
 /* [3] STUCK — LOCK TO TOP + COMPRESS */
 body.stuck #pf-navbar {
@@ -207,24 +219,38 @@ body.stuck .nav-brand .brand-title { opacity: 0.65; }
   }
 }
 
-/* [10] Paper-Fu Smoosh Bounce */
-body.stuck #pf-navbar {
-  animation: smooshEase 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+/* [10] Paper-Fu Splash Bounce
+   ------------------------------------------------------------
+   • Applied via .pf-bounce on #pf-navbar
+   • Plays only when nav first docks to the top
+   • All layout (top/width/height) handled by existing rules
+   ============================================================ */
+
+#pf-navbar.pf-bounce {
+  animation: navDockSplash 0.65s cubic-bezier(0.25, 1.5, 0.3, 1);
 }
 
-@keyframes smooshEase {
-  0%   { transform: translateX(-50%) scale(1) translateY(-6px); }
-  60%  { transform: translateX(-50%) scale(1.02) translateY(0); }
-  100% { transform: translateX(-50%) scale(1) translateY(0); }
+@keyframes navDockSplash {
+  0% {
+    transform: translateX(-50%) scaleX(1)    scaleY(1)    translateY(0);
+  }
+  22% {
+    transform: translateX(-50%) scaleX(1.10) scaleY(1.16) translateY(-2px); /* push out */
+  }
+  50% {
+    transform: translateX(-50%) scaleX(0.94) scaleY(0.90) translateY(1px);  /* recoil */
+  }
+  75% {
+    transform: translateX(-50%) scaleX(1.04) scaleY(1.04) translateY(0);    /* small rebound */
+  }
+  100% {
+    transform: translateX(-50%) scaleX(1)    scaleY(1)    translateY(0);
+  }
 }
 
 /* ============================================================
    [FINAL FIX] Lock Navbar Flush to Top after Smoosh
-   ------------------------------------------------------------
-   • Ensures navbar actually collides with viewport top edge
-   • Overrides transform offset inherited from translateX
-   • Keeps center alignment and Paper-Fu bounce intact
-   ============================================================ */
+   ------------------------------------------------------------ */
 body.stuck #pf-navbar {
   position: fixed !important;
   top: 0 !important;

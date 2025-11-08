@@ -1,12 +1,15 @@
 /* ============================================================
-   PAPER-FU NAV DOCK v4.3 — Hero Flip Integration Edition
+   PAPER-FU NAV DOCK v4.4 — Hero Flip + Elastic Dock Edition
    ------------------------------------------------------------
    • Adds Home/About nav → Hero flip control
    • Keeps Contact terminal trigger fix
-   • Smooth scroll + smoosh animation intact
+   • Smooth scroll, magnify, and elastic dock behavior
+   • JS only toggles body.scrolled / body.stuck (CSS owns motion)
    ============================================================ */
 document.addEventListener("DOMContentLoaded", () => {
   const nav = document.getElementById("pf-navbar");
+  if (!nav) return;
+
   const glow = nav.querySelector(".dock-glow");
   const links = Array.from(nav.querySelectorAll(".nav-links a"));
   const body = document.body;
@@ -60,7 +63,7 @@ document.addEventListener("DOMContentLoaded", () => {
     .filter(s => !["contact", "home", "about"].includes(s.id));
 
   function updateActive() {
-    const y = body.scrollTop + window.innerHeight / 3;
+    const y = window.scrollY + window.innerHeight / 3;
     for (const s of sections) {
       if (s.offsetTop <= y && s.offsetTop + s.offsetHeight > y) {
         const a = nav.querySelector(`.nav-links a[href="#${s.id}"]`);
@@ -69,7 +72,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
   }
-  body.addEventListener("scroll", updateActive, { passive: true });
+  window.addEventListener("scroll", updateActive, { passive: true });
 
   /* ------------------------------------------------------------
      Helper: Set active class manually
@@ -127,8 +130,10 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   /* ------------------------------------------------------------
-     Scroll-To-Stick + Compress Behavior
+     Scroll-To-Stick + Compress Behavior + Bounce Trigger
      ------------------------------------------------------------ */
+  let wasStuck = false;
+
   const handleScrollCompression = () => {
     const scrollY = body.scrollTop || document.documentElement.scrollTop;
 
@@ -136,6 +141,8 @@ document.addEventListener("DOMContentLoaded", () => {
       body.classList.remove("scrolled", "stuck");
       nav.style.position = "absolute";
       nav.style.top = "24px";
+      wasStuck = false;
+      nav.classList.remove("pf-bounce");
       return;
     }
 
@@ -149,6 +156,17 @@ document.addEventListener("DOMContentLoaded", () => {
     } else {
       body.classList.remove("scrolled", "stuck");
     }
+
+    const isStuck = body.classList.contains("stuck");
+
+    // Just crossed into "stuck" → play bounce once
+    if (isStuck && !wasStuck) {
+      nav.classList.remove("pf-bounce"); // reset
+      void nav.offsetWidth;              // force reflow
+      nav.classList.add("pf-bounce");
+    }
+
+    wasStuck = isStuck;
   };
 
   body.addEventListener("scroll", handleScrollCompression, { passive: true });
